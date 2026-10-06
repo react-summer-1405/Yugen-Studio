@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import HeaderNav from "./components/HeaderNav";
-import HeaderActions from "../../common/header-actions/HeaderActions";
-import ActionBtn from "../../common/ActionBtn";
+import HeaderActions from "../../common/components/header-actions/HeaderActions";
+import ActionBtn from "../../common/components/ActionBtn";
 import MobileMenu from "./components/MobileMenu ";
 import HeadLogo from "./components/HeadLogo";
 import MenuIconOne from "./svg/menu1.svg?react";

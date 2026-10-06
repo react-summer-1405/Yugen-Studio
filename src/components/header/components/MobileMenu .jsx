@@ -1,5 +1,5 @@
 import React from "react";
-import ActionBtn from "../../../common/ActionBtn";
+import ActionBtn from "../../../common/components/ActionBtn";
 import BahrLogo from "../svg/bahrLogo.svg?react";
 import MobileMenuItems from "./MobileMenuItems";
 import MobileMenuFooterItems from "./MobileMenuFooterItems";
@@ -7,8 +7,8 @@ import MobileMenuFooterItems from "./MobileMenuFooterItems";
 const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
   return (
     <aside
-      className={`w-screen h-screen bg-(--mobile-menu-bg) text-(--white) md:hidden top-0 p-3 box-border transition-all fixed duration-500
-    ${isOpen ? "left-0 visible" : "invisible -left-120"}`}
+      className={`w-screen h-screen bg-(--mobile-menu-bg) text-(--white) md:hidden top-0 p-3 box-border transition-all fixed duration-700
+    ${isOpen ? "left-0 visible" : "invisible -left-200"}`}
     >
       <div className="flex justify-between h-15">
         <div className="w-15 h-15">
