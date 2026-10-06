@@ -16,14 +16,33 @@ body {
   overflow-x: hidden;
   font-family: danaReg;
   direction: rtl;
-  background: var(--landing-bg);
+  background: var(--page-bg);
+  color: var(--text-primary);
 }
 
-:root{
-  --landing-bg: #FCFCFC;
-  --header-nav-bg : #2F2F2F;
-  --white : #fff;
-  --main-blue : #3772FF;
-  --main-black : #2F2F2F;
-  --gary-400: #DCDCDC;
+.bold {
+  font-family: danaBold;
+}
+:root {
+  --page-bg: #fcfcfc;
+  --action-bg: #2f2f2f;
+  --action-icon: #ffffff;
+  --nav-bg: #2f2f2f;
+  --mobile-menu-bg: #2f2f2f;
+  --white: #ffffff;
+  --main-blue: #3772ff;
+  --gary-400: #dcdcdc;
+  --text-primary: #2f2f2f;
+}
+
+.dark {
+  --page-bg: #151515;
+  --action-bg: #2f2f2f;
+  --action-icon: #ffffff;
+  --nav-bg: #2f2f2f;
+  --mobile-menu-bg: #2f2f2f;
+  --white: #ffffff;
+  --main-blue: #5b8cff;
+  --gary-400: #444444;
+  --text-primary: #f5f5f5;
 }

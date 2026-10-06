@@ -1,21 +1,65 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import bahrLogo from './svg/bahrLogo.svg'
-import bahrText from './svg/bahrText.svg'
+import React, { useState } from "react";
 import HeaderNav from "./components/HeaderNav";
 import HeaderActions from "../../common/header-actions/HeaderActions";
+import ActionBtn from "../../common/ActionBtn";
+import MobileMenu from "./components/MobileMenu ";
+import HeadLogo from "./components/HeadLogo";
+import MenuIconOne from "./svg/menu1.svg?react";
+import MenuIconTwo from "./svg/menu2.svg?react";
+import MenuIconThree from "./svg/menu3.svg?react";
+import Peppe from "./svg/peppe.svg?react";
+import BottomArrow from "../../common/svg/bottomArrow.svg?react";
 
 const Header = () => {
+  const [menuIsOpen, setMenuIsOpen] = useState(false);
+
+  const navItems = [
+    { title: "خانه", path: "/" },
+    { title: "دوره ها", path: "/courses" },
+    { title: "بلاگ ها", path: "/blogs" },
+    { title: "درباره ما", path: "/about" },
+  ];
   return (
-    <header className="flex items-center justify-between h-18 w-full px-7">
-      <Link to={"/"} className="w-fit h-10 flex items-center justify-end gap-1">
-        <img className="h-full w-auto" src={bahrText} alt="" />
-        <img className="h-8 w-auto" src={bahrLogo} alt="" />
-      </Link>
+    <header className="relative  flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
+      <HeadLogo />
 
-      <HeaderNav/>
+      <div className="flex md:hidden items-center gap-2 border border-(--gary-400) rounded-full pr-5 cursor-pointer">
+        <div className="w-5 h-5 flex items-center justify-center">
+          <BottomArrow/>
+        </div>
+        <ActionBtn addClass={"scale-[0.8]"}>
+          <Peppe />
+        </ActionBtn>
+      </div>
 
-      <HeaderActions/>
+      <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
+        <HeaderNav
+          navItems={[...navItems, { title: "ثبت نام یا ورود", path: "/login" }]}
+        />
+      </div>
+
+      <ActionBtn
+        onClick={() => {
+          setMenuIsOpen((prev) => !prev);
+        }}
+        addClass={
+          "bg-(--action-bg) md:hidden box-border pl-4 flex flex-col items-end gap-1 justify-center"
+        }
+      >
+        <MenuIconOne />
+        <MenuIconTwo />
+        <MenuIconThree />
+      </ActionBtn>
+
+      <MobileMenu
+        navItems={[...navItems, { title: "ارتباط باما", path: "/about" }]}
+        isOpen={menuIsOpen}
+        closeMenu={() => {
+          setMenuIsOpen(false);
+        }}
+      />
+
+      <HeaderActions />
     </header>
   );
 };
