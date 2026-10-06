@@ -1,6 +1,29 @@
-body{
+@import "tailwindcss";
+
+@font-face {
+  font-family: danaBold;
+  src: url("./font/dana-fanum\ bold.ttf");
+}
+@font-face {
+  font-family: danaReg;
+  src: url("./font/dana-fanum\ regular.ttf");
+}
+
+body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   overflow-x: hidden;
+  font-family: danaReg;
+  direction: rtl;
+  background: var(--landing-bg);
+}
+
+:root{
+  --landing-bg: #FCFCFC;
+  --header-nav-bg : #2F2F2F;
+  --white : #fff;
+  --main-blue : #3772FF;
+  --main-black : #2F2F2F;
+  --gary-400: #DCDCDC;
 }
