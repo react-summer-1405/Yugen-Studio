@@ -7,7 +7,7 @@ import MobileMenuFooterItems from "./MobileMenuFooterItems";
 const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
   return (
     <aside
-      className={`w-screen h-screen bg-(--mobile-menu-bg) text-(--white) md:hidden top-0 p-3 box-border transition-all fixed duration-700
+      className={`w-screen h-screen bg-(--mobile-menu-bg) text-(--white) md:hidden top-0 p-3 box-border transition-all fixed z-20 duration-700
     ${isOpen ? "left-0 visible" : "invisible -left-200"}`}
     >
       <div className="flex justify-between h-15">

@@ -1,6 +1,7 @@
 import React from "react";
 import Container from "../../../components/Container";
 import { Link } from "react-router-dom";
+import HeroSectionsMainText from "../../../common/components/HeroSectionsMainText";
 
 const HeroState = ({ number, text, addClass }) => {
   return (
@@ -22,19 +23,13 @@ const HeroSection = () => {
   return (
     <Container addClass="mt-10 lg:mt-17" maxWidth="max-w-320">
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 items-center justify-between">
-        <div className="order-1 lg:order-2 text-center w-full lg:w-[33%]">
-          <h1 className="text-3xl md:text-4xl lg:text-[40px] leading-14 text-(--text-primary) bold">
-            آموزش مدرن
-            <br />
-            پیشرفت سریع
-          </h1>
-
-          <p className="text-sm md:text-base text-(--text-primary)/60 leading-7 mx-auto mt-4">
-            آکادمی آموزش تخصصی برنامه نویسی بحر&nbsp;
-            <br className="hidden sm:block" />
-            از کودکی تا بزرگسال 
-          </p>
-        </div>
+        <HeroSectionsMainText
+          addClass="order-1 lg:order-2 lg:w-[33%]"
+          titleTextLineOne="آموزش مدرن"
+          titleTextLineTwo=" پیشرفت سریع"
+          textLineOne={"آکادمی آموزش تخصصی برنامه نویسی بحر"}
+          textLineTwo={"از کودکی تا بزرگسال"}
+        />
 
         <div className="order-2 lg:order-1 flex flex-col gap-3 items-center lg:items-start w-full lg:w-[23%]">
           <HeroState
@@ -42,7 +37,11 @@ const HeroSection = () => {
             text="دانشجو فعال در دوره"
             addClass={"ml-5 lg:ml-0"}
           />
-          <HeroState number="+50" text="استاد برتر جهان" addClass={"mr-15 lg:mr-0"} />
+          <HeroState
+            number="+50"
+            text="استاد برتر جهان"
+            addClass={"mr-15 lg:mr-0"}
+          />
         </div>
 
         <div className="order-3 lg:order-3 flex flex-col items-center lg:items-end w-full lg:w-[23%]">

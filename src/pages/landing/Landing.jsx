@@ -7,8 +7,8 @@ const Landing = () => {
   return (
     <main>
       <HeroSection />
-      {/* <LearningPathSection />
-      <GoalsSection /> */}
+      <LearningPathSection />
+      {/* <GoalsSection /> */}
     </main>
   );
 };
