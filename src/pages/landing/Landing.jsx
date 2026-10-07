@@ -5,10 +5,10 @@ import GoalsSection from "./components/GoalsSection";
 
 const Landing = () => {
   return (
-    <main>
+    <main className="pb-10">
       <HeroSection />
       <LearningPathSection />
-      {/* <GoalsSection /> */}
+      <GoalsSection />
     </main>
   );
 };
