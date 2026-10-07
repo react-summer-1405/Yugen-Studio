@@ -31,7 +31,7 @@ body {
   --mobile-menu-bg: #2f2f2f;
   --white: #ffffff;
   --main-blue: #3772ff;
-  --gary-400: #dcdcdc;
+  --gray-400: #dcdcdc;
   --text-primary: #2f2f2f;
 }
 
@@ -43,6 +43,6 @@ body {
   --mobile-menu-bg: #2f2f2f;
   --white: #ffffff;
   --main-blue: #5b8cff;
-  --gary-400: #444444;
+  --gray-400: #dcdcdc;
   --text-primary: #f5f5f5;
 }

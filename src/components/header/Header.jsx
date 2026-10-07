@@ -23,7 +23,7 @@ const Header = () => {
     <header className="relative  flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
       <HeadLogo />
 
-      <div className="flex md:hidden items-center gap-2 border border-(--gary-400) rounded-full pr-5 cursor-pointer">
+      <div className="flex md:hidden items-center gap-2 border border-(--gray-400) rounded-full pr-5 cursor-pointer">
         <div className="w-5 h-5 flex items-center justify-center">
           <BottomArrow/>
         </div>

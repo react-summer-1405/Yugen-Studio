@@ -5,7 +5,7 @@ const ActionBtn = ({children , addClass, onClick}) => {
     <button
       type="button"
       onClick={onClick}
-      className={`w-12 h-12 rounded-full cursor-pointer ${addClass}`}
+      className={`size-12 rounded-full cursor-pointer ${addClass}`}
     >
       {children}
     </button>
