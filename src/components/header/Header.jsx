@@ -3,10 +3,9 @@ import HeaderNav from "./components/HeaderNav";
 import HeaderActions from "../../common/components/header-actions/HeaderActions";
 import ActionBtn from "../../common/components/ActionBtn";
 import MobileMenu from "./components/MobileMenu ";
-import HeadLogo from "./components/HeadLogo";
-import MenuIconOne from "./svg/menu1.svg?react";
-import MenuIconTwo from "./svg/menu2.svg?react";
-import MenuIconThree from "./svg/menu3.svg?react";
+import MainLogo from "../../common/components/MainLogo";
+import MenuIcon from "./svg/menu.svg?react";
+
 import Peppe from "./svg/peppe.svg?react";
 import BottomArrow from "../../common/svg/bottomArrow.svg?react";
 
@@ -21,11 +20,11 @@ const Header = () => {
   ];
   return (
     <header className="relative  flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
-      <HeadLogo />
+      <MainLogo />
 
       <div className="flex md:hidden items-center gap-2 border border-(--gray-400) rounded-full pr-5 cursor-pointer">
         <div className="w-5 h-5 flex items-center justify-center">
-          <BottomArrow/>
+          <BottomArrow />
         </div>
         <ActionBtn addClass={"scale-[0.8]"}>
           <Peppe />
@@ -42,13 +41,9 @@ const Header = () => {
         onClick={() => {
           setMenuIsOpen((prev) => !prev);
         }}
-        addClass={
-          "bg-(--action-bg) md:hidden box-border pl-4 flex flex-col items-end gap-1 justify-center"
-        }
+        addClass={"bg-(--action-bg) md:hidden flex items-center justify-center"}
       >
-        <MenuIconOne />
-        <MenuIconTwo />
-        <MenuIconThree />
+        <MenuIcon />
       </ActionBtn>
 
       <MobileMenu

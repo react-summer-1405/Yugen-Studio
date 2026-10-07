@@ -6,6 +6,7 @@ import CareerImage from "../svg/CareerImage.svg?react";
 import Container from "../../../components/Container";
 import GoalCard from "./GoalCard";
 import GoalsLine from "../svg/goalsLine.svg?react";
+import SectionsTitle from "./SectionsTitle";
 
 const goals = [
   {
@@ -44,9 +45,7 @@ const GoalsSection = () => {
       addClass="w-[95%]!"
       maxWidth="max-w-[1450px]"
     >
-      <h2 className="mb-10 text-center text-2xl bold text-(--text-primary) md:text-3xl">
-        اهداف ما در آکادمی
-      </h2>
+      <SectionsTitle text="اهداف ما در آکادمی"/>
   
       <div className="mx-auto flex w-full flex-col items-center gap-5 md:flex-row md:flex-wrap md:justify-center md:gap-10 lg:flex-nowrap lg:gap-10">
         {goals.map((goal , index) => (

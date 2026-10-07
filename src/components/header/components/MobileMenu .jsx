@@ -1,6 +1,6 @@
 import React from "react";
 import ActionBtn from "../../../common/components/ActionBtn";
-import BahrLogo from "../svg/bahrLogo.svg?react";
+import BahrLogo from "../../../common/svg/bahrLogo.svg?react";
 import MobileMenuItems from "./MobileMenuItems";
 import MobileMenuFooterItems from "./MobileMenuFooterItems";
 
