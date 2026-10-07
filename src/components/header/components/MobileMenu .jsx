@@ -2,7 +2,7 @@ import React from "react";
 import ActionBtn from "../../../common/components/ActionBtn";
 import BahrLogo from "../../../common/svg/bahrLogo.svg?react";
 import MobileMenuItems from "./MobileMenuItems";
-import MobileMenuFooterItems from "./MobileMenuFooterItems";
+import SocialGroupLinks from "../../../common/components/SocialGroupLinks";
 
 const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
   return (
@@ -24,12 +24,7 @@ const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
       </ul>
 
       <footer className="border-t border-(--white) h-20 mt-35 block pt-4">
-        <ul className="flex items-center justify-center gap-5">
-          <MobileMenuFooterItems />
-          <MobileMenuFooterItems />
-          <MobileMenuFooterItems />
-          <MobileMenuFooterItems />
-        </ul>
+        <SocialGroupLinks/>
       </footer>
     </aside>
   );
