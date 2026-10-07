@@ -40,9 +40,9 @@ const HeroSection = () => {
           <HeroState
             number="+100"
             text="دانشجو فعال در دوره"
-            addClass={"ml-5"}
+            addClass={"ml-5 lg:ml-0"}
           />
-          <HeroState number="+50" text="استاد برتر جهان" addClass={"mr-15"} />
+          <HeroState number="+50" text="استاد برتر جهان" addClass={"mr-15 lg:mr-0"} />
         </div>
 
         <div className="order-3 lg:order-3 flex flex-col items-center lg:items-end w-full lg:w-[23%]">
