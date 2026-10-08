@@ -1,4 +1,3 @@
-import React from "react";
 import ActionBtn from "../../../common/components/ActionBtn";
 import BahrLogo from "../../../common/svg/bahrLogo.svg?react";
 import MobileMenuItems from "./MobileMenuItems";
@@ -14,7 +13,9 @@ const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
         <div className="w-15 h-15">
           <BahrLogo className="w-full h-full" />
         </div>
-        <ActionBtn onClick={closeMenu} addClass={"cursor-pointer text-center"}>✖</ActionBtn>
+        <ActionBtn onClick={closeMenu} addClass={"cursor-pointer text-center"}>
+          ✖
+        </ActionBtn>
       </div>
 
       <ul className="mt-30 px-2">

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import HeaderNav from "./components/HeaderNav";
 import HeaderActions from "../../common/components/header-actions/HeaderActions";
 import ActionBtn from "../../common/components/ActionBtn";
@@ -33,7 +33,7 @@ const Header = () => {
 
       <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
         <HeaderNav
-          navItems={[...navItems, { title: "ثبت نام یا ورود", path: "/login" }]}
+          navItems={[...navItems, { title: "ثبت نام یا ورود", path: "/auth" }]}
         />
       </div>
 

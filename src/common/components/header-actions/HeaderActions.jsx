@@ -1,4 +1,3 @@
-import React from "react";
 import ActionBtn from "../ActionBtn";
 import Moon from "./svg/moon.svg?react";
 import Bell from "./svg/bell.svg?react";

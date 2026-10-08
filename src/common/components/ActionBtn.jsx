@@ -1,6 +1,4 @@
-import React from "react";
-
-const ActionBtn = ({children , addClass, onClick}) => {
+const ActionBtn = ({ children, addClass, onClick }) => {
   return (
     <button
       type="button"
