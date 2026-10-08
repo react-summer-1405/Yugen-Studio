@@ -1,6 +1,4 @@
 const LoginSection = () => {
-  return (
-    <div>LoginSection</div>
-  )
-}
-export default LoginSection
+  return <div>LoginSection</div>;
+};
+export default LoginSection;

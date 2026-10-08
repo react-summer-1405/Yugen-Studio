@@ -1,6 +1,4 @@
 const RegisterContent = () => {
-  return (
-    <div>RegisterContent</div>
-  )
-}
-export default RegisterContent
+  return <div>RegisterContent</div>;
+};
+export default RegisterContent;

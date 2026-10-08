@@ -10,7 +10,7 @@ const RegisterSection = () => {
     { title: "وارد کردن اطلاعات شخصی" },
   ];
 
-  const steps = 1
+  const steps = 1;
 
   return (
     <>
