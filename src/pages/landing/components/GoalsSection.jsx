@@ -12,25 +12,25 @@ const goals = [
   {
     title: "استعدادیابی",
     description:
-      "یافتن رگه‌های علاقه و استعداد در دوره‌های پایتون، استعداد‌یابی صرف نظر از سن، رشته تحصیلی، جغرافیا و جنسیت و ...",
+      "یافتن رگه های علاقه و استعداد در دوره های پایلوت استعدادیابی صرف نظر از سن ، رشته تحصیلی ، جغرافیا و جنسیت و ...",
     Image: TalentImage,
   },
   {
     title: "راهنمایی و ایجاد انگیزه",
     description:
-      "آشنایی با پیشه‌های تکنولوژیک از زبان‌های کدنویسی تا نگاه عمیق محور برای تحریک ذهنیت خلاق در طول فرآیند آموزش",
+      "آشنایی با پشته ای تکنولوژیک از زبان های کدنویسی با نگاهی عمل محور برای تحریک ذهنیت خلاق در طول فرآیند آموزش",
     Image: MotivationImage,
   },
   {
     title: "آموزش‌های تخصصی",
     description:
-      "کارگاه‌های تخصصی و تکمیلی برای کار با پلتفرم‌های بازاری جهانی و برگزاری پژوهش‌های تیمی رقابتی برای تقویت روحیه کار تیمی و ...",
+      "کارگاه های تخصصی و تکمیلی برای کار با پلتفرم های بازاری مورد اقبال و برگزاری تورنمت های تیمی رقابتی برای تقویت روحیه کار تیمی و ...",
     Image: EducationImage,
   },
   {
     title: "آماده سازی برای بازار کار",
     description:
-      "جلسات تنظیم رزومه برای ساخت اشتراک رزومه فنی، فرصت‌های داخلی و بین‌المللی کارآموزی و آماده سازی برای شرکت‌ها",
+      "جلسات تنظیم cv برای ساخت‌واشتراک رزومه فنی دربسترهای داخلی و بین المللی کاریابی و آماده سازی برای شرکت ها",
     Image: CareerImage,
   },
 ];
@@ -38,19 +38,19 @@ const goals = [
 const GoalsSection = () => {
   return (
     <section className="relative mt-15 md:mt-20">
-    <GoalsLine className="absolute top-[67.18%] -translate-y-1/2 left-360 w-fit -z-10 hidden lg:block pointer-events-none "/>
-    <GoalsLine className="absolute top-[50%] -translate-y-1/2 left-0 w-fit -z-10 hidden lg:block pointer-events-none"/>
-  
-    <Container>
-      <SectionsTitle text="اهداف ما در آکادمی"/>
-  
-      <div className="mx-auto flex w-full flex-col items-center gap-5 md:flex-row md:flex-wrap md:justify-center md:gap-10 lg:flex-nowrap lg:gap-10">
-        {goals.map((goal , index) => (
-          <GoalCard key={index} {...goal} />
-        ))}
-      </div>
-    </Container>
-  </section>
+      <GoalsLine className="absolute top-[67.18%] -translate-y-1/2 left-360 w-fit -z-10 hidden lg:block pointer-events-none " />
+      <GoalsLine className="absolute top-[50%] -translate-y-1/2 left-0 w-fit -z-10 hidden lg:block pointer-events-none" />
+
+      <Container>
+        <SectionsTitle text="اهداف ما در آکادمی" />
+
+        <div className="mx-auto flex w-full flex-col items-center gap-5 md:flex-row md:flex-wrap md:justify-center md:gap-10 lg:flex-nowrap lg:gap-10">
+          {goals.map((goal, index) => (
+            <GoalCard key={index} {...goal} />
+          ))}
+        </div>
+      </Container>
+    </section>
   );
 };
 

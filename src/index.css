@@ -35,18 +35,26 @@ body {
   --text-primary: #2f2f2f;
   --service-bg : #F6F6F6;
   --social-btn : #2f2f2f ;
+  --teachers-bg: #2F2F2F;
+  --teachers-panel-bg: #353535;
+  --teachers-text: #FCFCFC;
+  --teachers-muted: #F6F6F6;
 }
 
 .dark {
-  --page-bg: #151515;
-  --action-bg: #2f2f2f;
+  --page-bg: #121212;
+  --action-bg: #2b2b2b;
   --action-icon: #ffffff;
-  --nav-bg: #2f2f2f;
-  --mobile-menu-bg: #2f2f2f;
+  --nav-bg: #242424;
+  --mobile-menu-bg: #242424;
   --white: #ffffff;
-  --main-blue: #5b8cff;
-  --gray-400: #dcdcdc;
-  --text-primary: #f5f5f5;
-  --service-bg: #202020;
-  --social-btn : #2f2f2f ;
+  --main-blue: #3772ff;
+  --gray-400: #3a3a3a;
+  --text-primary: #f3f3f3;
+  --service-bg: #1c1c1c;
+  --social-btn: #2a2a2a;
+  --teachers-bg: #202020;
+  --teachers-panel-bg: #292929;
+  --teachers-text: #f8f8f8;
+  --teachers-muted: #c7c7c7;
 }

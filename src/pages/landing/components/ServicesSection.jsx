@@ -10,7 +10,7 @@ import SectionsTitle from "./SectionsTitle";
 const services = [
   {
     title: "مدرک معتبر",
-    description: "با مدرک ما می‌توانید به راحتی در همه جا استخدام بشید",
+    description: "با مدرک ما میتوانید به راحتی در همه جا استخدام بشید",
     Icon: Credential,
   },
   {
@@ -20,8 +20,8 @@ const services = [
     Icon: Taskdaily,
   },
   {
-    title: "مشاوره ۲۴ ساعته",
-    description: "مشاورین ما ۲۴ ساعته جوابگوی سوال های شما هستند",
+    title: "مشاوره 24 ساعته",
+    description: "مشاورین ما 24 ساعته جوابگو سوال های شما هستند",
     Icon: Messageuser,
   },
   {
@@ -34,7 +34,7 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <Container addClass="mt-30">
+    <Container as="section" addClass="mt-30">
       <SectionsTitle
         text="خدماتی که ما در طی دوره‌ها به شما ارائه میدیم"
         addClass="w-97"

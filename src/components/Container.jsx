@@ -1,8 +1,8 @@
 import React from "react";
 
-const Container = ({ children, addClass = "" , maxWidth = 'max-w-[1500px]'}) => {
+const Container = ({ children, addClass = "" , maxWidth = 'max-w-[1500px]' , as:Tag='div'}) => {
   return (
-    <div className={`w-[95%] mx-auto ${maxWidth} ${addClass}`}>{children}</div>
+    <Tag className={`w-[95%] mx-auto ${maxWidth} ${addClass}`}>{children}</Tag>
   );
 };
 

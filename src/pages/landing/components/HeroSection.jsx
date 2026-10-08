@@ -21,7 +21,7 @@ const HeroState = ({ number, text, addClass }) => {
 
 const HeroSection = () => {
   return (
-    <Container addClass="mt-10 lg:mt-17" maxWidth="max-w-320">
+    <Container as="section" addClass="mt-10 lg:mt-17" maxWidth="max-w-[1300px]">
       <div className="flex flex-col lg:flex-row gap-10 lg:gap-0 items-center justify-between">
         <HeroSectionsMainText
           addClass="order-1 lg:order-2 lg:w-[33%]"

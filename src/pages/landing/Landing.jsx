@@ -5,16 +5,18 @@ import GoalsSection from "./components/GoalsSection";
 import ServicesSection from "./components/ServicesSection";
 import PopularCourses from "./components/PopularCourses";
 import PopularBlogs from "./components/PopularBlogs";
+import TeachersSection from "./components/TeachersSection";
 
 const Landing = () => {
   return (
-    <main className="pb-10">
+    <main>
       <HeroSection />
       <LearningPathSection />
       <GoalsSection />
       <ServicesSection />
       <PopularCourses />
       <PopularBlogs />
+      <TeachersSection />
     </main>
   );
 };
