@@ -3,6 +3,8 @@ import HeroSection from "./components/HeroSection";
 import LearningPathSection from "./components/LearningPathSection";
 import GoalsSection from "./components/GoalsSection";
 import ServicesSection from "./components/ServicesSection";
+import PopularCourses from "./components/PopularCourses";
+import PopularBlogs from "./components/PopularBlogs";
 
 const Landing = () => {
   return (
@@ -11,6 +13,8 @@ const Landing = () => {
       <LearningPathSection />
       <GoalsSection />
       <ServicesSection />
+      <PopularCourses />
+      <PopularBlogs />
     </main>
   );
 };

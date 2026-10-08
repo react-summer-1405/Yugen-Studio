@@ -41,10 +41,7 @@ const GoalsSection = () => {
     <GoalsLine className="absolute top-[67.18%] -translate-y-1/2 left-360 w-fit -z-10 hidden lg:block pointer-events-none "/>
     <GoalsLine className="absolute top-[50%] -translate-y-1/2 left-0 w-fit -z-10 hidden lg:block pointer-events-none"/>
   
-    <Container
-      addClass="w-[95%]!"
-      maxWidth="max-w-[1450px]"
-    >
+    <Container>
       <SectionsTitle text="اهداف ما در آکادمی"/>
   
       <div className="mx-auto flex w-full flex-col items-center gap-5 md:flex-row md:flex-wrap md:justify-center md:gap-10 lg:flex-nowrap lg:gap-10">

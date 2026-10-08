@@ -34,7 +34,7 @@ const services = [
 
 const ServicesSection = () => {
   return (
-    <Container addClass="w-[95%]!" maxWidth="max-w-[1360px] mt-30">
+    <Container addClass="mt-30">
       <SectionsTitle
         text="خدماتی که ما در طی دوره‌ها به شما ارائه میدیم"
         addClass="w-97"

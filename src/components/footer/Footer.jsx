@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Container from "../Container";
 import MainLogo from "../../common/components/MainLogo";
 import SocialGroupLinks from "../../common/components/SocialGroupLinks";
 
@@ -33,8 +32,8 @@ const Footer = () => {
 
           <SocialGroupLinks
             ulClass="w-60"
-            linkCLass="transition-all hover:bg-(--gray-400)"
-            iconClass="size-5 transition-all text-(--text-primery) hover:text-(--social-btn)"
+            linkCLass="transition-all hover:bg-(--gray-400) group"
+            iconClass="size-5 transition-all text-(--text-primery) group-hover:text-(--social-btn)"
           />
     </footer>
   );

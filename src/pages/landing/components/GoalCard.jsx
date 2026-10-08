@@ -2,7 +2,7 @@ import React from 'react'
 
 const GoalCard = ({ title, description, Image }) => {
   return (
-    <article className="group flex max-w-81 flex-col h-120 rounded-2xl overflow-hidden border border-(--gary-400)
+    <article className="group flex max-w-87 flex-col h-120 rounded-2xl overflow-hidden border border-(--gary-400)
     bg-(--page-bg) px-5 pt-6 pb-3 transition-color duration-300 hover:border-(--main-blue) hover:outline-(--main-blue) hover:outline-2">
       <h3 className="text-xl bold text-(--text-primary)">
         {title}
