@@ -23,17 +23,18 @@ const PopularBlogs = () => {
   })
 
   return (
-    <Container as='section' addClass='mt-20'>
+    <Container as='section' addClass='mt-30'>
         <SectionsTitle text='بلاگ های برتر هفته'/>
         <div className='flex gap-8 flex-wrap xl:flex-nowrap justify-center xl:justify-between min-h-50'>
         {isLoading &&
         [...Array(3)].map((_,index) => <ContentSkeleton key={index} variant={'blog'}/>)
         }
 
-        {isError && !courses.length && <p>مشکلی در دریافت اطلاعات پیش آمده !</p>}
+        {isError && !blogs.length && <p>مشکلی در دریافت اطلاعات پیش آمده !</p>}
 
         {!isLoading &&
           !isError &&
+          blogs.length &&
           blogs.map((item) => (
             <ContentCard key={item.courseId} variant={"blog"} {...item} />
           ))}
