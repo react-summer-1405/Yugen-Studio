@@ -4,6 +4,7 @@ import SectionsTitle from './SectionsTitle'
 import ContentCard from '../../../common/components/content-card/ContentCard'
 import { useQuery } from '@tanstack/react-query'
 import { getCoursesTop } from '../../../core/services/courses/course.service'
+import ContentSkeleton from '../../../common/components/content-card/ContentSkeleton'
 
 const PopularBlogs = () => {
 
