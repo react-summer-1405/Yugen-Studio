@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 // import EyeIcon from "../svg/eye.svg?react";
 import * as Yup from "yup";
+import TextDesc from "../../components/AuthTextDesc";
 
 const validationSchema = Yup.object({
   phoneNumber: Yup.string()
@@ -15,12 +16,12 @@ const EnterPhoneNum = ({ onSubmit }) => {
   return (
     <section dir="rtl" className="w-full">
       <div className="mb-12">
-        <h1 className="text-[28px] bold text-(--text-primary)">
-          وارد کردن اطلاعات شخصی
-        </h1>
-        <p className="mt-2 text-[16px] text-[#707070]">
-          لطفا اطلاعات اولیه خواسته شده را وارد کنید
-        </p>
+        <TextDesc
+          text={"خوش اومدی! "}
+          desc={
+            "لطفا شماره همراه خود را وارد کنید تا کد تایید برای شما ارسال شود"
+          }
+        />
       </div>
 
       <Formik

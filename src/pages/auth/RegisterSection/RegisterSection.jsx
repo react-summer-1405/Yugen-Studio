@@ -14,10 +14,9 @@ const RegisterSection = () => {
 
   return (
     <>
-      <div className="flex flex-col p-10">
+      <div className="flex flex-col p-20">
         <StepCounter steps={registerSteps} activeStep={0} />
-      </div>
-      <div>
+
         {steps === 1 && <EnterPhoneNum />}
         {steps === 2 && <CompleteRegister />}
         {steps === 3 && <VerifyOtp />}

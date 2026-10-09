@@ -33,12 +33,13 @@ body {
   --main-blue: #3772ff;
   --gray-400: #dcdcdc;
   --text-primary: #2f2f2f;
-  --service-bg : #F6F6F6;
-  --social-btn : #2f2f2f ;
-  --teachers-bg: #2F2F2F;
+  --text-secondary: #707070;
+  --service-bg: #f6f6f6;
+  --social-btn: #2f2f2f;
+  --teachers-bg: #2f2f2f;
   --teachers-panel-bg: #353535;
-  --teachers-text: #FCFCFC;
-  --teachers-muted: #F6F6F6;
+  --teachers-text: #fcfcfc;
+  --teachers-muted: #f6f6f6;
 }
 
 .dark {

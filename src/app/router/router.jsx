@@ -2,8 +2,8 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "../../layout/MainLayout/MainLayout";
 import AuthLayout from "../../layout/auth/AuthLayout";
 import LoginSection from "../../pages/auth/LoginSection/LoginSection";
-import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
 import Landing from "../../pages/landing/Landing";
+import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
 
 const router = createBrowserRouter([
   {
