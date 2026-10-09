@@ -8,6 +8,8 @@ import teacherImgThree from "../../../assets/image/TeachersSectionImage3.png";
 import RateOne from "../svg/medal-first-place.svg?react";
 import RateTwo from "../svg/medal-second-place.svg?react";
 import RateThree from "../svg/medal-third-place.svg?react";
+import StarOne from "../svg/Star1.svg?react";
+import StarTwo from "../svg/Star2.svg?react";
 
 const teachersList = [
   {
@@ -76,8 +78,10 @@ const TeachersSection = () => {
           </Link>
         </div>
 
-        <div className="w-full md:w-[80%] lg:w-[58%] bg-(--teachers-panel-bg) rounded-3xl h-180 lg:h-100 overflow-hidden flex items-center justify-center relative">
-          <BgLine className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 rotate-90 lg:rotate-0 w-180 lg:w-[110%]" />
+        <div className="w-full md:w-[80%] lg:w-[58%] bg-(--teachers-panel-bg) rounded-3xl h-180 lg:h-100 flex items-center justify-center relative">
+          <div className="w-full h-full overflow-hidden absolute top-0 left-0">
+            <BgLine className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 rotate-90 lg:rotate-0 w-180 lg:w-[110%]" />
+          </div>
           <div className="w-full h-25 relative z-10 flex flex-col lg:flex-row items-center justify-center gap-15 lg:gap-0">
             {teachersList.map(({ name, img, rate, addClass }, index) => (
               <TeachersRated
@@ -90,6 +94,8 @@ const TeachersSection = () => {
               />
             ))}
           </div>
+          <StarOne className="size-9 absolute -top-2 left-20" />
+          <StarTwo className="size-10 absolute -bottom-3 right-5"/>
         </div>
       </div>
     </Container>
