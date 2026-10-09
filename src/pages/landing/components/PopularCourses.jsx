@@ -44,7 +44,7 @@ const PopularCourses = () => {
           ))}
       </div>
 
-      <Link to={'course'} className={"w-fit px-5 py-2 bg-(--action-bg) text-(--white) block rounded-full mx-auto mt-5 transition-all hover:bg-(--action-bg)/95 active:scale-[0.9]"}>مشاهده بیشتر</Link>
+      <Link to={'/courses'} className={"w-fit px-5 py-2 bg-(--action-bg) text-(--white) block rounded-full mx-auto mt-5 transition-all hover:bg-(--action-bg)/95 active:scale-[0.9]"}>مشاهده بیشتر</Link>
     </Container>
   );
 };

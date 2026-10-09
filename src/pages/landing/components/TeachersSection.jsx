@@ -20,15 +20,15 @@ const teachersList = [
   },
   {
     name: "محسن اسفندیاری",
-    img: teacherImgTwo,
+    img: teacherImgThree,
     rate: { number: "4.2", Icon: RateTwo },
-    addClass: "lg:order-1 lg:mt-20",
+    addClass: "lg:order-3 lg:mt-30",
   },
   {
     name: "محمدحسین خلیل‌پور",
-    img: teacherImgThree,
+    img: teacherImgTwo,
     rate: { number: "4.1", Icon: RateThree },
-    addClass: "lg:order-3 lg:mt-30",
+    addClass: "lg:order-1 lg:mt-20",
   },
 ];
 
@@ -95,7 +95,7 @@ const TeachersSection = () => {
             ))}
           </div>
           <StarOne className="size-9 absolute -top-2 left-20" />
-          <StarTwo className="size-10 absolute -bottom-3 right-5"/>
+          <StarTwo className="size-10 absolute -bottom-3 right-5" />
         </div>
       </div>
     </Container>
