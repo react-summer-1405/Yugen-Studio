@@ -1,5 +1,5 @@
 import { Formik, Form } from "formik";
-import HomeBtn from "./svg/HomeBtn.svg?react";
+import HomeBtn from "../../svg/HomeBtn.svg?react";
 import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
@@ -17,12 +17,12 @@ const validationSchema = Yup.object({
     .required("وارد کردن شماره همراه الزامی است"),
 });
 
-const EnterPhoneNum = ({ onSubmit }) => {
+const EnterPhoneNum = () => {
   const { nextStep, setActiveStep } = useContext(StepContext);
   setActiveStep(1);
 
   return (
-    <section dir="rtl" className="w-3/4">
+    <section dir="rtl" className="w-full 2xl:w-3/4">
       <div className="mb-12">
         <AuthTitle text="خوش اومدی!" />
         <AuthTitleDesc>

@@ -2,20 +2,26 @@ import { Form, Formik } from "formik";
 import FormField from "../../components/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthBottomContent from "../../components/AuthBottomContent";
-import AuthNavLink from "../../components/AuthNavLink";
 import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
-import ArrowLeft from "./svg/arrowLeft.svg?react";
+import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import ResendCodeTimer from "./components/Timer";
+import AuthBackBtn from "../../components/AuthBackBtn";
+import { useContext } from "react";
+import { StepContext } from "../../context/StepContext";
+import { useNavigate } from "react-router-dom";
 
 const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
 const VerifyOtp = ({ onSubmit }) => {
+  const { prevStep } = useContext(StepContext);
+  const navigateTo = useNavigate();
+
   return (
-    <section dir="rtl" className="w-3/4">
+    <section dir="rtl" className="w-full lg:w-3/4 -mt-10">
       <div className="mb-12">
         <AuthTitle text="تایید کد دو مرحله‌ای!" />
         <AuthTitleDesc>
@@ -23,9 +29,9 @@ const VerifyOtp = ({ onSubmit }) => {
         </AuthTitleDesc>
       </div>
       <Formik
-        initialValues={{ phoneNumber: "" }}
+        initialValues={{ verifyCode: "" }}
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
+        onSubmit={() => navigateTo("/")}
       >
         {({ isSubmitting }) => (
           <Form className="flex flex-col gap-4">
@@ -36,14 +42,15 @@ const VerifyOtp = ({ onSubmit }) => {
               label="کد دو مرحله‌ای"
             />
             <ResendCodeTimer />
-            <FormSumbitBtn sumbitHandler={isSubmitting} buttonText="ورود به حساب" />
+            <FormSumbitBtn
+              sumbitHandler={isSubmitting}
+              buttonText="ورود به حساب"
+            />
           </Form>
         )}
       </Formik>
       <AuthBottomContent>
-        <div className="text-center text-[16px] text-(--text-primary) mt-5">
-          <AuthNavLink text="بازگشت" path="/home" icon={ArrowLeft} />
-        </div>
+        <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
       </AuthBottomContent>
     </section>
   );

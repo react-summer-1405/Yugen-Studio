@@ -1,5 +1,7 @@
-import AuthStepAndContent from "../components/AuthStepAndContent";
-import LoginContent from "./components/LoginContent";
+import AuthSection from "../components/AuthSection";
+import AuthStepContent from "../components/AuthStepContent";
+import EnterUserInfo from "./StepOneEnterUserInfo/EnterUserInfo";
+import VerifyOtp from "./StepTwoVerifyOtp/VerifyOtp";
 
 const LoginSection = () => {
   const loginSteps = [
@@ -10,10 +12,15 @@ const LoginSection = () => {
     },
   ];
 
+  const loginStepsComponents = [EnterUserInfo, VerifyOtp];
+
   return (
-    <AuthStepAndContent stepsList={loginSteps}>
-      <LoginContent />
-    </AuthStepAndContent>
+    <AuthSection stepsList={loginSteps}>
+      <AuthStepContent
+        stepsList={loginSteps}
+        stepsComponents={loginStepsComponents}
+      />
+    </AuthSection>
   );
 };
 export default LoginSection;

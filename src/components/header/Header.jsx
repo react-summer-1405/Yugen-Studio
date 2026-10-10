@@ -7,9 +7,11 @@ import MainLogo from "../../common/components/MainLogo";
 import MenuIcon from "./svg/menu.svg?react";
 import Peppe from "./svg/peppe.svg?react";
 import BottomArrow from "../../common/svg/bottomArrow.svg?react";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
+  const navigateToPath = useNavigate();
 
   const navItems = [
     { title: "خانه", path: "/" },
@@ -21,7 +23,10 @@ const Header = () => {
     <header className="relative  flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
       <MainLogo addClass={"ml-auto md:m-0"} addClassText="hidden lg:block" />
 
-      <div className="flex md:hidden items-center gap-2 border border-(--gray-400) rounded-full pr-5 cursor-pointer">
+      <div
+        onClick={() => navigateToPath('/auth')}
+        className="flex md:hidden items-center gap-2 border border-(--gray-400) rounded-full pr-5 cursor-pointer"
+      >
         <div className="w-5 h-5 flex items-center justify-center">
           <BottomArrow />
         </div>

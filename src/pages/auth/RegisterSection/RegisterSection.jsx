@@ -1,5 +1,8 @@
-import AuthStepAndContent from "../components/AuthStepAndContent";
-import RegisterContent from "./components/RegisterContent";
+import AuthSection from "../components/AuthSection";
+import AuthStepContent from "../components/AuthStepContent";
+import EnterPhoneNum from "./StepOneEnterPhoneNum/EnterPhoneNum";
+import CompleteRegister from "./StepThreeCompleteRegister/CompleteRegister";
+import VerifyOtp from "./StepTwoVerifyOtp/VerifyOtp";
 
 const RegisterSection = () => {
   const registerSteps = [
@@ -8,10 +11,15 @@ const RegisterSection = () => {
     { title: "وارد کردن اطلاعات شخصی" },
   ];
 
+  const registerStepsComponents = [EnterPhoneNum, VerifyOtp, CompleteRegister];
+
   return (
-    <AuthStepAndContent stepsList={registerSteps}>
-      <RegisterContent />
-    </AuthStepAndContent>
+    <AuthSection stepsList={registerSteps}>
+      <AuthStepContent
+        stepsList={registerSteps}
+        stepsComponents={registerStepsComponents}
+      />
+    </AuthSection>
   );
 };
 export default RegisterSection;

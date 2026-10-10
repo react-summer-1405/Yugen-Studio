@@ -5,6 +5,7 @@ import CoursePage from "../../pages/course/CoursePage";
 import Landing from "../../pages/landing/Landing";
 import LoginSection from "../../pages/auth/LoginSection/LoginSection";
 import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
+import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 
 const router = createBrowserRouter([
   {
@@ -22,6 +23,8 @@ const router = createBrowserRouter([
       { index: true, element: <Navigate to="login" replace /> },
       { path: "login", element: <LoginSection /> },
       { path: "register", element: <RegisterSection /> },
+      { path: "forgot-password", element: <ForgotPassSection /> },
+
     ],
   },
 ]);

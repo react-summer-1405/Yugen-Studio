@@ -1,4 +1,6 @@
 const AuthTitleDesc = ({ children }) => {
-  return <div className="mt-2 text-[16px] text-[#707070]">{children}</div>;
+  return (
+    <div className="mt-2 text-[16px] text-(--text-secondary)">{children}</div>
+  );
 };
 export default AuthTitleDesc;

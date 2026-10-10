@@ -2,11 +2,10 @@ import { Form, Formik } from "formik";
 import FormField from "../../components/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthBottomContent from "../../components/AuthBottomContent";
-import AuthNavLink from "../../components/AuthNavLink";
 import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
-import ArrowLeft from "./svg/arrowLeft.svg?react";
+import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import ResendCodeTimer from "./components/Timer";
 import AuthBackBtn from "../../components/AuthBackBtn";
 import { useContext } from "react";
@@ -16,11 +15,11 @@ const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
-const VerifyOtp = ({ onSubmit }) => {
+const VerifyOtp = () => {
   const { nextStep, prevStep } = useContext(StepContext);
 
   return (
-    <section dir="rtl" className="w-3/4">
+    <section dir="rtl" className="w-full 2xl:w-3/4">
       <div className="mb-12">
         <AuthTitle text="تایید کد ارسال شده" />
         <AuthTitleDesc>
@@ -52,9 +51,7 @@ const VerifyOtp = ({ onSubmit }) => {
         )}
       </Formik>
       <AuthBottomContent>
-        <div className="text-center text-[16px] text-(--text-primary) mt-5">
-          <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
-        </div>
+        <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
       </AuthBottomContent>
     </section>
   );

@@ -11,13 +11,14 @@ const validationSchema = Yup.object({
   email: Yup.string()
     .email("ایمیل وارد شده معتبر نیست")
     .required("وارد کردن شماره همراه الزامی است"),
+  password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
 
 const CompleteRegister = ({ onSubmit }) => {
   const navigateTo = useNavigate();
 
   return (
-    <section dir="rtl" className="w-3/4">
+    <section dir="rtl" className="w-full 2xl:w-3/4">
       <div className="mb-12">
         <AuthTitle text="وارد کردن اطلاعات شخصی" />
         <AuthTitleDesc>
@@ -26,7 +27,7 @@ const CompleteRegister = ({ onSubmit }) => {
       </div>
 
       <Formik
-        initialValues={{ email: "" }}
+        initialValues={{ email: "", password: "" }}
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >

@@ -16,14 +16,14 @@ const FormField = ({ name, type = "text", placeholder, label, children }) => {
           name={name}
           type={type}
           placeholder={placeholder}
-          className="size-full rounded-full px-5 py-3.5 outline-none border border-[#DCDCDC] bg-transparent focus:border-(--main-blue) placeholder:text-[#707070] transition-colors"
+          className="size-full rounded-full px-5 py-3.5 outline-none border border-(--input-border) bg-transparent focus:border-(--main-blue) placeholder:text-(--input-placeholder) transition-colors"
         />
         {children}
       </div>
       <ErrorMessage
         name={name}
         component="p"
-        className="mt-1 px-3 text-red-500"
+        className="mt-1 px-3 text-(--error-text)"
       />
     </div>
   );
