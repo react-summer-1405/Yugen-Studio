@@ -1,9 +1,18 @@
-import apiClient from "../../api/apiClient"
+import apiClient from "../../api/apiClient";
 
 export const getCoursesTop = (count) => {
-    return apiClient.get('Home/GetCoursesTop/' , {
-        params:{
-            Count : count,
-        },
-    })
-}
+  return apiClient.get("Home/GetCoursesTop/", {
+    params: {
+      Count: count,
+    },
+  });
+};
+
+export const getCoursesWithPagination = ({rowsOfPage , pageNumber}) => {
+    return apiClient.get("/Home/GetCoursesWithPagination", {
+        params: {
+            RowsOfPage: rowsOfPage,
+            PageNumber : pageNumber
+      }
+  });
+};

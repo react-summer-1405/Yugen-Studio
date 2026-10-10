@@ -1,5 +1,3 @@
-import React from "react";
-
 const ContentSkeleton = ({ variant }) => {
   const articleWidth = (variant == "course")? "w-80 sm:w-85" : "w-95 sm:w-110 lg:w-115 xl:w-120";
 

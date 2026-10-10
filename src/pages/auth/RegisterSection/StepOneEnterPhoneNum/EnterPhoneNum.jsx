@@ -14,7 +14,7 @@ import { StepContext } from "../../context/StepContext";
 const validationSchema = Yup.object({
   phoneNumber: Yup.string()
     .matches(/^09\d{9}$/, "شماره همراه معتبر نیست")
-    .required("وارد کردن شماره همراه الزامی است"),
+    .required("وارد کردن شماره همراه الزامی است")
 });
 
 const EnterPhoneNum = ({ onSubmit }) => {
