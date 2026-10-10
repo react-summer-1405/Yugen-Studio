@@ -1,20 +1,18 @@
-import React, { useEffect, useState } from "react";
 import Container from "../../../components/Container";
 import SectionsTitle from "./SectionsTitle";
-import ContentCard from "../../../common/components/content-card/ContentCard";
 import { getCoursesTop } from "../../../core/services/courses/course.service";
 import { useQuery } from "@tanstack/react-query";
 import ContentSkeleton from "../../../common/components/content-card/ContentSkeleton";
-import ActionBtn from '../../../common/components/ActionBtn'
-import { Link } from "react-router-dom";
+import LinkToListPageBtn from "./LinkToListPageBtn";
+import CourseCard from "../../../common/components/content-card/cards/CourseCard";
 
 const PopularCourses = () => {
   const {
     data: courses = [],
     isError,
-    error,
+    // error,
     isLoading,
-    refetch,
+    // refetch,
   } = useQuery({
     queryKey: ["courses", "top", 4],
     queryFn: () => getCoursesTop(4),
@@ -38,13 +36,13 @@ const PopularCourses = () => {
 
         {!isLoading &&
           !isError &&
-          courses.length && 
+          courses.length &&
           courses.map((item) => (
-            <ContentCard key={item.courseId} variant={"course"} {...item} />
+            <CourseCard key={item.courseId} {...item} />
           ))}
       </div>
 
-      <Link to={'/courses'} className={"w-fit px-5 py-2 bg-(--action-bg) text-(--white) block rounded-full mx-auto mt-5 transition-all hover:bg-(--action-bg)/95 active:scale-[0.9]"}>مشاهده بیشتر</Link>
+      <LinkToListPageBtn link={"/courses"} />
     </Container>
   );
 };
