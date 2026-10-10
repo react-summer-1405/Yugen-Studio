@@ -1,4 +1,4 @@
-import StepCounter from "../components/StepCounter";
+import AuthStepAndContent from "../components/AuthStepAndContent";
 import LoginContent from "./components/LoginContent";
 
 const LoginSection = () => {
@@ -10,15 +10,10 @@ const LoginSection = () => {
     },
   ];
 
-  const step = 2;
-
   return (
-    <>
-      <div className="flex flex-col py-10 px-20 gap-30 size-full">
-        <StepCounter steps={loginSteps} activeStep={step} />
-        <LoginContent activeStep={step} />
-      </div>
-    </>
+    <AuthStepAndContent stepsList={loginSteps}>
+      <LoginContent />
+    </AuthStepAndContent>
   );
 };
 export default LoginSection;

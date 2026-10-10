@@ -8,6 +8,8 @@ import FormField from "../../components/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthNavLink from "../../components/AuthNavLink";
 import AuthBottomContent from "../../components/AuthBottomContent";
+import { useContext } from "react";
+import { StepContext } from "../../context/StepContext";
 
 const validationSchema = Yup.object({
   phoneNumber: Yup.string()
@@ -16,10 +18,13 @@ const validationSchema = Yup.object({
 });
 
 const EnterPhoneNum = ({ onSubmit }) => {
+  const { nextStep, setActiveStep } = useContext(StepContext);
+  setActiveStep(1);
+
   return (
     <section dir="rtl" className="w-3/4">
       <div className="mb-12">
-        <AuthTitle text="خوش اومدی!"/>
+        <AuthTitle text="خوش اومدی!" />
         <AuthTitleDesc>
           <p>
             لطفا شماره همراه خود را وارد کنید تا کد تایید برای شما ارسال شود
@@ -30,7 +35,7 @@ const EnterPhoneNum = ({ onSubmit }) => {
       <Formik
         initialValues={{ phoneNumber: "" }}
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
+        onSubmit={() => nextStep()}
       >
         {({ isSubmitting }) => (
           <Form className="flex flex-col gap-4">
@@ -60,7 +65,7 @@ const EnterPhoneNum = ({ onSubmit }) => {
             ورود به حساب کاربری
           </Link>
         </span>
-        <AuthNavLink text='صفحه اصلی' path="/home" icon={HomeBtn} />
+        <AuthNavLink text="صفحه اصلی" path="/home" icon={HomeBtn} />
       </AuthBottomContent>
     </section>
   );

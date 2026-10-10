@@ -8,12 +8,17 @@ import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import ArrowLeft from "./svg/arrowLeft.svg?react";
 import ResendCodeTimer from "./components/Timer";
+import AuthBackBtn from "../../components/AuthBackBtn";
+import { useContext } from "react";
+import { StepContext } from "../../context/StepContext";
 
 const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
 const VerifyOtp = ({ onSubmit }) => {
+  const { nextStep, prevStep } = useContext(StepContext);
+
   return (
     <section dir="rtl" className="w-3/4">
       <div className="mb-12">
@@ -31,7 +36,7 @@ const VerifyOtp = ({ onSubmit }) => {
       <Formik
         initialValues={{ phoneNumber: "" }}
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
+        onSubmit={() => nextStep()}
       >
         {({ isSubmitting }) => (
           <Form className="flex flex-col gap-4">
@@ -48,7 +53,7 @@ const VerifyOtp = ({ onSubmit }) => {
       </Formik>
       <AuthBottomContent>
         <div className="text-center text-[16px] text-(--text-primary) mt-5">
-          <AuthNavLink text="بازگشت" path="/home" icon={ArrowLeft} />
+          <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
         </div>
       </AuthBottomContent>
     </section>

@@ -9,14 +9,17 @@ import FormSumbitBtn from "../../components/FormBtn";
 import AuthNavLink from "../../components/AuthNavLink";
 import AuthBottomContent from "../../components/AuthBottomContent";
 import PasswordFormField from "../../components/PasswordFormField";
+import { useContext } from "react";
+import { StepContext } from "../../context/StepContext";
 
 const validationSchema = Yup.object({
-  phoneNumber: Yup.string()
-    .matches(/^09\d{9}$/, "شماره همراه معتبر نیست")
-    .required("وارد کردن شماره همراه الزامی است"),
+  phoneNumber: Yup.string().required("وارد کردن شماره همراه الزامی است"),
 });
 
 const EnterPhoneNum = ({ onSubmit }) => {
+  const { nextStep, setActiveStep } = useContext(StepContext);
+  console.log(nextStep);
+  setActiveStep(1);
   return (
     <section dir="rtl" className="w-3/4">
       <div className="mb-12">
@@ -32,7 +35,7 @@ const EnterPhoneNum = ({ onSubmit }) => {
       <Formik
         initialValues={{ phoneOrGmail: "", rememberMe: false }}
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
+        onSubmit={() => nextStep()}
       >
         {({ isSubmitting }) => (
           <Form className="flex flex-col gap-4">
@@ -74,12 +77,12 @@ const EnterPhoneNum = ({ onSubmit }) => {
           dir="rtl"
           className="text-center text-[16px] bold text-(--text-primary) mt-5"
         >
-          حساب کاربری دارید؟
+          حساب کاربری ندارید؟
           <Link
-            to="/auth/login"
+            to="/auth/register"
             className="mr-2 font-semibold text-(--main-blue) underline underline-offset-2"
           >
-            ورود به حساب کاربری
+            ایجاد حساب کاربری
           </Link>
         </span>
         <AuthNavLink text="صفحه اصلی" path="/home" icon={HomeBtn} />

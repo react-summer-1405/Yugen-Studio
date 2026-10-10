@@ -1,10 +1,14 @@
-const AuthStepper = ({ steps, activeStep }) => {
+import { useContext } from "react";
+import { StepContext } from "../context/StepContext";
+
+const AuthStepper = ({ stepsList }) => {
+  const { activeStep } = useContext(StepContext);
+
   return (
     <ol dir="rtl" className="flex w-full gap-4">
-      {steps.map((step, index) => {
+      {stepsList.map((step, index) => {
         const isActive = index + 1 === activeStep;
         const isCompleted = index + 1 < activeStep;
-        console.log(step.titleDesc);
 
         return (
           <li
