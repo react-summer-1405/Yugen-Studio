@@ -1,15 +1,15 @@
 import React from "react";
-import Calendar from "../svg/calendar.svg?react";
-import View from "../svg/view.svg?react";
-import { dateConversion } from "../../utils/dateConversion";
+import Calendar from "../../svg/calendar.svg?react";
+import View from "../../svg/view.svg?react";
+import { dateConversion } from "../../../utils/dateConversion";
 
 const ContentCard = ({ variant , title , teacherName , cost , imageAddress , startTime , currentRegistrants}) => {
   const articleWidth = (variant == "course") ? 'w-80 sm:w-85' : 'w-95 sm:w-110 lg:w-115 xl:120' 
   return (
-    <article dir="rtl" className={articleWidth}>
+    <article className={articleWidth}>
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-md">
         <img
-          src={imageAddress}
+          src={imageAddress || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10'}
           alt="card photo"
           className="w-full h-full object-cover"
         />

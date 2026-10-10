@@ -23,6 +23,7 @@ body {
 .bold {
   font-family: danaBold;
 }
+
 :root {
   --page-bg: #fcfcfc;
   --action-bg: #2f2f2f;
@@ -40,6 +41,7 @@ body {
   --teachers-panel-bg: #353535;
   --teachers-text: #fcfcfc;
   --teachers-muted: #f6f6f6;
+  --skeleton-bg: #eaeaea;
 }
 
 .dark {
@@ -58,6 +60,7 @@ body {
   --teachers-panel-bg: #292929;
   --teachers-text: #f8f8f8;
   --teachers-muted: #c7c7c7;
+  --skeleton-bg: #303030;
 }
 
 .material-symbols-rounded {
