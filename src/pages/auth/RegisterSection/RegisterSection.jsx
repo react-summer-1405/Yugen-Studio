@@ -1,7 +1,5 @@
-import StepCounter from "./components/StepCounter";
-import EnterPhoneNum from "./StepOneEnterPhoneNum/EnterPhoneNum";
-import VerifyOtp from "./StepThreeVerifyOtp/VerifyOtp";
-import CompleteRegister from "./StepTwoCompleteResgister/CompleteRegister";
+import AuthStepAndContent from "../components/AuthStepAndContent";
+import RegisterContent from "./components/RegisterContent";
 
 const RegisterSection = () => {
   const registerSteps = [
@@ -10,19 +8,10 @@ const RegisterSection = () => {
     { title: "وارد کردن اطلاعات شخصی" },
   ];
 
-  const steps = 1
-
   return (
-    <>
-      <div className="flex flex-col p-10">
-        <StepCounter steps={registerSteps} activeStep={0} />
-      </div>
-      <div>
-        {steps === 1 && <EnterPhoneNum />}
-        {steps === 2 && <CompleteRegister />}
-        {steps === 3 && <VerifyOtp />}
-      </div>
-    </>
+    <AuthStepAndContent stepsList={registerSteps}>
+      <RegisterContent />
+    </AuthStepAndContent>
   );
 };
 export default RegisterSection;
