@@ -32,8 +32,10 @@ const CoursePage = () => {
         textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
       />
       <ListingLayout>
-
-        {isLoading && [...Array(9)].map((_,index)=> <ContentSkeleton key={index} variant={'course'}/>)}
+        {isLoading &&
+          [...Array(9)].map((_, index) => (
+            <ContentSkeleton key={index} variant={"course"} />
+          ))}
 
         {!isLoading &&
           courseFilterDtos.length &&
