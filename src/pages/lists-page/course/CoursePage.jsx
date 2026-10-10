@@ -23,7 +23,6 @@ const CoursePage = () => {
 
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
 
-  console.log(courseFilterDtos);
   return (
     <>
       <HeroSectionsMainText

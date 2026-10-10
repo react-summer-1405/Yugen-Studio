@@ -1,12 +1,10 @@
 const CardContainer = ({ children, image, articleWidth }) => {
-
-  console.log(image)
   return (
-    <article className={articleWidth}>
-      <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-md">
+    <article className={`${articleWidth}`}>
+      <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm">
         <img
           src={
-            image ||
+            // image ||
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10"
           }
           alt="card photo"
