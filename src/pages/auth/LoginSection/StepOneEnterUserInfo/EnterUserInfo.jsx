@@ -11,15 +11,34 @@ import AuthBottomContent from "../../components/AuthBottomContent";
 import PasswordFormField from "../../components/PasswordFormField";
 import { useContext } from "react";
 import { StepContext } from "../../context/StepContext";
+import { useMutation } from "@tanstack/react-query";
+import { loginUser } from "../../../../core/services/auth/auth.service";
 
 const validationSchema = Yup.object({
   phoneOrGmail: Yup.string().required("وارد کردن شماره همراه الزامی است"),
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
 
-const EnterUserInfo = ( ) => {
+const EnterUserInfo = () => {
   const { nextStep, setActiveStep } = useContext(StepContext);
   setActiveStep(1);
+
+  const {
+    mutate,
+    isPending,
+    // isError,
+    // error,
+    // data
+  } = useMutation({
+    mutationFn: loginUser,
+    onSuccess: (response) => {
+      console.log(response);
+    },
+
+    onError: (error) => {
+      console.log(error.response?.data?.message);
+    },
+  });
 
   return (
     <section dir="rtl" className="w-full 2xl:w-3/4">
@@ -36,7 +55,7 @@ const EnterUserInfo = ( ) => {
       <Formik
         initialValues={{ phoneOrGmail: "", password: "", rememberMe: false }}
         validationSchema={validationSchema}
-        onSubmit={() => nextStep()}
+        onSubmit={(values) => mutate(values)}
       >
         {({ isSubmitting }) => (
           <Form className="flex flex-col gap-4">
@@ -47,27 +66,27 @@ const EnterUserInfo = ( ) => {
               label="شماره همراه یا ایمیل"
             />
             <PasswordFormField />
-            <div className="flex items-center justify-between mt-2">
+            <div className="flex items-center justify-between mt-2 text-center">
               <label className="flex cursor-pointer items-center gap-2">
                 <Field
                   type="checkbox"
                   name="rememberMe"
                   className="appearance-none size-6 border rounded-lg border-(--input-border) bg-(--surface-secondary-hover) checked:bg-(--main-blue) checked:border-transparent cursor-pointer duration-50"
                 />
-                <span className="text-[18px] bold text-(--text-primary)">
+                <span className="text-[16px] lg:text-[18px] bold text-(--text-primary)">
                   مرا به خاطر بسپار
                 </span>
               </label>
 
               <Link
                 to="/auth/forgot-password"
-                className="flex w-fit items-center gap-2 rounded-full bg-(--surface-secondary) hover:bg-(--surface-secondary-hover) duration-200 px-5 py-2.5 text-[16px] font-semibold text-(--main-blue) cursor-pointer"
+                className="flex w-fit items-center gap-2 rounded-full bg-(--surface-secondary) hover:bg-(--surface-secondary-hover) duration-200 px-5 py-2.5 text-[14px] lg:text-[16px] font-semibold text-(--main-blue) cursor-pointer"
               >
                 رمزعبور را فراموش کردید؟
               </Link>
             </div>
             <FormSumbitBtn
-              sumbitHandler={isSubmitting}
+              sumbitHandler={isPending}
               buttonText="ورود به حساب"
             />
           </Form>

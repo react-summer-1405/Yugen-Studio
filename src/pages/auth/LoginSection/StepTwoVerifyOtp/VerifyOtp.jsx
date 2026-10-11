@@ -16,7 +16,7 @@ const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
-const VerifyOtp = ({ onSubmit }) => {
+const VerifyOtp = ( ) => {
   const { prevStep } = useContext(StepContext);
   const navigateTo = useNavigate();
 
