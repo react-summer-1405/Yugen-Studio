@@ -4,6 +4,7 @@ import ListingLayout from "../../../layout/listing/ListingLayout";
 import { getCoursesWithPagination } from "../../../core/services/courses/course.service";
 import CourseCard from "../../../common/components/content-card/cards/CourseCard";
 import ContentSkeleton from "../../../common/components/content-card/ContentSkeleton";
+import CourseFilterSection from "./components/CourseFilterSection";
 
 const CoursePage = () => {
   const {
@@ -31,7 +32,7 @@ const CoursePage = () => {
         textLineOne={"یک شروع قوی برای یادگیری یک مسئله"}
         textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
       />
-      <ListingLayout>
+      <ListingLayout filters={<CourseFilterSection courses={courseFilterDtos}/>}>
         {isLoading &&
           [...Array(9)].map((_, index) => (
             <ContentSkeleton key={index} variant={"course"} />

@@ -65,7 +65,7 @@ const EnterPhoneNum = () => {
             ورود به حساب کاربری
           </Link>
         </span>
-        <AuthNavLink text="صفحه اصلی" path="/home" icon={HomeBtn} />
+        <AuthNavLink text="صفحه اصلی" path="/" icon={HomeBtn} />
       </AuthBottomContent>
     </section>
   );
