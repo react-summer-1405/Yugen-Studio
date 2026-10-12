@@ -3,40 +3,48 @@ import HomeBtn from "../../svg/HomeBtn.svg?react";
 import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import FormField from "../../components/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthNavLink from "../../components/AuthNavLink";
 import AuthBottomContent from "../../components/AuthBottomContent";
 import PasswordFormField from "../../components/PasswordFormField";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { StepContext } from "../../context/StepContext";
 import { useMutation } from "@tanstack/react-query";
 import { loginUser } from "../../../../core/services/auth/auth.service";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
-  phoneOrGmail: Yup.string().required("وارد کردن شماره همراه الزامی است"),
+  phoneOrGmail: Yup.string().required(
+    "وارد کردن شماره همراه یا ایمیل الزامی است",
+  ),
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
 
 const EnterUserInfo = () => {
   const { nextStep, setActiveStep } = useContext(StepContext);
-  setActiveStep(1);
+  useEffect(() => {
+    setActiveStep(1);
+  }, [setActiveStep]);
+
+  const navigateToPath = useNavigate();
 
   const {
     mutate,
     isPending,
-    // isError,
-    // error,
-    // data
   } = useMutation({
     mutationFn: loginUser,
     onSuccess: (response) => {
-      console.log(response);
+      // nextStep(); will add after knowing how the 2fa api check works
+      navigateToPath("/");
+      toast.success(response?.data?.message);
     },
 
     onError: (error) => {
-      console.log(error.response?.data?.message);
+      toast.error(
+        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+      );
     },
   });
 
@@ -57,40 +65,42 @@ const EnterUserInfo = () => {
         validationSchema={validationSchema}
         onSubmit={(values) => mutate(values)}
       >
-        {({ isSubmitting }) => (
-          <Form className="flex flex-col gap-4">
-            <FormField
-              name="phoneOrGmail"
-              type="text"
-              placeholder="شماره همراه یا ایمیل خود را وارد کنید"
-              label="شماره همراه یا ایمیل"
-            />
-            <PasswordFormField />
-            <div className="flex items-center justify-between mt-2 text-center">
-              <label className="flex cursor-pointer items-center gap-2">
-                <Field
-                  type="checkbox"
-                  name="rememberMe"
-                  className="appearance-none size-6 border rounded-lg border-(--input-border) bg-(--surface-secondary-hover) checked:bg-(--main-blue) checked:border-transparent cursor-pointer duration-50"
-                />
-                <span className="text-[16px] lg:text-[18px] bold text-(--text-primary)">
-                  مرا به خاطر بسپار
-                </span>
-              </label>
+        <Form className="flex flex-col gap-4">
+          <FormField
+            name="phoneOrGmail"
+            type="text"
+            placeholder="شماره همراه یا ایمیل خود را وارد کنید"
+            label="شماره همراه یا ایمیل"
+          />
+          <PasswordFormField />
+          <div className="flex items-center justify-between mt-2 text-center">
+            <label
+              className={`flex items-center gap-2 ${isPending ? "cursor-not-allowed" : "cursor-pointer"}`}
+            >
+              <Field
+                type="checkbox"
+                name="rememberMe"
+                disabled={isPending}
+                className="appearance-none size-6 border rounded-lg border-(--input-border) bg-(--surface-secondary-hover) checked:bg-(--main-blue) checked:border-transparent cursor-pointer duration-50 disabled:cursor-not-allowed"
+              />
+              <span className="text-[16px] lg:text-[18px] bold text-(--text-primary)">
+                مرا به خاطر بسپار
+              </span>
+            </label>
 
-              <Link
-                to="/auth/forgot-password"
-                className="flex w-fit items-center gap-2 rounded-full bg-(--surface-secondary) hover:bg-(--surface-secondary-hover) duration-200 px-5 py-2.5 text-[14px] lg:text-[16px] font-semibold text-(--main-blue) cursor-pointer"
-              >
-                رمزعبور را فراموش کردید؟
-              </Link>
-            </div>
-            <FormSumbitBtn
-              sumbitHandler={isPending}
-              buttonText="ورود به حساب"
-            />
-          </Form>
-        )}
+            <Link
+              to="/auth/forgot-password"
+              className="flex w-fit items-center gap-2 rounded-full bg-(--surface-secondary) hover:bg-(--surface-secondary-hover) duration-200 px-5 py-2.5 text-[14px] lg:text-[16px] font-semibold text-(--main-blue) cursor-pointer"
+            >
+              رمزعبور را فراموش کردید؟
+            </Link>
+          </div>
+          <FormSumbitBtn
+            isPending={isPending}
+            buttonText="ورود به حساب"
+            loadingText="در حال ورود..."
+          />
+        </Form>
       </Formik>
       <AuthBottomContent>
         <span

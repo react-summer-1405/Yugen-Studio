@@ -1,8 +1,10 @@
+import { useState } from "react";
 import AuthSection from "../components/AuthSection";
 import AuthStepContent from "../components/AuthStepContent";
-import EnterPhoneNum from "./StepOneEnterPhoneNum/EnterPhoneNum";
+import EnterEmail from "./StepOneEnterPhoneNum/EnterEmail";
 import CompleteRegister from "./StepThreeCompleteRegister/CompleteRegister";
 import VerifyOtp from "./StepTwoVerifyOtp/VerifyOtp";
+import { RegisterContext } from "./context/RegisterContext";
 
 const RegisterSection = () => {
   const registerSteps = [
@@ -11,15 +13,23 @@ const RegisterSection = () => {
     { title: "وارد کردن اطلاعات شخصی" },
   ];
 
-  const registerStepsComponents = [EnterPhoneNum, VerifyOtp, CompleteRegister];
+  const registerStepsComponents = [EnterEmail, VerifyOtp, CompleteRegister];
+
+  const [registerData, setRegisterData] = useState({
+    gmail: "",
+    phoneNumber: "",
+    password: "",
+  });
 
   return (
-    <AuthSection stepsList={registerSteps}>
-      <AuthStepContent
-        stepsList={registerSteps}
-        stepsComponents={registerStepsComponents}
-      />
-    </AuthSection>
+    <RegisterContext.Provider value={{ registerData, setRegisterData }}>
+      <AuthSection stepsList={registerSteps}>
+        <AuthStepContent
+          stepsList={registerSteps}
+          stepsComponents={registerStepsComponents}
+        />
+      </AuthSection>
+    </RegisterContext.Provider>
   );
 };
 export default RegisterSection;

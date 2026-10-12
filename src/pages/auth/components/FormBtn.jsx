@@ -1,11 +1,15 @@
-const FormSumbitBtn = ({ sumbitHandler, buttonText }) => {
+import LoadingSpinner from "../svg/loadingSpinner.svg?react";
+const FormSumbitBtn = ({ isPending, buttonText, loadingText }) => {
   return (
     <button
       type="submit"
-      disabled={sumbitHandler}
-      className="mt-3 p-3.5 w-full rounded-full bg-(--main-blue) text-white transition-opacity duration-200 cursor-pointer hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+      disabled={isPending}
+      className="mt-3 p-3.5 w-full rounded-full bg-(--main-blue) text-white transition-opacity duration-200 cursor-pointer hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-80"
     >
-      {buttonText}
+      <div className=" flex justify-center items-center gap-3">
+        {isPending && <LoadingSpinner className="size-6" />}
+        {isPending ? loadingText : buttonText}
+      </div>
     </button>
   );
 };

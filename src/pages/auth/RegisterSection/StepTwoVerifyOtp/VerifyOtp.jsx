@@ -8,15 +8,35 @@ import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import ResendCodeTimer from "./components/Timer";
 import AuthBackBtn from "../../components/AuthBackBtn";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { StepContext } from "../../context/StepContext";
+import { useMutation } from "@tanstack/react-query";
+import { verifyMessage } from "../../../../core/services/auth/auth.service";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
 const VerifyOtp = () => {
-  const { nextStep, prevStep } = useContext(StepContext);
+  const { nextStep, prevStep, setActiveStep } = useContext(StepContext);
+
+  useEffect(() => {
+    setActiveStep(1);
+  }, [setActiveStep]);
+
+  const { isPending, mutate } = useMutation({
+    mutationFn: verifyMessage,
+    onSuccess: (response) => {
+      nextStep();
+      toast.success(response.data?.message ?? "کد شما تایید شد");
+    },
+    onError: (error) => {
+      toast.error(
+        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+      );
+    },
+  });
 
   return (
     <section dir="rtl" className="w-full 2xl:w-3/4">
@@ -33,22 +53,24 @@ const VerifyOtp = () => {
         </AuthTitleDesc>
       </div>
       <Formik
-        initialValues={{ phoneNumber: "" }}
+        initialValues={{ verifyCode: "" }}
         validationSchema={validationSchema}
-        onSubmit={() => nextStep()}
+        onSubmit={(values) => mutate(values)}
       >
-        {({ isSubmitting }) => (
-          <Form className="flex flex-col gap-4">
-            <FormField
-              name="verifyCode"
-              type="text"
-              placeholder="کد تایید خود را وارد کنید"
-              label="کد تایید"
-            />
-            <ResendCodeTimer />
-            <FormSumbitBtn sumbitHandler={isSubmitting} buttonText="تایید" />
-          </Form>
-        )}
+        <Form className="flex flex-col gap-4">
+          <FormField
+            name="verifyCode"
+            type="text"
+            placeholder="کد تایید خود را وارد کنید"
+            label="کد تایید"
+          />
+          <ResendCodeTimer />
+          <FormSumbitBtn
+            isPending={isPending}
+            buttonText="تایید"
+            loadingText="در حال تایید"
+          />
+        </Form>
       </Formik>
       <AuthBottomContent>
         <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
