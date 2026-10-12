@@ -26,9 +26,9 @@ const BlogPage = () => {
     <>
       <HeroSectionsMainText
         addClass="mt-20"
-        titleTextLineOne="شروع ماجراجویی جدید"
-        textLineOne={"یک شروع قوی برای یادگیری یک مسئله"}
-        textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
+        titleTextLineOne= "اطلاعات بیشتر ، درک بهتر"
+        textLineOne={"ما در بلاگ ها اطلاعات شما رو نسبت به"}
+        textLineTwo={"تکنولوژی ای که یاد میگیرید بیشتر میکنیم"}
       />
       <ListingLayout>
 
