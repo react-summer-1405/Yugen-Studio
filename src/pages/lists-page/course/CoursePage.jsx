@@ -54,10 +54,6 @@ const CoursePage = () => {
         
         {!isLoading && (courseFilterDtos.length == 0) && <span>داده ای یافت نشد!</span>}
 
-        {!isLoading && courseFilterDtos.length == 0 && (
-          <span>داده ای یافت نشد!</span>
-        )}
-
         {!isLoading &&
           courseFilterDtos.length >= 1 &&
           courseFilterDtos.map((item) => (

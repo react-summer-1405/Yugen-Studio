@@ -104,9 +104,3 @@ body {
   --rdp-range_middle-color: var(--text-primary);
   --rdp-range_middle-background-color: var(--filter-inputs);
 }
-
-.rdp-root.calendar-picker {
-  --rdp-accent-color: var(--main-blue);
-  --rdp-range_middle-color: var(--text-primary);
-  --rdp-range_middle-background-color: var(--filter-inputs);
-}
