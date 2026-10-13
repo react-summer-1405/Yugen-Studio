@@ -39,7 +39,9 @@ const EnterEmail = () => {
         gmail: formData.gmail,
       }));
 
-      toast.success(response.data?.message ?? "کد تایید برای شما ارسال شد");
+      console.log(formData)
+
+      toast.success("کد تایید برای شما ارسال شد");
     },
     onError: (error) => {
       toast.error(

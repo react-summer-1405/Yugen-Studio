@@ -32,7 +32,9 @@ const CoursePage = () => {
         textLineOne={"یک شروع قوی برای یادگیری یک مسئله"}
         textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
       />
-      <ListingLayout filters={<CourseFilterSection courses={courseFilterDtos}/>}>
+      <ListingLayout
+        filters={<CourseFilterSection courses={courseFilterDtos} />}
+      >
         {isLoading &&
           [...Array(9)].map((_, index) => (
             <ContentSkeleton key={index} variant={"course"} />

@@ -7,6 +7,8 @@ import LoginSection from "../../pages/auth/LoginSection/LoginSection";
 import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
 import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import BlogPage from "../../pages/lists-page/blog/BlogPage";
+import CourseDetails from "../../pages/details-page/course/CourseDetails";
+import BlogDetails from "../../pages/details-page/blog/BlogDetails";
 
 const router = createBrowserRouter([
   {
@@ -14,8 +16,20 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <Landing /> },
-      { path: "courses", element: <CoursePage /> },
-      { path: "blogs", element: <BlogPage /> },
+      {
+        path: "courses",
+        children: [
+          { index: true, element: <CoursePage /> },
+          { path: ":courseId", element: <CourseDetails /> },
+        ],
+      },
+      {
+        path: "blogs",
+        children: [
+          { index: true, element: <BlogPage /> },
+          { path: ":blogId", element: <BlogDetails /> },
+        ],
+      },
     ],
   },
   {
@@ -26,7 +40,6 @@ const router = createBrowserRouter([
       { path: "login", element: <LoginSection /> },
       { path: "register", element: <RegisterSection /> },
       { path: "forgot-password", element: <ForgotPassSection /> },
-
     ],
   },
 ]);

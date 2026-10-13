@@ -6,24 +6,25 @@ import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
-import ResendCodeTimer from "./components/Timer";
+import ResendCodeTimer from "./components/ResendCodeTimer";
 import AuthBackBtn from "../../components/AuthBackBtn";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { StepContext } from "../../context/StepContext";
 import { useMutation } from "@tanstack/react-query";
-import { verifyMessage } from "../../../../core/services/auth/auth.service";
+import {
+  sendVerifyMessage,
+  verifyMessage,
+} from "../../../../core/services/auth/auth.service";
 import { toast } from "react-toastify";
+import { RegisterContext } from "../context/RegisterContext";
 
 const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
 const VerifyOtp = () => {
-  const { nextStep, prevStep, setActiveStep } = useContext(StepContext);
-
-  useEffect(() => {
-    setActiveStep(1);
-  }, [setActiveStep]);
+  const { nextStep, prevStep } = useContext(StepContext);
+  const { registerData } = useContext(RegisterContext);
 
   const { isPending, mutate } = useMutation({
     mutationFn: verifyMessage,
@@ -37,6 +38,27 @@ const VerifyOtp = () => {
       );
     },
   });
+
+  const { mutateAsync } = useMutation({
+    mutationFn: sendVerifyMessage,
+  });
+
+  const handleResend = async () => {
+    try {
+      await mutateAsync({
+        gmail: registerData.gmail,
+      });
+
+      toast.success("کد تایید دوباره ارسال شد");
+      return true;
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message ?? "خطایی در ارسال مجدد کد رخ داد",
+      );
+
+      return false;
+    }
+  };
 
   return (
     <section dir="rtl" className="w-full 2xl:w-3/4">
@@ -64,7 +86,7 @@ const VerifyOtp = () => {
             placeholder="کد تایید خود را وارد کنید"
             label="کد تایید"
           />
-          <ResendCodeTimer />
+          <ResendCodeTimer handleResend={handleResend} />
           <FormSumbitBtn
             isPending={isPending}
             buttonText="تایید"
