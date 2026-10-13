@@ -1,4 +1,4 @@
-const CardContainer = ({ children, image, articleWidth }) => {
+const CardContainer = ({ children, image, articleWidth , title}) => {
   return (
     <article className={`${articleWidth}`}>
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm">
@@ -12,7 +12,10 @@ const CardContainer = ({ children, image, articleWidth }) => {
         />
       </div>
 
-      <div className="mt-3">{children}</div>
+      <div className="mt-3">
+        <h2 className="bold text-2xl h-7.5 truncate" title={title}>{title ?? 'بلاگ'}</h2>
+        {children}
+      </div>
     </article>
   );
 };

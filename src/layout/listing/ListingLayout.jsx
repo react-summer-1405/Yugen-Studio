@@ -4,10 +4,10 @@ const ListingLayout = ({ children, filters, sort }) => {
   return (
     <>
       <Container
-        addClass="min-h-200 flex gap-5 justify-between mt-20"
+        addClass="min-h-200 flex gap-5 justify-between mt-10"
         as="main"
       >
-        <aside className="border-2 sticky top-5 rounded-4xl border-(--gray-400) w-75 h-164 mt-15 px-4 py-5 box-border">
+        <aside className="border-2 sticky top-5 rounded-4xl border-(--gray-400) w-75 h-fit mt-15 px-4 py-5 box-border">
           <h2 className="text-2xl bold">فیلتر</h2>
           {filters}
         </aside>

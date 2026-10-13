@@ -98,3 +98,9 @@ body {
     "GRAD" 0,
     "opsz" 24;
 }
+
+.rdp-root.calendar-picker {
+  --rdp-accent-color: var(--main-blue);
+  --rdp-range_middle-color: var(--text-primary);
+  --rdp-range_middle-background-color: var(--filter-inputs);
+}

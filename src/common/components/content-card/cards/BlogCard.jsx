@@ -4,6 +4,7 @@ import { dateConversion } from "../../../../utils/dateConversion";
 import CardContainer from "../CardContainer";
 
 const BlogCard = ({
+  title ,
   addUserFullName,
   updateDate,
   currentView,
@@ -14,9 +15,10 @@ const BlogCard = ({
     <CardContainer
       image={currentImageAddressTumb}
       articleWidth={`w-95 sm:w-110 lg:w-115 xl:w-120 ${addClassArticle}`}
+      title={title}
     >
       <div className="flex items-center justify-between gap-3 text-sm text-(--text-primary)/60 mt-1 ">
-        <span>{addUserFullName}</span>
+        <span>{addUserFullName ?? ''}</span>
 
         <div className="whitespace-nowrap flex gap-3 bold mt-1">
           <span className="flex items-center gap-1">
