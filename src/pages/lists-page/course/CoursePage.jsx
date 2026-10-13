@@ -40,7 +40,6 @@ const CoursePage = () => {
   });
 
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
-  console.log(isError)
 
   return (
     <>

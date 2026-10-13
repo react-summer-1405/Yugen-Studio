@@ -54,7 +54,7 @@ const BlogPage = () => {
         
         {isError && !news.length && <RefetchButton onClick={refetch}/>}
         
-        {!isLoading && (news.length == 0) && <span className="mt-5">داده ای یافت نشد!</span>}
+        {!isLoading && !isError && (news.length == 0) && <span className="mt-5">داده ای یافت نشد!</span>}
 
         {!isLoading &&
           (news.length >= 1) &&

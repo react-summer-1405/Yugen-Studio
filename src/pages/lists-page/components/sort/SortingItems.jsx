@@ -1,13 +1,13 @@
 import { useState } from "react";
 import CancelIcon from "../../svg/cancelIcon.svg?react";
 
-const SortingItems = ({ title}) => {
-  const [isSelected, setIsSelected] = useState(false);
+const SortingItems = ({ title, value, setSort, selected }) => {
+  const isSelected = selected === value;
   return (
     <button
       type="button"
       onClick={() => {
-        setIsSelected((prev) => !prev);
+        setSort(isSelected ? "" : value);
       }}
       className={`h-12 px-5 text-lg flex items-center justify-center gap-3 rounded-full border cursor-pointer transition-all ${
         isSelected
