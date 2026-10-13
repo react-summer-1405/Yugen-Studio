@@ -8,19 +8,19 @@ import CourseFilterSection from "./components/CourseFilterSection";
 import { useFilterParams } from "../../../hook/useFilterParams";
 
 const CoursePage = () => {
-  const {get} = useFilterParams()
-  
+  const { get } = useFilterParams();
+
   const filter = {
     rowsOfPage: 9,
-    pageNumber: Number(get('PageNumber') || 1),
-    courseLevelId: get('courseLevelId') || null,
-    teacherId: get('TeacherId') || null,
+    pageNumber: Number(get("PageNumber") || 1),
+    courseLevelId: get("courseLevelId") || null,
+    teacherId: get("TeacherId") || null,
     query: get("Query") || null,
     costDown: get("CostDown") || null,
     costUp: get("CostUp") || null,
     startDate: get("StartDate") || null,
     endDate: get("endDate") || null,
-  }
+  };
 
   const {
     data: courses = [],
@@ -29,9 +29,8 @@ const CoursePage = () => {
     isLoading,
     // refetch,
   } = useQuery({
-    queryKey: ["courses", "list", "pagination" , filter],
-    queryFn: () =>
-      getCoursesWithPagination(filter),
+    queryKey: ["courses", "list", "pagination", filter],
+    queryFn: () => getCoursesWithPagination(filter),
     select: (response) => response.data,
     staleTime: 1000 * 60 * 10,
     gcTime: 1000 * 60 * 15,
@@ -47,9 +46,7 @@ const CoursePage = () => {
         textLineOne={"یک شروع قوی برای یادگیری یک مسئله"}
         textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
       />
-      <ListingLayout
-        filters={<CourseFilterSection/>}
-      >
+      <ListingLayout filters={<CourseFilterSection />}>
         {isLoading &&
           [...Array(9)].map((_, index) => (
             <ContentSkeleton key={index} variant={"course"} />
@@ -57,8 +54,12 @@ const CoursePage = () => {
         
         {!isLoading && (courseFilterDtos.length == 0) && <span>داده ای یافت نشد!</span>}
 
+        {!isLoading && courseFilterDtos.length == 0 && (
+          <span>داده ای یافت نشد!</span>
+        )}
+
         {!isLoading &&
-          (courseFilterDtos.length >= 1) &&
+          courseFilterDtos.length >= 1 &&
           courseFilterDtos.map((item) => (
             <CourseCard key={item.courseId} {...item} />
           ))}

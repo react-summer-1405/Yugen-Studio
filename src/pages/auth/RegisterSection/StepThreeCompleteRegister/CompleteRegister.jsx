@@ -6,16 +6,34 @@ import FormField from "../../components/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import { useNavigate } from "react-router-dom";
 import PasswordFormField from "../../components/PasswordFormField";
+import { useContext } from "react";
+import { RegisterContext } from "../context/RegisterContext";
+import { useMutation } from "@tanstack/react-query";
+import { registerUser } from "../../../../core/services/auth/auth.service";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
-  email: Yup.string()
-    .email("ایمیل وارد شده معتبر نیست")
-    .required("وارد کردن شماره همراه الزامی است"),
+  phoneNumber: Yup.string().required("وارد کردن شماره همراه الزامی است"),
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
 
-const CompleteRegister = ({ onSubmit }) => {
+const CompleteRegister = () => {
   const navigateTo = useNavigate();
+
+  const { registerData } = useContext(RegisterContext);
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: registerUser,
+    onSuccess: (response) => {
+      navigateTo("/auth/login");
+      toast.success(response.data?.message ?? "اکانت شما با موفقیت ساخته شد");
+    },
+    onError: (error) => {
+      toast.error(
+        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+      );
+    },
+  });
 
   return (
     <section dir="rtl" className="w-full 2xl:w-3/4">
@@ -27,28 +45,31 @@ const CompleteRegister = ({ onSubmit }) => {
       </div>
 
       <Formik
-        initialValues={{ email: "", password: "" }}
+        initialValues={{ phoneNumber: "", password: "" }}
         validationSchema={validationSchema}
-        onSubmit={onSubmit}
+        onSubmit={(formData) => {
+          mutate({
+            ...registerData,
+            ...formData,
+          });
+        }}
       >
-        {({ isSubmitting }) => (
-          <Form className="flex flex-col gap-4">
-            <FormField
-              name="email"
-              type="email"
-              placeholder="ایمیل خود را وارد کنید"
-              label="ایمیل"
+        <Form className="flex flex-col gap-4">
+          <FormField
+            name="phoneNumber"
+            type="tel"
+            placeholder="شماره همراه خود را وارد کنید"
+            label="شماره همراه"
+          />
+          <PasswordFormField />
+          <div>
+            <FormSumbitBtn
+              isPending={isPending}
+              buttonText="تایید"
+              loadingText="در حال تایید..."
             />
-            <PasswordFormField />
-            <div
-              onClick={() => {
-                navigateTo("/auth/login");
-              }}
-            >
-              <FormSumbitBtn sumbitHandler={isSubmitting} buttonText="تایید" />
-            </div>
-          </Form>
-        )}
+          </div>
+        </Form>
       </Formik>
     </section>
   );
