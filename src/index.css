@@ -44,6 +44,7 @@ body {
   --teachers-muted: #f6f6f6;
   --skeleton-bg: #eaeaea;
   --filter-inputs : #F1F1F1;
+  --sort-border : #FF5353 ;
 
   --auth-visual-bg: #f1f1f1;
   --input-bg: transparent;
@@ -77,7 +78,7 @@ body {
   --teachers-muted: #c7c7c7;
   --skeleton-bg: #303030;
   --filter-inputs : #222423;
-
+  --sort-border : #FF5353 ;
 
   --auth-visual-bg: #242729;
   --input-bg: transparent;

@@ -6,6 +6,9 @@ import CourseCard from "../../../common/components/content-card/cards/CourseCard
 import ContentSkeleton from "../../../common/components/content-card/ContentSkeleton";
 import CourseFilterSection from "./components/CourseFilterSection";
 import { useFilterParams } from "../../../hook/useFilterParams";
+import CourseSortSection from "./components/CourseSortSection";
+import FetchLoading from "../../../common/components/FetchLoading";
+import RefetchButton from "../../../common/components/RefetchButton";
 
 const CoursePage = () => {
   const { get } = useFilterParams();
@@ -24,10 +27,10 @@ const CoursePage = () => {
 
   const {
     data: courses = [],
-    // isError,
-    // error,
+    isError,
+    isFetching,
     isLoading,
-    // refetch,
+    refetch,
   } = useQuery({
     queryKey: ["courses", "list", "pagination", filter],
     queryFn: () => getCoursesWithPagination(filter),
@@ -37,6 +40,7 @@ const CoursePage = () => {
   });
 
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
+  console.log(isError)
 
   return (
     <>
@@ -46,14 +50,18 @@ const CoursePage = () => {
         textLineOne={"یک شروع قوی برای یادگیری یک مسئله"}
         textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
       />
-      <ListingLayout filters={<CourseFilterSection />}>
+      <ListingLayout filters={<CourseFilterSection />} sort={<CourseSortSection/>}>
         {isLoading &&
           [...Array(9)].map((_, index) => (
             <ContentSkeleton key={index} variant={"course"} />
           ))}
         
-        {!isLoading && (courseFilterDtos.length == 0) && <span>داده ای یافت نشد!</span>}
-
+        {isFetching && !isLoading && <FetchLoading />}
+        
+        {isError && !courseFilterDtos.length && <RefetchButton onClick={refetch}/>}
+        
+        {!isLoading &&  !isError && (courseFilterDtos.length == 0) && <span className="mt-5">داده ای یافت نشد!</span>}
+        
         {!isLoading &&
           courseFilterDtos.length >= 1 &&
           courseFilterDtos.map((item) => (

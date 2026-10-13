@@ -6,6 +6,9 @@ import BlogCard from "../../../common/components/content-card/cards/BlogCard";
 import ContentSkeleton from "../../../common/components/content-card/ContentSkeleton";
 import BlogFilterSection from "./components/BlogFilterSection";
 import { useFilterParams } from "../../../hook/useFilterParams";
+import BlogSortSection from './components/BlogSortSection'
+import FetchLoading from "../../../common/components/FetchLoading";
+import RefetchButton from "../../../common/components/RefetchButton";
 
 const BlogPage = () => {
   const { get } = useFilterParams();
@@ -19,10 +22,10 @@ const BlogPage = () => {
   };
   const {
     data: blogs = [],
-    // isError,
-    // error,
+    isError,
+    isFetching,
     isLoading,
-    // refetch,
+    refetch,
   } = useQuery({
     queryKey: ["blog", "list", "pagination" , filter],
     queryFn: () => getNewsWithPagination(filter),
@@ -41,13 +44,17 @@ const BlogPage = () => {
         textLineOne={"ما در بلاگ ها اطلاعات شما رو نسبت به"}
         textLineTwo={"تکنولوژی ای که یاد میگیرید بیشتر میکنیم"}
       />
-      <ListingLayout filters={<BlogFilterSection />}>
+      <ListingLayout filters={<BlogFilterSection />} sort={<BlogSortSection/>}>
         {isLoading &&
           [...Array(9)].map((_, index) => (
             <ContentSkeleton key={index} variant={"blog"} />
           ))}
         
-        {!isLoading && (news.length == 0) && <span>داده ای یافت نشد!</span>}
+        {isFetching && !isLoading && <FetchLoading />}
+        
+        {isError && !news.length && <RefetchButton onClick={refetch}/>}
+        
+        {!isLoading && (news.length == 0) && <span className="mt-5">داده ای یافت نشد!</span>}
 
         {!isLoading &&
           (news.length >= 1) &&
