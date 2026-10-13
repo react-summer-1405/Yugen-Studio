@@ -1,6 +1,6 @@
 import Container from "../../components/Container";
 
-const ListingLayout = ({ children, filters, sort }) => {
+const ListingLayout = ({ children, filters, sort , paginationContainer , fetchLoading }) => {
   return (
     <>
       <Container
@@ -17,9 +17,13 @@ const ListingLayout = ({ children, filters, sort }) => {
             <h4 className="text-xl bold">ترتیب</h4>
             {sort}
           </div>
+
+          {fetchLoading && <div className="mt-5">{fetchLoading}</div>}
+
           <div className="flex flex-wrap justify-center gap-10 mt-5">
             {children}
           </div>
+        {paginationContainer}
         </section>
       </Container>
     </>

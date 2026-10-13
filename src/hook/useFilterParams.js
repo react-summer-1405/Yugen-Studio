@@ -5,8 +5,6 @@ export const useFilterParams = () => {
 
   const get = (key) => searchParams.get(key) ?? "";
 
-  const has = (key) => searchParams.has(key);
-
   const set = ({ key, value }) => {
     setSearchParams(
       (prev) => {
@@ -38,5 +36,16 @@ export const useFilterParams = () => {
     );
   };
 
-  return { searchParams, set, get, has, setMany };
+  const setPagination = ({ key, value }) => {
+    setSearchParams(
+      (prev) => {
+        const urlSearch = new URLSearchParams(prev)
+        if (value == "" || value == null || value == "all") urlSearch.delete(key)
+        else urlSearch.set(key, value)
+        return urlSearch
+      },
+    )
+  }
+
+  return { searchParams, set, get, setMany , setPagination};
 };

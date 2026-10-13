@@ -1,8 +1,18 @@
 import CardContainer from "../CardContainer";
 
-const CourseCard = ({title , teacherName, cost, imageAddress }) => {
+const CourseCard = ({
+  title,
+  teacherName,
+  cost,
+  imageAddress,
+  addClassArticle,
+}) => {
   return (
-    <CardContainer image={imageAddress} articleWidth={"w-80 sm:w-85"} title={title}>
+    <CardContainer
+      image={imageAddress}
+      articleWidth={`w-80 sm:w-85 ${addClassArticle}`}
+      title={title}
+    >
       <div className="flex items-center justify-between gap-3 text-sm text-(--text-primary)/60 mt-1 ">
         <span>{teacherName}</span>
 

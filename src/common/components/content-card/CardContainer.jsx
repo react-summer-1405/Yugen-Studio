@@ -1,6 +1,6 @@
 const CardContainer = ({ children, image, articleWidth , title}) => {
   return (
-    <article className={`${articleWidth}`}>
+    <article className={`transition-all ${articleWidth}`}>
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm">
         <img
           src={

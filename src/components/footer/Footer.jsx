@@ -14,7 +14,7 @@ const footerLinks = [
 
 const Footer = () => {
   return (
-    <footer className="border-t border-(--gray-400) w-[97%] mx-auto py-8 mt-20 px-8
+    <footer className="border-t border-(--gray-400) w-[97%] mx-auto py-8 mt-10 px-8
     flex flex-col items-center justify-between gap-8 md:flex-row">
           <MainLogo addClass="w-60!" />
 

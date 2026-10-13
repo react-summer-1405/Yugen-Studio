@@ -9,7 +9,8 @@ const BlogCard = ({
   updateDate,
   currentView,
   currentImageAddressTumb,
-  addClassArticle
+  addClassArticle,
+  
 }) => {
   return (
     <CardContainer

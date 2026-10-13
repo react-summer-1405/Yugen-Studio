@@ -19,6 +19,7 @@
     "radix-ui": "^1.7.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
+    "react-responsive-pagination": "^2.14.1",
     "react-router-dom": "^7.18.4",
     "react-toastify": "^11.1.0",
     "tailwindcss": "^4.3.3",
