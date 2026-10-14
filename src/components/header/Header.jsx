@@ -5,7 +5,7 @@ import ActionBtn from "../../common/components/ActionBtn";
 import MobileMenu from "./components/MobileMenu ";
 import MainLogo from "../../common/components/MainLogo";
 import MenuIcon from "./svg/menu.svg?react";
-import Peppe from "./svg/peppe.svg?react";
+import Peppe from "../../common/svg/peppe.svg?react";
 import BottomArrow from "../../common/svg/bottomArrow.svg?react";
 import { useNavigate } from "react-router-dom";
 

@@ -56,6 +56,9 @@ body {
   --checkbox-border: #dadada;
   --step-inactive: #e5e5e5;
   --error-text: #ef4444;
+
+  --student-shell-bg: #242424;
+  --logout-red : #FF5353;
 }
 
 .dark {
@@ -90,6 +93,9 @@ body {
   --checkbox-border: #555b5f;
   --step-inactive: #4a4f52;
   --error-text: #f87171;
+
+  --student-shell-bg: #242424;
+  --logout-red : #FF5353;
 }
 
 .material-symbols-rounded {
