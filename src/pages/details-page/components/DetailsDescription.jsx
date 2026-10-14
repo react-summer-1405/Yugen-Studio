@@ -21,7 +21,7 @@ const DetailsDescription = () => {
     <section dir="rtl" className="mt-10 flex flex-col gap-5">
       <h2 className="text-[20px] bold text-(--text-secondary)">توضیحات دوره</h2>
       <div className="flex flex-col gap-7 text-[16px] lg:text-lg text-justify">
-        {Array.from({ length: 3 }, (_, index) => (
+        {[...Array(3)].map((_, index) => (
           <p key={index}>{placeholderText}</p>
         ))}
       </div>
