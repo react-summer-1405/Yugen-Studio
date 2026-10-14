@@ -3,7 +3,7 @@ import MainLogo from "../../common/components/MainLogo";
 import SocialGroupLinks from "../../common/components/SocialGroupLinks";
 
 const footerLinks = [
-  { title: "خانه", path: "/home" },
+  { title: "خانه", path: "/" },
   { title: "دوره ها", path: "/courses" },
   { title: "بلاگ ها", path: "/blogs" },
   { title: "اساتید", path: "/teachers" },

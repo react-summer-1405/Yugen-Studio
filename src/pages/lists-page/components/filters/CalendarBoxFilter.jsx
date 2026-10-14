@@ -52,7 +52,7 @@ const CalendarBoxFilter = () => {
         <Popover.Content
           sideOffset={5}
           align="start"
-          className="z-50 w-fit p-3 rounded-2xl border border-(--gray-400) bg-(--page-bg) shadow-xl"
+          className="z-80 w-fit p-3 rounded-2xl border border-(--gray-400) bg-(--page-bg) shadow-xl"
         >
           <DayPicker
             className="calendar-picker"

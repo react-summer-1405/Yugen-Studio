@@ -37,7 +37,7 @@ const SelectBoxFilter = ({ id, placeholder, itemsList = [{value:'' , text:''}], 
         <Select.Content
           position="popper"
           sideOffset={4}
-          className="w-(--radix-select-trigger-width) max-h-100 overflow-y-auto bg-(--page-bg) rounded-2xl shadow-sm border border-(--gray-400) p-2"
+          className="z-80 w-(--radix-select-trigger-width) max-h-100 overflow-y-auto bg-(--page-bg) rounded-2xl shadow-sm border border-(--gray-400) p-2"
         >
           <Select.Viewport>
             <SelectItems value={"all"} text={"هیچکدام"} />

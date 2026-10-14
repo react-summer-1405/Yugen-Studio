@@ -9,13 +9,13 @@ const SortingItems = ({ title, value, setSort, selected }) => {
       onClick={() => {
         setSort(isSelected ? "" : value);
       }}
-      className={`h-12 px-5 text-lg flex items-center justify-center gap-3 rounded-full border cursor-pointer transition-all ${
+      className={`h-10 lg:h-12 px-4 lg:px-5 test-base lg:text-lg flex items-center justify-center gap-3 rounded-full border cursor-pointer transition-all ${
         isSelected
           ? "border-(--sort-border) text-(--sort-border)"
           : "border-(--text-primary) text-(--text-primary) hover:border-(--sort-border)/90 hover:text-(--sort-border)/90"
       }`}
     >
-      {isSelected && <CancelIcon className="size-5" />}
+      {isSelected && <CancelIcon className="size-4 lg:size-5" />}
 
       <span>{title}</span>
     </button>
