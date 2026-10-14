@@ -9,7 +9,7 @@ import { useFilterParams } from "../../../hook/useFilterParams";
 import BlogSortSection from "./components/BlogSortSection";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
-import Pagination from "../components/pagination/Pagination";
+import Pagination from "../../../common/components/pagination/Pagination";
 
 const BlogPage = () => {
   const { get } = useFilterParams();

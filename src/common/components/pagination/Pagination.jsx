@@ -1,6 +1,6 @@
 import ResponsivePagination from "react-responsive-pagination";
-import { useFilterParams } from "../../../../hook/useFilterParams";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
+import { useFilterParams } from "../../../hook/useFilterParams";
 
 const Pagination = ({ totalCount, rowOfPage }) => {
   const pageCount = Math.ceil(totalCount / rowOfPage);
