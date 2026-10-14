@@ -1,9 +1,14 @@
 import ActionBtn from "./ActionBtn";
-import Moon from "./header-actions/svg/moon.svg?react";
+import Moon from "../../common/svg/moon.svg?react";
+import Sun from "../../common/svg/sun.svg?react";
+import { useState } from "react";
 
 const DarkModeBtn = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
   const toggleDarkMode = () => {
     document.documentElement.classList.toggle("dark");
+    setIsDarkMode(!isDarkMode);
   };
 
   return (
@@ -11,7 +16,11 @@ const DarkModeBtn = () => {
       onClick={toggleDarkMode}
       addClass={"bg-(--action-bg) flex items-center justify-center"}
     >
-      <Moon className="w-5 h-5" />
+      {isDarkMode ? (
+        <Sun className="size-8 text-(--action-icon)" />
+      ) : (
+        <Moon className="size-5 text-(--action-icon)" />
+      )}
     </ActionBtn>
   );
 };

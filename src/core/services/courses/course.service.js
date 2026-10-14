@@ -8,11 +8,19 @@ export const getCoursesTop = (count) => {
   });
 };
 
-export const getCoursesWithPagination = ({rowsOfPage , pageNumber}) => {
-    return apiClient.get("/Home/GetCoursesWithPagination", {
-        params: {
-            RowsOfPage: rowsOfPage,
-            PageNumber : pageNumber
-      }
+export const getCoursesWithPagination = ({ rowsOfPage, pageNumber }) => {
+  return apiClient.get("/Home/GetCoursesWithPagination", {
+    params: {
+      RowsOfPage: rowsOfPage,
+      PageNumber: pageNumber,
+    },
+  });
+};
+
+export const getCourseDetails = ({ CourseId }) => {
+  return apiClient.get("/Home/GetCourseDetails", {
+    params: {
+      CourseId,
+    },
   });
 };

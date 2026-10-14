@@ -59,8 +59,8 @@ body {
 
 .dark {
   --page-bg: #1a1c1d;
-  --action-bg: #2b2b2b;
-  --action-icon: #ffffff;
+  --action-bg: #F1F1F1;
+  --action-icon: #2b2b2b;
   --nav-bg: #242424;
   --mobile-menu-bg: #242424;
   --white: #ffffff;
