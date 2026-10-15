@@ -20,6 +20,8 @@ const BlogPage = () => {
     startDate: get("StartDate") || null,
     endDate: get("endDate") || null,
     query: get("Query") || null,
+    sortingCol: get('SortingCol') || null,
+    SortType : get('SortType') || null,
   };
   const {
     data: blogs = [],

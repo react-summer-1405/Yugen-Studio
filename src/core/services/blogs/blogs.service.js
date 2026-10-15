@@ -7,6 +7,8 @@ export const getNewsWithPagination = ({
   newsCategoryId,
   startDate,
   endDate,
+  sortingCol,
+  sortType,
 }) => {
   return apiClient.get("/News", {
     params: {
@@ -16,6 +18,8 @@ export const getNewsWithPagination = ({
       NewsCategoryId: newsCategoryId,
       StartDate: startDate,
       EndDate: endDate,
+      SortingCol: sortingCol,
+      SortType : sortType,
     },
   });
 };

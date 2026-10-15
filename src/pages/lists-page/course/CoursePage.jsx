@@ -24,6 +24,8 @@ const CoursePage = () => {
     costUp: get("CostUp") || null,
     startDate: get("StartDate") || null,
     endDate: get("endDate") || null,
+    sortingCol: get('SortingCol') || null,
+    SortType : get('SortType') || null,
   };
 
   const {

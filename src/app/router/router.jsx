@@ -48,7 +48,7 @@ const router = createBrowserRouter([
     path: '/student',
     element: <StudentLayout />,
     children: [
-      { index: true, element: <Navigate to={'dashboard'} /> },
+      { index: true, element: <Navigate to={'dashboard'} replace/> },
       {path: 'dashboard', element: <StudentDashboard/>,}
     ]
   }
