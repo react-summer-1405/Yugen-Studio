@@ -1,4 +1,4 @@
-import CalendarIcon from "../../svg/calendarIcon.svg?react";
+import CalendarIcon from "../../../../common/svg/calendarIcon.svg?react";
 import FiltersContainer from "./FiltersContainer";
 import CalendarBoxFilter from "./CalendarBoxFilter";
 

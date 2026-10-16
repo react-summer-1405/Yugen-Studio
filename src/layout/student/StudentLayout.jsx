@@ -4,16 +4,18 @@ import StudentSidebar from "./StudentSidebar";
 
 const StudentLayout = () => {
   return (
-    <div className="h-screen flex overflow-y-auto bg-(--student-shell-bg)">
+    <div className=" h-dvh flex overflow-hidden bg-(--student-shell-bg)">
       <aside className="w-60 hidden lg:block">
-        <StudentSidebar/>
+        <StudentSidebar />
       </aside>
 
       <div className="flex flex-1 flex-col">
         <StudentHeader />
 
-        <main className="mx-4 mb-4 p-5 box-border flex-1 rounded-3xl bg-(--page-bg)">
-          <Outlet />
+        <main className="mx-4 mb-4 flex min-h-0 min-w-0 flex-1 flex-col rounded-3xl bg-(--page-bg) p-1">
+          <div className="student-scroll flex flex-col h-full w-full overflow-y-auto p-4">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

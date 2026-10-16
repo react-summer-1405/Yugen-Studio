@@ -24,6 +24,24 @@ body {
   font-family: danaBold;
 }
 
+.student-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--student-scroll-thumb) transparent;
+}
+
+.student-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.student-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.student-scroll::-webkit-scrollbar-thumb {
+  background: var(--student-scroll-thumb);
+  border-radius: 999px;
+}
+
 :root {
   --page-bg: #fcfcfc;
   --action-bg: #2f2f2f;
@@ -43,8 +61,8 @@ body {
   --teachers-text: #fcfcfc;
   --teachers-muted: #f6f6f6;
   --skeleton-bg: #eaeaea;
-  --filter-inputs : #F1F1F1;
-  --sort-border : #FF5353 ;
+  --filter-inputs: #f1f1f1;
+  --sort-border: #ff5353;
 
   --auth-visual-bg: #f1f1f1;
   --input-bg: transparent;
@@ -58,44 +76,66 @@ body {
   --error-text: #ef4444;
 
   --student-shell-bg: #242424;
-  --logout-red : #FF5353;
+  --student-content-bg: #fcfcfc;
+  --student-card-bg: #f6f6f6;
+  --student-table-head-bg: #f0f0f0;
+  --student-border: #e5e5e5;
+  --logout-red: #ff5353;
+  --comment-card-bg: #f6f6f6;
+
+  --profile-progress-fill: #FFDE37;
+  --profile-progress-track: #DCDCDC;
+  --student-scroll-thumb: #d1d1d1;
+  --table-th-bg : #F1F1F1 ;
+  --table-level-tb : #FF37F5;
 }
 
 .dark {
-  --page-bg: #1a1c1d;
-  --action-bg: #2b2b2b;
-  --action-icon: #ffffff;
-  --nav-bg: #242424;
-  --mobile-menu-bg: #242424;
+  --page-bg: #171a1f;
+  --action-bg: #2a2f36;
+  --action-icon: #f5f6f8;
+  --nav-bg: #22262b;
+  --mobile-menu-bg: #22262b;
   --white: #ffffff;
   --main-blue: #3772ff;
-  --gray-400: #3a3a3a;
-  --text-primary: #f3f3f3;
-  --text-secondary: #a6aaad;
-  --text-muted: #7f8589;
-  --service-bg: #1c1c1c;
-  --social-btn: #2a2a2a;
-  --teachers-bg: #202020;
-  --teachers-panel-bg: #292929;
-  --teachers-text: #f8f8f8;
-  --teachers-muted: #c7c7c7;
-  --skeleton-bg: #303030;
-  --filter-inputs : #222423;
-  --sort-border : #FF5353 ;
+  --gray-400: #373e47;
+  --text-primary: #f5f6f8;
+  --text-secondary: #adb5bf;
+  --text-muted: #89929c;
+  --service-bg: #1d2127;
+  --social-btn: #292e35;
+  --teachers-bg: #1e2227;
+  --teachers-panel-bg: #272c33;
+  --teachers-text: #f5f6f8;
+  --teachers-muted: #c2c8d0;
+  --skeleton-bg: #2d333b;
+  --filter-inputs: #22262d;
+  --sort-border: #ff5353;
 
-  --auth-visual-bg: #242729;
+  --auth-visual-bg: #20242b;
   --input-bg: transparent;
-  --input-border: #555b5f;
-  --input-placeholder: #858b8f;
-  --surface-secondary: #242729;
-  --surface-secondary-hover: #2d3133;
-  --checkbox-bg: #2a2d2f;
-  --checkbox-border: #555b5f;
-  --step-inactive: #4a4f52;
+  --input-border: #464e58;
+  --input-placeholder: #939ba5;
+  --surface-secondary: #23272e;
+  --surface-secondary-hover: #2c323a;
+  --checkbox-bg: #272c33;
+  --checkbox-border: #4b535d;
+  --step-inactive: #464d56;
   --error-text: #f87171;
 
-  --student-shell-bg: #242424;
-  --logout-red : #FF5353;
+  --student-shell-bg: #15171a;
+  --student-content-bg: #1c2025;
+  --student-card-bg: #23282e;
+  --student-table-head-bg: #2b3037;
+  --student-border: #373e47;
+  --logout-red: #ff5353;
+  --comment-card-bg: #23282e;
+
+  --profile-progress-fill: #ffdb30;
+  --profile-progress-track: #494949;
+  --student-scroll-thumb: #555555;
+  --table-th-bg: #252A31;
+  --table-level-tb : #FF37F5;
 }
 
 .material-symbols-rounded {

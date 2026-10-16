@@ -27,10 +27,10 @@ const sidebarItems = [
   { text: "پرداخت ها", path: "/student/payments", Icon: MoneySend },
 ];
 
-const StudentSidebar = () => {
+const StudentSidebar = ({onClick}) => {
   return (
     <div className="h-full px-4 py-6 flex flex-col text-(--white)">
-      <div className="flex justify-end ">
+      <div className="flex justify-start lg:justify-center ">
         <MainLogo addClass="h-8!" />
       </div>
 
@@ -39,6 +39,7 @@ const StudentSidebar = () => {
           <NavLink
             key={path}
             to={path}
+            onClick={onClick}
             className={({ isActive }) =>
               `px-3 py-3 rounded-xl flex items-center gap-3 text-lg transition-colors ${
                 isActive
