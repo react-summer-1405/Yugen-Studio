@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Popover } from "radix-ui";
 import { DayPicker, faIR } from "@daypicker/persian";
-import { dateConversion } from "../../../../utils/dateConversion";
+import { dateConversion } from "../../../utils/dateConversion";
 import "@daypicker/react/style.css";
-import { useFilterParams } from "../../../../hook/useFilterParams";
+import { useFilterParams } from "../../../hook/useFilterParams";
 
 const CalendarBoxFilter = () => {
   const { setMany } = useFilterParams();
@@ -23,17 +23,17 @@ const CalendarBoxFilter = () => {
       { key: "EndDate", value: dateRange.to.toISOString() },
     ]);
 
-    setIsOpen(false)
+    setIsOpen(false);
   };
 
   const handleClear = () => {
     setDateRange(undefined);
-  
+
     setMany([
       { key: "StartDate", value: null },
       { key: "EndDate", value: null },
     ]);
-  
+
     setIsOpen(false);
   };
 

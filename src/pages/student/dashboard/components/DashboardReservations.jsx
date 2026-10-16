@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import StudentTable from "../../components/table/StudentTable";
 import TitleSections from "./TitleSections";
-import ViewIcon from "../svg/viewIcon.svg?react";
+import ViewIcon from "../../svg/viewIcon.svg?react";
 import ActionBtn from "../../../../common/components/ActionBtn";
 
 const courses = [
@@ -66,9 +66,9 @@ const columns = [
     id: "close",
     header: "",
     cell: () => (
-      <button addClass={"cursor-pointer text-center text-(--logout-red)"}>
+      <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
         ✖
-      </button>
+      </ActionBtn>
     ),
   },
 ];
@@ -76,7 +76,7 @@ const columns = [
 const DashboardReservations = () => {
   return (
     <section className="h-full p-4 flex flex-col gap-4 rounded-2xl bg-(--student-card-bg)">
-      <TitleSections title={"رزرو من"} path={"my-reservations"} />
+      <TitleSections title={"رزرو من"} path={"reservations"} />
 
       <div className="flex-1">
         <StudentTable data={courses} columns={columns} />

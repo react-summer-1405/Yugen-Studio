@@ -1,8 +1,6 @@
-import { useState } from "react";
 import CancelIcon from "../../svg/cancelIcon.svg?react";
 
 const SortingItems = ({ title, value, setSort, selected, direction = 'asc' }) => {
-  // const isSelected = (selected.value + selected.type) === (value + direction);
   const isSelected = (selected.value == value) && (selected.type == direction);
   return (
     <button

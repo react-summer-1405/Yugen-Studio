@@ -2,12 +2,12 @@ import ResponsivePagination from "react-responsive-pagination";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import { useFilterParams } from "../../../hook/useFilterParams";
 
-const Pagination = ({ totalCount, rowOfPage }) => {
+const Pagination = ({ totalCount, rowOfPage , mt='mt-15'}) => {
   const pageCount = Math.ceil(totalCount / rowOfPage);
   const { setPagination, get } = useFilterParams();
   if (pageCount <= 1) return <></>;
   return (
-    <div className="flex justify-center w-full mt-15" dir="ltr">
+    <div className={`flex justify-center w-full ${mt}`} dir="ltr">
       <ResponsivePagination
         total={pageCount}
         current={Number(get("PageNumber")) || 1}

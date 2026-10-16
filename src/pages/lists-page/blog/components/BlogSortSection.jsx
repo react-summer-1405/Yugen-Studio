@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import SortingItems from "../../components/sort/SortingItems";
 import { useFilterParams } from "../../../../hook/useFilterParams";
+import SortingItems from "../../../../common/components/sort/SortingItems";
 
 const BlogSortSection = () => {
-  const [sortSelect, setSetsortSelect] = useState({ value: "", type: "" });
+  const [sortSelect, setSortSelect] = useState({ value: "", type: "" });
 
   const { setMany } = useFilterParams();
   useEffect(() => {
@@ -18,13 +18,13 @@ const BlogSortSection = () => {
       <SortingItems
         title="جدیدترین"
         value="insertDate"
-        setSort={setSetsortSelect}
+        setSort={setSortSelect}
         selected={sortSelect}
       />
       <SortingItems
         title="محبوب‌ترین"
         value="currentLikeCount"
-        setSort={setSetsortSelect}
+        setSort={setSortSelect}
         selected={sortSelect}
       />
     </>

@@ -11,6 +11,10 @@ import CourseDetails from "../../pages/details-page/course/CourseDetails";
 import BlogDetails from "../../pages/details-page/blog/BlogDetails";
 import StudentLayout from "../../layout/student/StudentLayout";
 import StudentDashboard from "../../pages/student/dashboard/StudentDashboard";
+import MyCoursesPage from "../../pages/student/courses/MyCoursesPage";
+import FavoriteCoursesPage from "../../pages/student/favorites/FavoriteCoursesPage";
+import FavoriteBlogsPage from "../../pages/student/favorites/FavoriteBlogsPage";
+import MyReservationsPage from "../../pages/student/reservations/MyReservationsPage";
 
 const router = createBrowserRouter([
   {
@@ -45,13 +49,20 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: '/student',
+    path: "/student",
     element: <StudentLayout />,
     children: [
-      { index: true, element: <Navigate to={'dashboard'} replace/> },
-      {path: 'dashboard', element: <StudentDashboard/>,}
-    ]
-  }
+      { index: true, element: <Navigate to={"dashboard"} replace /> },
+      { path: "dashboard", element: <StudentDashboard /> },
+      { path: "my-courses", element: <MyCoursesPage /> },
+      { path: "reservations", element: <MyReservationsPage /> },
+      {
+        path: "favorites", children: [
+        {path: 'courses' , element : <FavoriteCoursesPage/>},
+        {path: 'blogs' , element : <FavoriteBlogsPage/>}
+      ] },
+    ],
+  },
 ]);
 
 export default router;

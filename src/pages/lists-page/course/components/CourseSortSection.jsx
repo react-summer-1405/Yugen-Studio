@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import SortingItems from "../../components/sort/SortingItems";
 import { useFilterParams } from "../../../../hook/useFilterParams";
+import SortingItems from "../../../../common/components/sort/SortingItems";
 
 const CourseSortSection = () => {
-  const [sortSelect, setSetsortSelect] = useState({ value: "", type: "" });
+  const [sortSelect, setSortSelect] = useState({ value: "", type: "" });
 
   const { setMany } = useFilterParams();
   useEffect(() => {
@@ -18,26 +18,26 @@ const CourseSortSection = () => {
       <SortingItems
         title="جدیدترین"
         value="startTime"
-        setSort={setSetsortSelect}
+        setSort={setSortSelect}
         selected={sortSelect}
       />
       <SortingItems
         title="محبوب‌ترین"
         value="likeCount"
-        setSort={setSetsortSelect}
+        setSort={setSortSelect}
         selected={sortSelect}
       />
       <SortingItems
         title="گران‌ترین"
         value="cost"
-        setSort={setSetsortSelect}
+        setSort={setSortSelect}
         selected={sortSelect}
         direction="DESC"
       />
       <SortingItems
         title="ارزان‌ترین"
         value="cost"
-        setSort={setSetsortSelect}
+        setSort={setSortSelect}
         selected={sortSelect}
       />
     </>

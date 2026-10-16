@@ -1,6 +1,6 @@
 import StudentTable from "../../components/table/StudentTable";
 import { Link } from "react-router-dom";
-import ViewIcon from '../svg/viewIcon.svg?react'
+import ViewIcon from '../../svg/viewIcon.svg?react'
 import TitleSections from "./TitleSections";
 
 const courses = [

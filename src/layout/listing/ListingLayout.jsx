@@ -22,7 +22,7 @@ const ListingLayout = ({
         </aside>
 
         <section className="w-full md:w-[78%]">
-          <div className="h-10 gap-2 lg:gap-4 items-center text-(--text-primary) lg:px-9 hidden md:flex">
+          <div className="h-10 gap-2 lg:gap-4 items-center lg:px-9 hidden md:flex">
             <h4 className="text-lg lg:text-xl bold">ترتیب</h4>
             {sort}
           </div>
