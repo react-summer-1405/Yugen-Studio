@@ -2,7 +2,7 @@ import { tableFeatures, useTable } from "@tanstack/react-table";
 
 const features = tableFeatures({});
 
-const StudentTable = ({ data=[], columns=[] }) => {
+const StudentTable = ({ data = [], columns = [] }) => {
   const table = useTable({
     features,
     data,
@@ -10,8 +10,8 @@ const StudentTable = ({ data=[], columns=[] }) => {
   });
 
   return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-full min-w-160 border-separate border-spacing-0 text-right text-base">
+    <div className="w-full min-w-0 overflow-x-auto rounded-xl border shadow-md sm:shadow-none border-(--gray-400) sm:border-0">
+      <table className="w-full min-w-180 border-separate border-spacing-0 text-right text-base">
         <thead>
           <tr>
             {table.getHeaderGroups()[0]?.headers.map((header) => (

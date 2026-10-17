@@ -4,13 +4,16 @@ import SearchBoxFilter from "../../../../common/components/filter/SearchBoxFilte
 const FavoriteToolBar = () => {
   return (
     <>
-      <div className="flex-1">
-        <SearchBoxFilter inputPlaceholder={"دوره مورد نظر را جست‌جو کنید..."} />
+      <div className="flex px-15 sm:px-0 flex-col sm:flex-row gap-3">
+        <div className="w-full sm:w-65 lg:w-80">
+          <SearchBoxFilter
+            inputPlaceholder={"دوره مورد نظر را جست‌جو کنید..."}
+          />
+        </div>
+        <div className="w-full sm:w-65 lg:w-80">
+          <CalendarFilter />
+        </div>
       </div>
-      <div className="flex-1">
-        <CalendarFilter />
-      </div>
-      <div className=" flex-3"></div>
     </>
   );
 };

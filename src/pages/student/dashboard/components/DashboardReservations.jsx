@@ -76,7 +76,7 @@ const columns = [
 const DashboardReservations = () => {
   return (
     <section className="h-full p-4 flex flex-col gap-4 rounded-2xl bg-(--student-card-bg)">
-      <TitleSections title={"رزرو من"} path={"reservations"} />
+      <TitleSections title={"رزرو من"} path={"/student/reservations"} />
 
       <div className="flex-1">
         <StudentTable data={courses} columns={columns} />

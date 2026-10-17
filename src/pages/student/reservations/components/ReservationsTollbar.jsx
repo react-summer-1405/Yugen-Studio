@@ -7,11 +7,15 @@ const ReservationsTollbar = () => {
   const [filterSelect, setFiltertSelect] = useState({ value: "", type: "" });
   return (
     <>
-      <div className="flex-1">
-        <SearchBoxFilter inputPlaceholder={"دوره مورد نظر را جست‌جو کنید..."} />
-      </div>
-      <div className="flex-1">
-        <CalendarFilter />
+      <div className="flex px-15 sm:px-0 flex-col sm:flex-row gap-3">
+        <div className="w-full sm:w-65 lg:w-80">
+          <SearchBoxFilter
+            inputPlaceholder={"دوره مورد نظر را جست‌جو کنید..."}
+          />
+        </div>
+        <div className="w-full sm:w-65 lg:w-80">
+          <CalendarFilter />
+        </div>
       </div>
       <div className="flex-3 gap-2 lg:gap-4 mt-10 items-center flex">
         <h4 className="text-lg lg:text-xl bold">ترتیب</h4>

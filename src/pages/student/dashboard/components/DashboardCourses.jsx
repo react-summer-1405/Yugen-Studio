@@ -65,7 +65,7 @@ const columns = [
 const DashboardCourses = () => {
   return (
     <section className="h-full p-4 flex flex-col gap-4 rounded-2xl bg-(--student-card-bg)">
-      <TitleSections title={'دوره من'} path={'my-course'}/>
+      <TitleSections title={'دوره من'} path={'/student/my-courses'}/>
 
       <div className="flex-1">
         <StudentTable data={courses} columns={columns} />

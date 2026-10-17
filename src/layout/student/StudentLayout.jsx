@@ -9,11 +9,11 @@ const StudentLayout = () => {
         <StudentSidebar />
       </aside>
 
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 min-w-0 flex-col">
         <StudentHeader />
 
         <main className="mx-4 mb-4 flex min-h-0 min-w-0 flex-1 flex-col rounded-3xl bg-(--page-bg) p-1">
-          <div className="student-scroll flex flex-col h-full w-full overflow-y-auto p-4">
+          <div className="student-scroll flex flex-col h-full w-full min-w-0 overflow-y-auto p-4">
             <Outlet />
           </div>
         </main>
