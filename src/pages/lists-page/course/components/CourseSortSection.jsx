@@ -1,33 +1,43 @@
-import { useState } from "react";
-import SortingItems from "../../components/sort/SortingItems";
+import { useEffect, useState } from "react";
+import { useFilterParams } from "../../../../hook/useFilterParams";
+import SortingItems from "../../../../common/components/sort/SortingItems";
 
 const CourseSortSection = () => {
-  const [sortSelect, setSetsortSelect] = useState("");
+  const [sortSelect, setSortSelect] = useState({ value: "", type: "" });
+
+  const { setMany } = useFilterParams();
+  useEffect(() => {
+    setMany([
+      { key: "SortingCol", value: sortSelect.value },
+      { key: "SortType", value: sortSelect.type },
+    ]);
+  }, [sortSelect]);
 
   return (
     <>
       <SortingItems
         title="جدیدترین"
-        value="new"
-        setSort={setSetsortSelect}
+        value="startTime"
+        setSort={setSortSelect}
         selected={sortSelect}
       />
       <SortingItems
         title="محبوب‌ترین"
-        value="popular"
-        setSort={setSetsortSelect}
+        value="likeCount"
+        setSort={setSortSelect}
         selected={sortSelect}
       />
       <SortingItems
         title="گران‌ترین"
-        value="expensive"
-        setSort={setSetsortSelect}
+        value="cost"
+        setSort={setSortSelect}
         selected={sortSelect}
+        direction="DESC"
       />
       <SortingItems
         title="ارزان‌ترین"
-        value="cheap"
-        setSort={setSetsortSelect}
+        value="cost"
+        setSort={setSortSelect}
         selected={sortSelect}
       />
     </>

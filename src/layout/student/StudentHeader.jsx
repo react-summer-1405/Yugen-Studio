@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import HeaderActions from "../../common/components/header-actions/HeaderActions";
 import Pepe from "../../common/svg/peppe.svg?react";
+import MobileModeSideNav from "./components/MobileModeSideNav";
 
 const navLinkItems = [
   { text: "صفحه اصلی", path: "/" },
@@ -14,7 +15,7 @@ const StudentHeader = () => {
       <div className="flex items-center gap-3">
         <Pepe className="size-11 shrink-0" />
         <div className="flex flex-col">
-          <span className="truncate min-w-0 md:max-w-40 xl:max-w-60">
+          <span className="truncate min-w-0 max-w-45 md:max-w-40 xl:max-w-60">
             امیر حسین پور محمد زاده ی زابلی
           </span>
           <span className="text-sm text-(--white)/70">دانشجو</span>
@@ -33,8 +34,9 @@ const StudentHeader = () => {
         ))}
       </nav>
       
-      <div className="justify-self-end">
+      <div className="justify-self-end flex gap-2">
         <HeaderActions addClass="flex" bellAddClass="bg-(--action-bg)" />
+        <MobileModeSideNav/>
       </div>
     </header>
   );

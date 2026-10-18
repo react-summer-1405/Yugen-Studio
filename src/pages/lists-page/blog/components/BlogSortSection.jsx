@@ -1,21 +1,30 @@
-import { useState } from "react";
-import SortingItems from "../../components/sort/SortingItems";
+import { useEffect, useState } from "react";
+import { useFilterParams } from "../../../../hook/useFilterParams";
+import SortingItems from "../../../../common/components/sort/SortingItems";
 
 const BlogSortSection = () => {
-  const [sortSelect, setSetsortSelect] = useState("");
+  const [sortSelect, setSortSelect] = useState({ value: "", type: "" });
+
+  const { setMany } = useFilterParams();
+  useEffect(() => {
+    setMany([
+      { key: "SortingCol", value: sortSelect.value },
+      { key: "SortType", value: sortSelect.type },
+    ]);
+  }, [sortSelect]);
 
   return (
     <>
       <SortingItems
         title="جدیدترین"
-        value="new"
-        setSort={setSetsortSelect}
+        value="insertDate"
+        setSort={setSortSelect}
         selected={sortSelect}
       />
       <SortingItems
         title="محبوب‌ترین"
-        value="popular"
-        setSort={setSetsortSelect}
+        value="currentLikeCount"
+        setSort={setSortSelect}
         selected={sortSelect}
       />
     </>

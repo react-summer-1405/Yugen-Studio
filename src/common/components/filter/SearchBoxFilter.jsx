@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useFilterParams } from "../../../../hook/useFilterParams";
+import { useFilterParams } from "../../../hook/useFilterParams";
 import SearchIcon from "../../svg/searchIcon.svg?react";
-import FiltersContainer from "./FiltersContainer";
+import FiltersContainer from "../../../pages/lists-page/components/filters/FiltersContainer";
 
 const SearchBoxFilter = ({ inputPlaceholder }) => {
   const { set, get } = useFilterParams();
@@ -12,7 +12,7 @@ const SearchBoxFilter = ({ inputPlaceholder }) => {
       Icon={SearchIcon}
       htmlFor={"courseSearch"}
     >
-      <div className=" h-11 rounded-2xl flex items-center bg-(--filter-inputs) overflow-hidden">
+      <div className="h-11 rounded-2xl flex items-center bg-(--filter-inputs) overflow-hidden">
         <input
           id="courseSearch"
           type="search"

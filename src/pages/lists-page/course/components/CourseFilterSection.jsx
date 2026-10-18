@@ -1,17 +1,17 @@
-import CalendarFilter from "../../components/filters/CalendarFilter";
+import CalendarFilter from "../../../../common/components/filter/CalendarFilter";
 import LevelFiter from "../../components/filters/LevelFiter";
 import PriceFilter from "../../components/filters/PriceFilter";
-import SearchBoxFilter from "../../components/filters/SearchBoxFilter";
+import SearchBoxFilter from "../../../../common/components/filter/SearchBoxFilter";
 import TeachersFilter from "../../components/filters/TeachersFilter";
 
 const CourseFilterSection = () => {
   return (
     <>
       <SearchBoxFilter inputPlaceholder={"دوره مورد نظر را جست‌جو کنید..."} />
-      <LevelFiter/>
+      <LevelFiter />
       <TeachersFilter />
       <PriceFilter />
-      <CalendarFilter/>
+      <CalendarFilter />
     </>
   );
 };
