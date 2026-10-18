@@ -32,7 +32,7 @@ const CourseSortSection = () => {
         value="cost"
         setSort={setSortSelect}
         selected={sortSelect}
-        direction="DESC"
+        direction="desc"
       />
       <SortingItems
         title="ارزان‌ترین"
