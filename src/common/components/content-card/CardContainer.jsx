@@ -1,12 +1,12 @@
 import { useNavigate } from "react-router-dom";
 
-const CardContainer = ({ children, image, articleWidth, courseId }) => {
+const CardContainer = ({ children, image, articleWidth, courseId, title }) => {
   const navigateToPath = useNavigate();
 
   return (
     <article
-      className={`${articleWidth}`}
-      onClick={() => navigateToPath(`details/${courseId}`)}
+      className={`transition-all ${articleWidth}`}
+      onClick={() => navigateToPath(`/courses/details/${courseId}`)}
     >
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm cursor-pointer">
         <img
@@ -19,7 +19,12 @@ const CardContainer = ({ children, image, articleWidth, courseId }) => {
         />
       </div>
 
-      <div className="mt-3">{children}</div>
+      <div className="mt-3">
+        <h2 className="bold text-2xl h-7.5 truncate" title={title}>
+          {title ?? "بلاگ"}
+        </h2>
+        {children}
+      </div>
     </article>
   );
 };

@@ -5,14 +5,14 @@ import { useQuery } from "@tanstack/react-query";
 import ContentSkeleton from "../../../common/components/content-card/ContentSkeleton";
 import LinkToListPageBtn from "./LinkToListPageBtn";
 import CourseCard from "../../../common/components/content-card/cards/CourseCard";
+import RefetchButton from "../../../common/components/RefetchButton";
 
 const PopularCourses = () => {
   const {
     data: courses = [],
     isError,
-    // error,
     isLoading,
-    // refetch,
+    refetch,
   } = useQuery({
     queryKey: ["courses", "top", 4],
     queryFn: () => getCoursesTop(4),
@@ -30,16 +30,12 @@ const PopularCourses = () => {
             <ContentSkeleton key={index} variant={"course"} />
           ))}
 
-        {isError && !courses.length && (
-          <p className="">مشکلی در دریافت اطلاعات پیش آمده !</p>
-        )}
+        {isError && !courses.length && <RefetchButton onClick={refetch} />}
 
         {!isLoading &&
           !isError &&
-          courses.length &&
-          courses.map((item) => (
-            <CourseCard key={item.courseId} {...item} />
-          ))}
+          courses.length >= 1 &&
+          courses.map((item) => <CourseCard key={item.courseId} {...item} />)}
       </div>
 
       <LinkToListPageBtn link={"/courses"} />

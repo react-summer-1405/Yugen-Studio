@@ -2,7 +2,7 @@ import { Formik, Form } from "formik";
 import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
-import FormField from "../../components/FormField";
+import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthBackBtn from "../../components/AuthBackBtn";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
@@ -16,7 +16,7 @@ const validationSchema = Yup.object({
     .required("وارد کردن ایمیل الزامی است"),
 });
 
-const EnterEmail = ( ) => {
+const EnterEmail = () => {
   const navigateTo = useNavigate();
   const { nextStep } = useContext(StepContext);
 

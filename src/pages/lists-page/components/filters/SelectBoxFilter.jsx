@@ -1,5 +1,6 @@
 import { Select } from "radix-ui";
 import ArrowIcon from "../../../../common/svg/arrowDown.svg?react";
+import { useFilterParams } from "../../../../hook/useFilterParams";
 
 const SelectItems = ({ value, text }) => {
   return (
@@ -12,12 +13,14 @@ const SelectItems = ({ value, text }) => {
   );
 };
 
-const SelectBoxFilter = ({ id, placeholder, itemsList = [] }) => {
+const SelectBoxFilter = ({ id, placeholder, itemsList = [{value:'' , text:''}], urlKeyName }) => {
+  const { set, get } = useFilterParams();
   return (
     <Select.Root
       dir="rtl"
+      value={get(urlKeyName) || "all"}
       onValueChange={(value) => {
-        console.log(value);
+        set({ key: urlKeyName, value: value });
       }}
     >
       <Select.Trigger
@@ -34,12 +37,12 @@ const SelectBoxFilter = ({ id, placeholder, itemsList = [] }) => {
         <Select.Content
           position="popper"
           sideOffset={4}
-          className="w-(--radix-select-trigger-width) bg-(--page-bg) rounded-2xl shadow-sm border border-(--gray-400) p-2"
+          className="z-80 w-(--radix-select-trigger-width) max-h-100 overflow-y-auto bg-(--page-bg) rounded-2xl shadow-sm border border-(--gray-400) p-2"
         >
           <Select.Viewport>
-            <SelectItems value={""} text={"هیچکدام"} />
+            <SelectItems value={"all"} text={"هیچکدام"} />
             {itemsList.map((el, index) => (
-              <SelectItems value={el.value} text={el.text} />
+              <SelectItems key={index} value={el.value} text={el.text} />
             ))}
           </Select.Viewport>
         </Select.Content>

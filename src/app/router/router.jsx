@@ -8,6 +8,8 @@ import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
 import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import BlogPage from "../../pages/lists-page/blog/BlogPage";
 import BlogDetails from "../../pages/details-page/blog/BlogDetails";
+import StudentLayout from "../../layout/student/StudentLayout";
+import StudentDashboard from "../../pages/student/dashboard/StudentDashboard";
 import CourseDetailsPage from "../../pages/details-page/course/CourseDetailsPage";
 
 const router = createBrowserRouter([
@@ -42,6 +44,14 @@ const router = createBrowserRouter([
       { path: "forgot-password", element: <ForgotPassSection /> },
     ],
   },
+  {
+    path: '/student',
+    element: <StudentLayout />,
+    children: [
+      { index: true, element: <Navigate to={'dashboard'} /> },
+      {path: 'dashboard', element: <StudentDashboard/>,}
+    ]
+  }
 ]);
 
 export default router;

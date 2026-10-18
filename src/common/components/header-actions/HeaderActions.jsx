@@ -3,13 +3,14 @@ import DarkModeBtn from "../DarkModeBtn";
 import Bell from "./svg/bell.svg?react";
 import BellTwo from "./svg/bell2.svg?react";
 
-const HeaderActions = () => {
+const HeaderActions = ({
+  addClass = "hidden md:flex",
+  bellAddClass = "border border-(--gray-400) text-(--text-primary) bg-(--surface)",
+}) => {
   return (
-    <div className="hidden md:flex items-center gap-2">
+    <div className={`items-center gap-2 ${addClass}`}>
       <ActionBtn
-        addClass={
-          "border border-(--gray-400) text-(--text-primary) flex flex-col items-center bg-(--surface) justify-center"
-        }
+        addClass={`flex flex-col items-center justify-center ${bellAddClass}`}
       >
         <Bell className="w-5 h-5" />
         <BellTwo className="w-3 h-1 -mt-0.5" />

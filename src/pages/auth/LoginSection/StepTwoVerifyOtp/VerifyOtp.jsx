@@ -1,5 +1,5 @@
 import { Form, Formik } from "formik";
-import FormField from "../../components/FormField";
+import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthBottomContent from "../../components/AuthBottomContent";
 import * as Yup from "yup";
@@ -16,7 +16,7 @@ const validationSchema = Yup.object({
   verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
 });
 
-const VerifyOtp = ( ) => {
+const VerifyOtp = () => {
   const { prevStep } = useContext(StepContext);
   const navigateTo = useNavigate();
 

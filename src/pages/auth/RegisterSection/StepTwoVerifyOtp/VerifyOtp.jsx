@@ -1,5 +1,5 @@
 import { Form, Formik } from "formik";
-import FormField from "../../components/FormField";
+import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthBottomContent from "../../components/AuthBottomContent";
 import * as Yup from "yup";
@@ -25,6 +25,7 @@ const validationSchema = Yup.object({
 const VerifyOtp = () => {
   const { nextStep, prevStep } = useContext(StepContext);
   const { registerData } = useContext(RegisterContext);
+  console.log(registerData.gmail);
 
   const { isPending, mutate } = useMutation({
     mutationFn: verifyMessage,
@@ -48,7 +49,6 @@ const VerifyOtp = () => {
       await mutateAsync({
         gmail: registerData.gmail,
       });
-
       toast.success("کد تایید دوباره ارسال شد");
       return true;
     } catch (error) {
@@ -77,7 +77,7 @@ const VerifyOtp = () => {
       <Formik
         initialValues={{ verifyCode: "" }}
         validationSchema={validationSchema}
-        onSubmit={(values) => mutate(values)}
+        onSubmit={(values) => mutate({ ...values, gmail: registerData.gmail })}
       >
         <Form className="flex flex-col gap-4">
           <FormField

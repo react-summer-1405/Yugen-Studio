@@ -5,21 +5,21 @@ import ContentSkeleton from "../../../common/components/content-card/ContentSkel
 import LinkToListPageBtn from "./LinkToListPageBtn";
 import BlogCard from "../../../common/components/content-card/cards/BlogCard";
 import { getNewsWithPagination } from "../../../core/services/blogs/blogs.service";
+import RefetchButton from "../../../common/components/RefetchButton";
 
 const PopularBlogs = () => {
   const {
     data: blogs = [],
     isError,
-    // error,
     isLoading,
-    // refetch,
+    refetch,
   } = useQuery({
     queryKey: ["blogs", "top", 3],
     queryFn: () => getNewsWithPagination({ rowsOfPage: "3", pageNumber: "1" }),
     select: (response) => response.data,
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
-  }); 
+  });
 
   const news = blogs?.news ?? [];
 
@@ -32,14 +32,14 @@ const PopularBlogs = () => {
             <ContentSkeleton key={index} variant={"blog"} />
           ))}
 
-        {isError && !blogs.length && <p>مشکلی در دریافت اطلاعات پیش آمده !</p>}
+        {isError && !blogs.length && (
+          <RefetchButton onClick={refetch}/>
+        )}
 
         {!isLoading &&
           !isError &&
-          news.length &&
-          news.map((item) => (
-            <BlogCard key={item.courseId} {...item} />
-          ))}
+          (news.length >=1) &&
+          news.map((item) => <BlogCard key={item.courseId} {...item} />)}
       </div>
 
       <LinkToListPageBtn link={"/blogs"} />

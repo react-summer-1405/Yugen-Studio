@@ -1,14 +1,17 @@
-import { createSelectOptions } from "../../../../utils/createSelectOptions";
-import CategoryFiter from "../../components/filters/CategoryFiter";
+import CalendarFilter from "../../components/filters/CalendarFilter";
+import LevelFiter from "../../components/filters/LevelFiter";
+import PriceFilter from "../../components/filters/PriceFilter";
 import SearchBoxFilter from "../../components/filters/SearchBoxFilter";
+import TeachersFilter from "../../components/filters/TeachersFilter";
 
-const CourseFilterSection = ({ courses }) => {
-  const categoryItems = createSelectOptions({ data: courses, value: 'courseLvlId', text: 'levelName' })
-
+const CourseFilterSection = () => {
   return (
     <>
       <SearchBoxFilter inputPlaceholder={"دوره مورد نظر را جست‌جو کنید..."} />
-      <CategoryFiter list={categoryItems} />
+      <LevelFiter/>
+      <TeachersFilter />
+      <PriceFilter />
+      <CalendarFilter/>
     </>
   );
 };

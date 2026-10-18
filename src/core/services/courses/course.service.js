@@ -8,11 +8,28 @@ export const getCoursesTop = (count) => {
   });
 };
 
-export const getCoursesWithPagination = ({ rowsOfPage, pageNumber }) => {
+export const getCoursesWithPagination = ({
+  rowsOfPage,
+  pageNumber,
+  courseLevelId,
+  teacherId,
+  query,
+  costDown,
+  costUp,
+  startDate,
+  endDate,
+}) => {
   return apiClient.get("/Home/GetCoursesWithPagination", {
     params: {
       RowsOfPage: rowsOfPage,
       PageNumber: pageNumber,
+      courseLevelId: courseLevelId,
+      TeacherId: teacherId,
+      Query: query,
+      CostDown: costDown,
+      CostUp: costUp,
+      StartDate: startDate,
+      EndDate: endDate,
     },
   });
 };
@@ -23,4 +40,8 @@ export const getCourseDetails = ({ CourseId }) => {
       CourseId,
     },
   });
+};
+
+export const getAllCourseLevel = () => {
+  return apiClient.get("/CourseLevel/GetAllCourseLevel");
 };

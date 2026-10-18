@@ -3,12 +3,14 @@ import { ErrorMessage, Field } from "formik";
 const FormField = ({ name, type = "text", placeholder, label, children }) => {
   return (
     <div className="text-[16px]">
-      <label
-        htmlFor={name}
-        className="w-fit font-semibold block mb-3 text-(--text-primary)"
-      >
-        {label}
-      </label>
+      {label && (
+        <label
+          htmlFor={name}
+          className="w-fit font-semibold block mb-3 text-(--text-primary)"
+        >
+          {label}
+        </label>
+      )}
       <div className="flex gap-2 text-(--text-primary) relative">
         <Field
           dir="rtl"

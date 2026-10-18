@@ -1,28 +1,61 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import HeroSectionsMainText from "../../../common/components/HeroSectionsMainText";
 import ListingLayout from "../../../layout/listing/ListingLayout";
 import { getCoursesWithPagination } from "../../../core/services/courses/course.service";
 import CourseCard from "../../../common/components/content-card/cards/CourseCard";
 import ContentSkeleton from "../../../common/components/content-card/ContentSkeleton";
 import CourseFilterSection from "./components/CourseFilterSection";
+import { useFilterParams } from "../../../hook/useFilterParams";
+import CourseSortSection from "./components/CourseSortSection";
+import FetchLoading from "../../../common/components/FetchLoading";
+import RefetchButton from "../../../common/components/RefetchButton";
+import Pagination from "../../../common/components/pagination/Pagination";
+import { resetPageScroll } from "../../../utils/resetPageScroll";
+import { useEffect } from "react";
 
 const CoursePage = () => {
+  const { get } = useFilterParams();
+  
+    useEffect(() => {
+      resetPageScroll();
+    }, []);
+
+  const filter = {
+    rowsOfPage: 9,
+    pageNumber: Number(get("PageNumber") || 1),
+    courseLevelId: get("courseLevelId") || null,
+    teacherId: get("TeacherId") || null,
+    query: get("Query") || null,
+    costDown: get("CostDown") || null,
+    costUp: get("CostUp") || null,
+    startDate: get("StartDate") || null,
+    endDate: get("endDate") || null,
+  };
+
   const {
     data: courses = [],
-    // isError,
-    // error,
+    isError,
+    isFetching,
     isLoading,
-    // refetch,
+    isPlaceholderData,
+    refetch,
   } = useQuery({
-    queryKey: ["courses", "list", "pagination"],
-    queryFn: () =>
-      getCoursesWithPagination({ rowsOfPage: "9", pageNumber: "1" }),
+    queryKey: ["courses", "list", "pagination", filter],
+    queryFn: () => getCoursesWithPagination(filter),
     select: (response) => response.data,
-    staleTime: 1000 * 60 * 5,
-    gcTime: 1000 * 60 * 10,
+    staleTime: 1000 * 60 * 10,
+    gcTime: 1000 * 60 * 15,
+    placeholderData: keepPreviousData,
   });
 
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
+  const hasData = courseFilterDtos?.length > 0;
+  const showSkeleton = isLoading;
+  const showError = isError && !hasData;
+  const showEmpty = !isLoading && !isError && !hasData;
+  const showList = !isLoading && hasData;
+  const showFetching = isFetching && !isLoading && !isPlaceholderData;
+  const showFiltering = isPlaceholderData;
 
   return (
     <>
@@ -33,17 +66,31 @@ const CoursePage = () => {
         textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
       />
       <ListingLayout
-        filters={<CourseFilterSection courses={courseFilterDtos} />}
+        filters={<CourseFilterSection />}
+        sort={<CourseSortSection />}
+        paginationContainer={
+          <Pagination totalCount={courses?.totalCount} rowOfPage={9} />
+        }
+        fetchLoading={(showFetching || showFiltering) && <FetchLoading />}
       >
-        {isLoading &&
+        {showSkeleton &&
           [...Array(9)].map((_, index) => (
             <ContentSkeleton key={index} variant={"course"} />
           ))}
 
-        {!isLoading &&
-          courseFilterDtos.length &&
+        {showError && <RefetchButton onClick={refetch} />}
+
+        {showEmpty && <span className="mt-5">داده ای یافت نشد!</span>}
+
+        {showList &&
           courseFilterDtos.map((item) => (
-            <CourseCard key={item.courseId} {...item} />
+            <CourseCard
+              key={item.courseId}
+              {...item}
+              addClassArticle={
+                isPlaceholderData ? "opacity-70 scale-[0.97]" : ""
+              }
+            />
           ))}
       </ListingLayout>
     </>

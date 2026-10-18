@@ -2,9 +2,12 @@ import ActionBtn from "./ActionBtn";
 import Moon from "../../common/svg/moon.svg?react";
 import Sun from "../../common/svg/sun.svg?react";
 import { useState } from "react";
+// import { useEffect, useState } from "react";
 
 const DarkModeBtn = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(
+    document.documentElement.classList.contains("dark"),
+  );
 
   const toggleDarkMode = () => {
     document.documentElement.classList.toggle("dark");

@@ -1,12 +1,19 @@
 import { useParams } from "react-router-dom";
-import DetailsHero from "../components/DetailsHero";
+import DetailsHero from "../components/hero-section/DetailsHero";
 import { useQuery } from "@tanstack/react-query";
 import { getCourseDetails } from "../../../core/services/courses/course.service";
 import { dateConversion } from "../../../utils/dateConversion";
-import DetailsDescription from "../components/DetailsDescription";
+import DetailsDescription from "../components/description-section/DetailsDescription";
+import CommentsSection from "../../../common/components/comments-section/CommentsSection";
+import { useEffect } from "react";
+import { resetPageScroll } from "../../../utils/resetPageScroll";
 
 const CourseDetailsPage = () => {
   const { CourseId } = useParams();
+
+  useEffect(() => {
+    resetPageScroll();
+  }, []);
 
   const {
     data: course,
@@ -21,9 +28,7 @@ const CourseDetailsPage = () => {
     gcTime: 1000 * 60 * 10,
   });
 
-  console.log(course);
-
-  const courseInfoRows = [
+  const courseInfoTableDetails = [
     [
       { label: "وضعیت", text: course?.courseStatusName, badge: "red" },
       { label: "نوع آموزش", text: course?.courseLevelName, badge: "blue" },
@@ -50,13 +55,16 @@ const CourseDetailsPage = () => {
         <>
           <DetailsHero
             title={course.title}
-            courseInfoRows={courseInfoRows}
-            rating={course.currentRate}
-            commentsCount={course.studentCount}
-            price={course.cost}
-            liked={true}
+            courseInfoTableDetails={courseInfoTableDetails}
+            currentRate={course.currentRate}
+            cost={course.cost}
+            ratingCount={course.studentCount}
+            userIsLiked={course.userIsLiked}
+            userIsDissLike={course.userIsDissLike}
+            imageAddress={course.imageAddress}
           />
-          <DetailsDescription />
+          <DetailsDescription description={course.describe} />
+          <CommentsSection courseTitle={course.title} CourseId={CourseId} />
         </>
       )}
     </main>

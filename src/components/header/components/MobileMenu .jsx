@@ -20,7 +20,7 @@ const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
 
       <ul className="mt-30 px-2">
         {navItems.map((el, index) => (
-          <MobileMenuItems key={index} item={el} />
+          <MobileMenuItems key={index} item={el} onClick={closeMenu}/>
         ))}
       </ul>
 

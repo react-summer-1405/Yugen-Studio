@@ -3,7 +3,7 @@ import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import FormSumbitBtn from "../../components/FormBtn";
-import PasswordFormField from "../../components/PasswordFormField";
+import PasswordFormField from "../../../../common/components/form-fields/PasswordFormField";
 import AuthBackBtn from "../../components/AuthBackBtn";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import { useNavigate } from "react-router-dom";

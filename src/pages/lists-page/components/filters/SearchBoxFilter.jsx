@@ -1,7 +1,11 @@
+import { useState } from "react";
+import { useFilterParams } from "../../../../hook/useFilterParams";
 import SearchIcon from "../../svg/searchIcon.svg?react";
 import FiltersContainer from "./FiltersContainer";
 
 const SearchBoxFilter = ({ inputPlaceholder }) => {
+  const { set, get } = useFilterParams();
+  const [inputValue, setInputValue] = useState(get("Query") || "");
   return (
     <FiltersContainer
       label={"جست‌جو"}
@@ -13,12 +17,21 @@ const SearchBoxFilter = ({ inputPlaceholder }) => {
           id="courseSearch"
           type="search"
           placeholder={inputPlaceholder}
-          onKeyUp={(e)=>{console.log(e.target.value);}}
+          value={inputValue}
+          onChange={(e) => {
+            setInputValue(e.target.value);
+          }}
+          onKeyUp={(e) => {
+            if (e.key === "Enter" || inputValue == '') set({ key: "Query", value: inputValue });
+          }}
           className="flex-1 h-full px-3 text-xs bg-transparent outline-none"
         />
         <button
           type="button"
           className="size-11 shrink-0 rounded-2xl flex items-center justify-center text-(--white) bg-(--main-blue) cursor-pointer"
+          onClick={() => {
+            set({ key: "Query", value: inputValue });
+          }}
         >
           <SearchIcon className="size-5" />
         </button>

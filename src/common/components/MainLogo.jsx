@@ -9,7 +9,7 @@ const MainLogo = ({ addClass = "", addClassText = "", addClassLogo }) => {
       className={`w-fit h-10 flex items-center justify-end gap-1 ${addClass} cursor-pointer`}
       onClick={() => navigateToPath("/")}
     >
-      <img src={BahrLogo} className={`h-8 w-auto ${addClassLogo}`} />
+      <img src={BahrLogo} className={`h-full w-auto ${addClassLogo}`} />
       <img
         src={BahrText}
         alt="آکادمی کد نویسی بحر"

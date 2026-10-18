@@ -4,7 +4,7 @@ import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import { Link } from "react-router-dom";
-import FormField from "../../components/FormField";
+import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthNavLink from "../../components/AuthNavLink";
 import AuthBottomContent from "../../components/AuthBottomContent";
@@ -39,7 +39,7 @@ const EnterEmail = () => {
         gmail: formData.gmail,
       }));
 
-      console.log(formData)
+      console.log(formData);
 
       toast.success("کد تایید برای شما ارسال شد");
     },
