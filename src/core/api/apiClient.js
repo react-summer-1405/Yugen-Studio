@@ -8,6 +8,11 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use((config) => {
   console.log("درخواست شما ارسال شد");
+  const token =
+    localStorage.getItem("token") ?? sessionStorage.getItem("token");
+
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+
   return config;
 });
 
@@ -17,7 +22,7 @@ apiClient.interceptors.response.use(
   },
   (error) => {
     return Promise.reject(error);
-  }
+  },
 );
 
-export default apiClient
+export default apiClient;

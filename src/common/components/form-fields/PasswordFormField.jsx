@@ -1,7 +1,11 @@
 import { useState } from "react";
 import FormField from "./FormField";
 
-const PasswordFormField = ({ placeholder='رمزعبور خود را وارد کنید', label="رمزعبور", name='password' }) => {
+const PasswordFormField = ({
+  placeholder = "رمزعبور خود را وارد کنید",
+  label = "رمزعبور",
+  name = "password",
+}) => {
   const [showPassword, setShowPassword] = useState(false);
 
   return (

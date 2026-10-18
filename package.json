@@ -12,6 +12,7 @@
   "dependencies": {
     "@daypicker/persian": "^10.0.2",
     "@daypicker/react": "^10.0.2",
+    "@reduxjs/toolkit": "^2.13.0",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.104.1",
     "@tanstack/react-table": "^9.3.1",
@@ -23,6 +24,7 @@
     "react-circular-progressbar": "^2.2.0",
     "react-dom": "^19.2.8",
     "react-leaflet": "^5.0.0",
+    "react-redux": "^9.3.0",
     "react-responsive-pagination": "^2.14.1",
     "react-router-dom": "^7.18.4",
     "react-toastify": "^11.1.0",

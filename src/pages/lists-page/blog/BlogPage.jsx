@@ -10,9 +10,15 @@ import BlogSortSection from "./components/BlogSortSection";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
+import { useEffect } from "react";
+import { resetPageScroll } from "../../../utils/resetPageScroll";
 
 const BlogPage = () => {
   const { get } = useFilterParams();
+  useEffect(() => {
+    resetPageScroll();
+  }, []);
+
   const filter = {
     rowsOfPage: 8,
     pageNumber: Number(get("PageNumber") || 1),

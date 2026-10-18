@@ -7,10 +7,10 @@ import LoginSection from "../../pages/auth/LoginSection/LoginSection";
 import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
 import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import BlogPage from "../../pages/lists-page/blog/BlogPage";
-import CourseDetails from "../../pages/details-page/course/CourseDetails";
 import BlogDetails from "../../pages/details-page/blog/BlogDetails";
 import StudentLayout from "../../layout/student/StudentLayout";
 import StudentDashboard from "../../pages/student/dashboard/StudentDashboard";
+import CourseDetailsPage from "../../pages/details-page/course/CourseDetailsPage";
 import MyCoursesPage from "../../pages/student/courses/MyCoursesPage";
 import FavoriteCoursesPage from "../../pages/student/favorites/FavoriteCoursesPage";
 import FavoriteBlogsPage from "../../pages/student/favorites/FavoriteBlogsPage";
@@ -31,14 +31,14 @@ const router = createBrowserRouter([
         path: "courses",
         children: [
           { index: true, element: <CoursePage /> },
-          { path: ":courseId", element: <CourseDetails /> },
+          { path: "details/:CourseId", element: <CourseDetailsPage /> },
         ],
       },
       {
         path: "blogs",
         children: [
           { index: true, element: <BlogPage /> },
-          { path: ":blogId", element: <BlogDetails /> },
+          { path: "details/:blogId", element: <BlogDetails /> },
         ],
       },
     ],

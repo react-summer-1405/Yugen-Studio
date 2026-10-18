@@ -1,4 +1,3 @@
-import React from "react";
 import TalentImage from "../svg/TalentImage.svg?react";
 import MotivationImage from "../svg/MotivationImage.svg?react";
 import EducationImage from "../svg/EducationImage.svg?react";

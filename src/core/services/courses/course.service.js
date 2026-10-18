@@ -38,6 +38,14 @@ export const getCoursesWithPagination = ({
   });
 };
 
+export const getCourseDetails = ({ CourseId }) => {
+  return apiClient.get("/Home/GetCourseDetails", {
+    params: {
+      CourseId,
+    },
+  });
+};
+
 export const getAllCourseLevel = () => {
   return apiClient.get("/CourseLevel/GetAllCourseLevel");
 };

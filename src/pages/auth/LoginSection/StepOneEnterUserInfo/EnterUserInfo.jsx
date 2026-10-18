@@ -4,16 +4,18 @@ import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import { Link, useNavigate } from "react-router-dom";
-import FormField from "../../components/FormField";
+import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthNavLink from "../../components/AuthNavLink";
 import AuthBottomContent from "../../components/AuthBottomContent";
-import PasswordFormField from "../../components/PasswordFormField";
+import PasswordFormField from "../../../../common/components/form-fields/PasswordFormField";
 import { useContext, useEffect } from "react";
 import { StepContext } from "../../context/StepContext";
 import { useMutation } from "@tanstack/react-query";
 import { loginUser } from "../../../../core/services/auth/auth.service";
 import { toast } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { setToken } from "../../../../core/store/slices/authSlice";
 
 const validationSchema = Yup.object({
   phoneOrGmail: Yup.string().required(
@@ -23,19 +25,28 @@ const validationSchema = Yup.object({
 });
 
 const EnterUserInfo = () => {
-  const { nextStep, setActiveStep } = useContext(StepContext);
+  const { setActiveStep } = useContext(StepContext);
   useEffect(() => {
     setActiveStep(1);
   }, [setActiveStep]);
 
+  const dispatch = useDispatch();
+
   const navigateToPath = useNavigate();
 
-  const {
-    mutate,
-    isPending,
-  } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: loginUser,
-    onSuccess: (response) => {
+    onSuccess: (response, formData) => {
+      const token = response?.data?.token;
+
+      localStorage.removeItem("token");
+      sessionStorage.removeItem("token");
+
+      const storage = formData.rememberMe ? localStorage : sessionStorage;
+      storage.setItem("token", token);
+
+      dispatch(setToken(token));
+
       // nextStep(); will add after knowing how the 2fa api check works
       navigateToPath("/");
       toast.success(response?.data?.message);

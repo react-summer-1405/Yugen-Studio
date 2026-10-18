@@ -30,13 +30,11 @@ const PopularCourses = () => {
             <ContentSkeleton key={index} variant={"course"} />
           ))}
 
-        {isError && !courses.length && (
-          <RefetchButton onClick={refetch}/>
-        )}
+        {isError && !courses.length && <RefetchButton onClick={refetch} />}
 
         {!isLoading &&
           !isError &&
-          (courses.length >= 1) &&
+          courses.length >= 1 &&
           courses.map((item) => <CourseCard key={item.courseId} {...item} />)}
       </div>
 

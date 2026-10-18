@@ -1,4 +1,9 @@
-export const dateConversion = (date) => {
+export const dateConversion = (date, format = "numeric") => {
   const newDate = new Date(date);
-  return newDate.toLocaleDateString("fa-IR");
+  const options = {
+    year: "numeric",
+    month: format === "long" ? "long" : "numeric",
+    day: "numeric",
+  };
+  return newDate.toLocaleDateString("fa-IR", options);
 };

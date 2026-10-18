@@ -59,6 +59,7 @@ body {
   --mobile-menu-bg: #2f2f2f;
   --white: #ffffff;
   --main-blue: #3772ff;
+  --main-red: #ff5353;
   --gray-400: #dcdcdc;
   --text-primary: #2f2f2f;
   --text-secondary: #707070;
@@ -71,7 +72,11 @@ body {
   --teachers-muted: #f6f6f6;
   --skeleton-bg: #eaeaea;
   --filter-inputs: #f1f1f1;
-  --sort-border: #ff5353;
+  --sort-border: var(--main-red);
+
+  --badge-red: var(--main-red);
+  --badge-blue: var(--main-blue);
+  --badge-pink: #ed35d6;
 
   --auth-visual-bg: #f1f1f1;
   --input-bg: transparent;
@@ -89,14 +94,15 @@ body {
   --student-card-bg: #f6f6f6;
   --student-table-head-bg: #f0f0f0;
   --student-border: #e5e5e5;
-  --logout-red: #ff5353;
+  
+  --logout-red: var(--main-red);
   --comment-card-bg: #f6f6f6;
 
-  --profile-progress-fill: #FFDE37;
-  --profile-progress-track: #DCDCDC;
+  --profile-progress-fill: #ffde37;
+  --profile-progress-track: #dcdcdc;
   --student-scroll-thumb: #d1d1d1;
-  --table-th-bg : #F1F1F1 ;
-  --table-level-tb : #FF37F5;
+  --table-th-bg: #f1f1f1;
+  --table-level-tb: #ff37f5;
 }
 
 .dark {
@@ -105,24 +111,42 @@ body {
   --action-icon: #f5f6f8;
   --nav-bg: #22262b;
   --mobile-menu-bg: #22262b;
+  --page-bg: #171a1f;
+  --action-bg: #2a2f36;
+  --action-icon: #f5f6f8;
+  --nav-bg: #22262b;
+  --mobile-menu-bg: #22262b;
   --white: #ffffff;
   --main-blue: #3772ff;
+  --main-red: #e44b59;
   --gray-400: #373e47;
   --text-primary: #f5f6f8;
   --text-secondary: #adb5bf;
   --text-muted: #89929c;
   --service-bg: #1d2127;
-  --social-btn: #292e35;
+  --social-btn: #f5f6f8;
   --teachers-bg: #1e2227;
   --teachers-panel-bg: #272c33;
   --teachers-text: #f5f6f8;
   --teachers-muted: #c2c8d0;
   --skeleton-bg: #2d333b;
   --filter-inputs: #22262d;
-  --sort-border: #ff5353;
+  --sort-border: var(--main-red);
+
+  --badge-red: var(--main-red);
+  --badge-blue: var(--main-blue);
+  --badge-pink: #cb36bd;
 
   --auth-visual-bg: #20242b;
+  --auth-visual-bg: #20242b;
   --input-bg: transparent;
+  --input-border: #464e58;
+  --input-placeholder: #939ba5;
+  --surface-secondary: #23272e;
+  --surface-secondary-hover: #2c323a;
+  --checkbox-bg: #272c33;
+  --checkbox-border: #4b535d;
+  --step-inactive: #464d56;
   --input-border: #464e58;
   --input-placeholder: #939ba5;
   --surface-secondary: #23272e;
@@ -146,7 +170,6 @@ body {
   --table-th-bg: #252A31;
   --table-level-tb : #FF37F5;
 }
-
 .material-symbols-rounded {
   font-variation-settings:
     "FILL" 0,

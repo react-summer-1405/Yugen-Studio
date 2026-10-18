@@ -8,10 +8,13 @@ import MenuIcon from "./svg/menu.svg?react";
 import Peppe from "../../common/svg/peppe.svg?react";
 import BottomArrow from "../../common/svg/bottomArrow.svg?react";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const Header = () => {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
   const navigateToPath = useNavigate();
+
+  const isLoggedIn = useSelector((state) => !!state.auth.token);
 
   const navItems = [
     { title: "خانه", path: "/" },
@@ -20,24 +23,30 @@ const Header = () => {
     { title: "درباره ما", path: "/about" },
   ];
   return (
-    <header className="relative  flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
+    <header className="relative flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
       <MainLogo addClass={"ml-auto md:m-0"} addClassText="hidden lg:block" />
 
       <div
-        onClick={() => navigateToPath('/auth')}
+        onClick={() => navigateToPath("/auth")}
         className="flex md:hidden items-center gap-2 border border-(--gray-400) rounded-full pr-5 cursor-pointer"
       >
         <div className="w-5 h-5 flex items-center justify-center">
           <BottomArrow />
         </div>
-        <ActionBtn addClass={"scale-[0.8]"}>
+        <ActionBtn>
           <Peppe />
         </ActionBtn>
       </div>
 
       <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
         <HeaderNav
-          navItems={[...navItems, { title: "ثبت نام یا ورود", path: "/auth" }]}
+          navItems={[
+            ...navItems,
+            {
+              title: isLoggedIn ? "پروفایل من" : "ثبت نام یا ورود",
+              path: isLoggedIn ? "/student-panel" : "/auth",
+            },
+          ]}
         />
       </div>
 

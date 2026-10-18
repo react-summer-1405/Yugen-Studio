@@ -1,0 +1,15 @@
+import apiClient from "../../api/apiClient";
+
+export const getCourseComments = ({ CourseId }) => {
+  return apiClient.get(`/Course/GetCourseCommnets/${CourseId}`);
+};
+
+export const getCourseCommentReplies = ({ CourseId, CommentId }) => {
+  return apiClient.get(
+    `/Course/GetCourseReplyCommnets/${CourseId}/${CommentId}`,
+  );
+};
+
+export const addCourseComment = (commentData) => {
+  return apiClient.post("/Course/AddCommentCourse", commentData);
+};
