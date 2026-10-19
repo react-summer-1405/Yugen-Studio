@@ -13,7 +13,7 @@ const CommentModalScrollContent = ({ courseComments, replyQueries }) => {
       <ModalAddCommentButton
         isOpen={isNewCommentFormOpen}
         onOpenChange={setIsNewCommentFormOpen}
-        buttonStyle="bg-(--main-blue) text-white"
+        buttonStyle="bg-(--main-blue) text-white mb-5"
         buttonText="نظر شما"
       >
         <AddCommentIcon className="size-6.5" />
