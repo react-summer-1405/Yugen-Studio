@@ -2,8 +2,22 @@ import DashboardCourses from "./components/DashboardCourses";
 import DashboardHeader from "./components/DashboardHeader";
 import ProfileCompletionCard from "./components/ProfileCompletionCard";
 import DashboardReservations from './components/DashboardReservations'
+import { useSelector } from "react-redux";
+import { useQuery } from "@tanstack/react-query";
+import { getUserDetails } from "../../../core/services/user/user.service";
 
 const StudentDashboard = () => {
+
+  const userId = useSelector((state)=> state.auth.userId)
+  // const data = useQuery({
+  //   queryKey: ['user', 'details', userId],
+  //   queryFn: () => getUserDetails(userId),
+  //   select: (response) => response.data,
+  //   gcTime: 1000 * 60 * 15,
+  // })
+
+  // console.log(data.data)
+
   return (
     <div className="flex flex-col flex-1 gap-4">
       <DashboardHeader

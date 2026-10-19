@@ -94,7 +94,7 @@ body {
   --student-card-bg: #f6f6f6;
   --student-table-head-bg: #f0f0f0;
   --student-border: #e5e5e5;
-  
+
   --logout-red: var(--main-red);
   --comment-card-bg: #f6f6f6;
 
@@ -103,6 +103,8 @@ body {
   --student-scroll-thumb: #d1d1d1;
   --table-th-bg: #f1f1f1;
   --table-level-tb: #ff37f5;
+  --more-vertical-circle: #fefdff;
+  --more-vertical-circle-icon: #000000;
 }
 
 .dark {
@@ -167,15 +169,13 @@ body {
   --profile-progress-fill: #ffdb30;
   --profile-progress-track: #494949;
   --student-scroll-thumb: #555555;
-  --table-th-bg: #252A31;
-  --table-level-tb : #FF37F5;
+  --table-th-bg: #252a31;
+  --table-level-tb: #ff37f5;
+  --more-vertical-circle: #343b44;
+  --more-vertical-circle-icon: #f5f6f8;
 }
 .material-symbols-rounded {
-  font-variation-settings:
-    "FILL" 0,
-    "wght" 300,
-    "GRAD" 0,
-    "opsz" 24;
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
 }
 
 .rdp-root.calendar-picker {

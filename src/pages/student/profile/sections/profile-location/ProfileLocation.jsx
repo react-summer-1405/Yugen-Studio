@@ -28,7 +28,7 @@ const ProfileLocation = () => {
       </h2>
 
       <div className="aspect-2/1 min-h-64 w-full mx-auto overflow-hidden rounded-2xl">
-        <MapContainer center={position} zoom={13} scrollWheelZoom={false} className="size-full">
+        <MapContainer center={position} zoom={13} className="size-full">
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

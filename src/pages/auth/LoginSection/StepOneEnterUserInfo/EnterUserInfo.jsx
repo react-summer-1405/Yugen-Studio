@@ -15,7 +15,8 @@ import { useMutation } from "@tanstack/react-query";
 import { loginUser } from "../../../../core/services/auth/auth.service";
 import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
-import { setToken } from "../../../../core/store/slices/authSlice";
+import { setToken, setUserId} from "../../../../core/store/slices/authSlice";
+import { removeItemFromStorages } from "../../../../utils/removeItemFromStorages";
 
 const validationSchema = Yup.object({
   phoneOrGmail: Yup.string().required(
@@ -38,14 +39,17 @@ const EnterUserInfo = () => {
     mutationFn: loginUser,
     onSuccess: (response, formData) => {
       const token = response?.data?.token;
+      const userId = response?.data?.id;
 
-      localStorage.removeItem("token");
-      sessionStorage.removeItem("token");
+      removeItemFromStorages("token")
+      removeItemFromStorages("userId")
 
       const storage = formData.rememberMe ? localStorage : sessionStorage;
       storage.setItem("token", token);
+      storage.setItem("userId", String(userId));
 
       dispatch(setToken(token));
+      dispatch(setUserId(userId))
 
       // nextStep(); will add after knowing how the 2fa api check works
       navigateToPath("/");
