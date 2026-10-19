@@ -44,7 +44,7 @@ const Header = () => {
             ...navItems,
             {
               title: isLoggedIn ? "پروفایل من" : "ثبت نام یا ورود",
-              path: isLoggedIn ? "/student-panel" : "/auth",
+              path: isLoggedIn ? "/student" : "/auth",
             },
           ]}
         />

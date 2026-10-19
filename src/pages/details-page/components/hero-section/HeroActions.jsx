@@ -32,7 +32,7 @@ const HeroActions = ({ userIsLiked, userIsDissLike }) => {
 
       <button
         type="button"
-        className={`flex items-center justify-center size-15 rounded-full border cursor-pointer duration-100 ${userIsDissLike ? "bg-(--main-blue) border-(--main-blue) text-white" : "border-(--gray-400) text-(--text-primary) hover:text-(--main-blue)"}`}
+        className={`scale-y-[-1] flex items-center justify-center size-15 rounded-full border cursor-pointer duration-100 ${userIsDissLike ? "bg-(--main-blue) border-(--main-blue) text-white" : "border-(--gray-400) text-(--text-primary) hover:text-(--main-blue)"}`}
       >
         <ThumbsUp />
       </button>
