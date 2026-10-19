@@ -13,3 +13,7 @@ export const getCourseCommentReplies = ({ CourseId, CommentId }) => {
 export const addCourseComment = (commentData) => {
   return apiClient.post("/Course/AddCommentCourse", commentData);
 };
+
+export const addCourseCommentLike = (commentId) => {
+  return apiClient.post("/Course/AddCourseCommentLike", commentId);
+};

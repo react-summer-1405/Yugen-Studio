@@ -26,6 +26,8 @@ const CommentsSection = ({ courseTitle, CourseId }) => {
     gcTime: 1000 * 60 * 10,
   });
 
+  console.log(courseComments);
+
   return (
     <section dir="rtl" className="flex flex-col gap-6 mt-10">
       <h2 className="text-lg font-bold text-(--text-secondary)">
