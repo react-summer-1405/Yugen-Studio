@@ -183,3 +183,13 @@ body {
   --rdp-range_middle-color: var(--text-primary);
   --rdp-range_middle-background-color: var(--filter-inputs);
 }
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
