@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import MainLogo from "../../common/components/MainLogo";
 import Dashboard from "./svg/dashboard.svg?react";
 import Course from "./svg/course.svg?react";
@@ -8,6 +8,10 @@ import Library from "./svg/library.svg?react";
 import UserSquare from "./svg/user-square.svg?react";
 import MoneySend from "./svg/money-send.svg?react";
 import Logout from "./svg/logout.svg?react";
+import { toast } from "react-toastify";
+import { removeItemFromStorages } from "../../utils/removeItemFromStorages";
+import { useDispatch } from "react-redux";
+import { logout } from "../../core/store/slices/authSlice";
 
 const sidebarItems = [
   { text: "داشبورد", path: "/student/dashboard", Icon: Dashboard },
@@ -27,7 +31,19 @@ const sidebarItems = [
   { text: "پرداخت ها", path: "/student/payments", Icon: MoneySend },
 ];
 
-const StudentSidebar = ({onClick}) => {
+const StudentSidebar = ({ onClick }) => {
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const handelLogout = () => {
+    removeItemFromStorages("token");
+    removeItemFromStorages("userId");
+    dispatch(logout());
+
+    toast.success("از حساب خود خارج شدید");
+    navigate("/", { replace: true });
+  };
+
   return (
     <div className="h-full px-4 py-6 flex flex-col text-(--white)">
       <div className="flex justify-start lg:justify-center ">
@@ -54,10 +70,13 @@ const StudentSidebar = ({onClick}) => {
         ))}
       </nav>
 
-      <div className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer">
+      <button
+        onClick={handelLogout}
+        className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]"
+      >
         <Logout className="size-5" />
         <span>خروج از حساب کاربری</span>
-      </div>
+      </button>
     </div>
   );
 };
