@@ -4,7 +4,7 @@ import StudentSidebar from "./StudentSidebar";
 
 const StudentLayout = () => {
   return (
-    <div className=" h-dvh flex overflow-hidden bg-(--student-shell-bg)">
+    <div className="fixed inset-0 flex overflow-hidden bg-(--student-shell-bg)">
       <aside className="w-60 hidden lg:block">
         <StudentSidebar />
       </aside>

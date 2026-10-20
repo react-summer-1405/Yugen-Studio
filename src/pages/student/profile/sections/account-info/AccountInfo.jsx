@@ -84,11 +84,6 @@ const AccountInfo = () => {
         latitude: "",
         longitude: "",
         insertDate: "",
-        roles: [
-          {
-            roleName: "student",
-          }
-        ],
       }}
       onSubmit={async (value) => {
         if (!userId) {
