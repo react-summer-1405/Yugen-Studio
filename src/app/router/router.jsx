@@ -20,6 +20,7 @@ import AccountInfo from "../../pages/student/profile/sections/account-info/Accou
 import ProfilePhotos from "../../pages/student/profile/sections/profile-photos/ProfilePhotos";
 import ProfileLocation from "../../pages/student/profile/sections/profile-location/ProfileLocation";
 import ProfileLinks from "../../pages/student/profile/sections/profile-links/ProfileLinks";
+import NotFoundPage from "../../pages/not-found-page/NotFoundPage";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       { index: true, element: <Landing /> },
+      { path: "*", element: <NotFoundPage /> },
       {
         path: "courses",
         children: [
