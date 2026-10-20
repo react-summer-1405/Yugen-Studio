@@ -15,5 +15,17 @@ export const addCourseComment = (commentData) => {
 };
 
 export const addCourseCommentLike = (commentId) => {
-  return apiClient.post("/Course/AddCourseCommentLike", commentId);
+  return apiClient.post("/Course/AddCourseCommentLike", null, {
+    params: {
+      CourseCommandId: commentId,
+    },
+  });
+};
+
+export const removeCourseCommentLike = (commentId) => {
+  return apiClient.delete("/Course/DeleteCourseCommentLike", null, {
+    params: {
+      CourseCommandId: commentId,
+    },
+  });
 };
