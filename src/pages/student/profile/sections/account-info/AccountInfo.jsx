@@ -150,6 +150,12 @@ const AccountInfo = () => {
               تاریخ تولد
             </label>
             <BirthDateField name="birthDay" />
+
+            <ErrorMessage
+              name={"birthDay"}
+              component="p"
+              className="mt-1 px-3 text-(--error-text)"
+            />
           </div>
 
           <div className="col-span-full sm:col-span-6">

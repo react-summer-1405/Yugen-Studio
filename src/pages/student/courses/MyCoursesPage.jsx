@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { getListViewState } from "../../../utils/getListViewState";
+import { useUserDetails } from "../../../hook/useUserDetails";
 
 // const courses = [
 //   {
@@ -119,6 +120,7 @@ const MyCoursesPage = () => {
     query: get("Query"),
   };
 
+  const { data } = useUserDetails();
   const {
     data: courses = [],
     isLoading,
@@ -131,6 +133,7 @@ const MyCoursesPage = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
+    enabled: data?.profileCompletionPercentage > 90,
   });
 
   const coursesList = courses?.listOfMyCourses;
@@ -147,11 +150,15 @@ const MyCoursesPage = () => {
     <StudentListLayout
       title="دوره من"
       toolbar={<CoursesToolbar />}
-      pagination={<Pagination mt={"mt-7"} totalCount={courses.totalCount} rowOfPage={6} />}
+      pagination={
+        <Pagination mt={"mt-7"} totalCount={courses.totalCount} rowOfPage={6} />
+      }
     >
-      {showFetching && <FetchLoading size="size-2"/>}
+      {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
-      {showSkeleton && <StudentTable columns={columns} skeletonRows={6} isLoading />}
+      {showSkeleton && (
+        <StudentTable columns={columns} skeletonRows={6} isLoading />
+      )}
       {showList &&
         coursesList.map((_, index) => (
           <StudentTable key={index} data={coursesList} columns={columns} />

@@ -8,24 +8,6 @@ import { useFilterParams } from "../../../../hook/useFilterParams";
 import { getListViewState } from "../../../../utils/getListViewState";
 import FetchLoading from "../../../../common/components/FetchLoading";
 import RefetchButton from "../../../../common/components/RefetchButton";
-// const courses = [
-//   {
-//     id: 1,
-//     name: "دوره فیگما",
-//     teacher: "محمدحسین خلیل‌پور",
-//     level: "پیشرفته",
-//     image: "https://placehold.net/building.svg",
-//     date: "29 اردیبهشت 1403",
-//   },
-//   {
-//     id: 2,
-//     name: "دوره جاوااسکریپت",
-//     teacher: "محمدحسین جلال‌لوهی",
-//     level: "مقدماتی",
-//     image: "https://placehold.net/building.svg",
-//     date: "29 اردیبهشت 1403",
-//   },
-// ];
 
 const columns = [
   {
@@ -67,7 +49,7 @@ const columns = [
   },
 ];
 
-const DashboardCourses = () => {
+const DashboardCourses = ({percentage}) => {
   const { get } = useFilterParams();
   const filter = {
     pageNumber: 1,
@@ -89,6 +71,7 @@ const DashboardCourses = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
+    enabled: percentage > 90,
   });
 
   const coursesList = courses?.listOfMyCourses;

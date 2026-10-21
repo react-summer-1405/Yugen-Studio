@@ -15,9 +15,7 @@ export const updateUser = (values) => {
   formData.append("Gender", values.gender);
   formData.append("PhoneNumber", values.phoneNumber);
 
-  if (values.birthDay) {
-    formData.append("BirthDay", new Date(values.birthDay).toISOString());
-  }
+  formData.append("BirthDay", new Date(values.birthDay).toISOString());
   console.log(formData);
   return apiClient.put(`/SharePanel/UpdateProfileInfo`, formData);
 };
@@ -26,9 +24,8 @@ export const updateUserLocation = (values) => {
   const formData = new FormData();
   formData.append("Latitude", values.Latitude);
   formData.append("Longitude", values.Longitude);
-  if (values.birthDay) {
-    formData.append("BirthDay", values.birthDay);
-  }
+
+  formData.append("BirthDay", values.birthDay);
 
   return apiClient.put(`/SharePanel/UpdateProfileInfo`, formData);
 };
@@ -37,9 +34,8 @@ export const updateUserLinks = (values) => {
   const formData = new FormData();
   formData.append("TelegramLink", values.telegramLink);
   formData.append("LinkdinProfile", values.linkdinProfile);
-  if (values.birthDay) {
-    formData.append("BirthDay", values.birthDay);
-  }
+
+  formData.append("BirthDay", values.birthDay);
 
   return apiClient.put(`/SharePanel/UpdateProfileInfo`, formData);
 };

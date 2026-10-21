@@ -2,12 +2,13 @@ import { Form, Formik } from "formik";
 import FormField from "../../../../../common/components/form-fields/FormField";
 import SubmitBtn from "../../../components/SubmitBtn";
 import * as Yup from "yup";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getUserDetails,
   updateUserLinks,
 } from "../../../../../core/services/user/user.service";
 import { toast } from "react-toastify";
+import { useUserDetails } from "../../../../../hook/useUserDetails";
 
 const validationSchema = Yup.object({
   telegramLink: Yup.string()
@@ -19,13 +20,7 @@ const validationSchema = Yup.object({
 });
 
 const ProfileLinks = () => {
-  const { data } = useQuery({
-    queryKey: ["user", "details"],
-    queryFn: () => getUserDetails(),
-    select: (response) => response.data,
-    staleTime: 1000 * 60 * 20,
-    gcTime: 1000 * 60 * 25,
-  });
+  const { data } = useUserDetails();
 
   const queryClient = useQueryClient();
 

@@ -9,23 +9,6 @@ import { getListViewState } from "../../../../utils/getListViewState";
 import FetchLoading from "../../../../common/components/FetchLoading";
 import RefetchButton from "../../../../common/components/RefetchButton";
 
-const courses = [
-  // {
-  //   id: 1,
-  //   name: "دوره فیگما",
-  //   teacher: "محمدحسین خلیل‌پور",
-  //   image: "https://placehold.net/building.svg",
-  //   status: false,
-  // },
-  // {
-  //   id: 2,
-  //   name: "دوره جاوااسکریپت",
-  //   teacher: "محمدحسین جلال‌لوهی",
-  //   image: "https://placehold.net/building.svg",
-  //   status: true,
-  // },
-];
-
 const columns = [
   {
     accessorKey: "image",
@@ -78,7 +61,7 @@ const columns = [
   },
 ];
 
-const DashboardReservations = () => {
+const DashboardReservations = ({percentage}) => {
   const {
     data: courses = [],
     isLoading,
@@ -91,6 +74,7 @@ const DashboardReservations = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
+    enabled: percentage > 90 ,
   });
 
   const hasData = courses?.length > 0;

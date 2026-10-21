@@ -10,63 +10,7 @@ import { getMyCoursesReserve } from "../../../core/services/courses/course.servi
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { getListViewState } from "../../../utils/getListViewState";
-
-// const courses = [
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   image: "https://placehold.net/building.svg",
-//   //   status: false,
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   status: true,
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   image: "https://placehold.net/building.svg",
-//   //   status: false,
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   status: true,
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   image: "https://placehold.net/building.svg",
-//   //   status: false,
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   status: true,
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-// ];
+import { useUserDetails } from "../../../hook/useUserDetails";
 
 const columns = [
   {
@@ -123,6 +67,8 @@ const columns = [
 ];
 
 const MyReservationsPage = () => {
+  const { data } = useUserDetails();
+
   const {
     data: courses = [],
     isLoading,
@@ -135,6 +81,7 @@ const MyReservationsPage = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
+    enabled: data?.profileCompletionPercentage > 90,
   });
 
   const hasData = courses?.length > 0;
@@ -150,7 +97,9 @@ const MyReservationsPage = () => {
     <StudentListLayout
       title="رزرو من"
       toolbar={<ReservationsTollbar />}
-      pagination={<Pagination mt={"mt-7"} totalCount={courses?.length} rowOfPage={6} />}
+      pagination={
+        <Pagination mt={"mt-7"} totalCount={courses?.length} rowOfPage={6} />
+      }
     >
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}

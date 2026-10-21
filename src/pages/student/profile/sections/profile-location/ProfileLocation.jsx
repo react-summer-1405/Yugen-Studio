@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   getUserDetails,
   updateUserLocation,
 } from "../../../../../core/services/user/user.service";
 import { toast } from "react-toastify";
 import { data } from "react-router-dom";
+import { useUserDetails } from "../../../../../hook/useUserDetails";
 
 const MapClickHandler = ({ setPosition }) => {
   useMapEvents({
@@ -20,16 +21,10 @@ const MapClickHandler = ({ setPosition }) => {
 };
 
 const ProfileLocation = () => {
-  const { data } = useQuery({
-    queryKey: ["user", "details"],
-    queryFn: () => getUserDetails(),
-    select: (response) => response.data,
-    staleTime: 1000 * 60 * 20,
-    gcTime: 1000 * 60 * 25,
-  });
-
   const [position, setPosition] = useState([36.5633, 53.0601]);
   const [hasSelectedLocation, setHasSelectedLocation] = useState(false);
+
+  const { data } = useUserDetails();
 
   const queryClient = useQueryClient();
 
@@ -41,7 +36,7 @@ const ProfileLocation = () => {
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
-      })
+      });
     },
 
     onError: (error) => {
@@ -95,8 +90,8 @@ const ProfileLocation = () => {
           disabled={!hasSelectedLocation}
           onClick={() => {
             if (!data?.birthDay) {
-              toast.error('لطفا بخش اطلاعات حساب کاربری را تکمیل کنید')
-              return
+              toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید");
+              return;
             }
             mutate({
               birthDay: data?.birthDay,
