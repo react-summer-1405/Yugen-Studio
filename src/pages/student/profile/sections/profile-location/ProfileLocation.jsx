@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { useMutation } from "@tanstack/react-query";
-import { updateUserLocation } from "../../../../../core/services/user/user.service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  getUserDetails,
+  updateUserLocation,
+} from "../../../../../core/services/user/user.service";
 import { toast } from "react-toastify";
 import { data } from "react-router-dom";
 
@@ -17,11 +20,33 @@ const MapClickHandler = ({ setPosition }) => {
 };
 
 const ProfileLocation = () => {
+  const { data } = useQuery({
+    queryKey: ["user", "details"],
+    queryFn: () => getUserDetails(),
+    select: (response) => response.data,
+    staleTime: 1000 * 60 * 20,
+    gcTime: 1000 * 60 * 25,
+  });
+
   const [position, setPosition] = useState([36.5633, 53.0601]);
   const [hasSelectedLocation, setHasSelectedLocation] = useState(false);
 
-  const { mutateAsync, isPending } = useMutation({
+  const queryClient = useQueryClient();
+
+  const { mutate, isPending } = useMutation({
     mutationFn: updateUserLocation,
+
+    onSuccess: () => {
+      toast.success("اطلاعات لوکیشن با موفقیت ثبت شد");
+
+      queryClient.invalidateQueries({
+        queryKey: ["user", "details"],
+      })
+    },
+
+    onError: (error) => {
+      toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد");
+    },
   });
 
   const handleLocationChange = (newPosition) => {
@@ -68,19 +93,16 @@ const ProfileLocation = () => {
         <button
           type="button"
           disabled={!hasSelectedLocation}
-          onClick={async () => {
-            const data = {
+          onClick={() => {
+            if (!data?.birthDay) {
+              toast.error('لطفا بخش اطلاعات حساب کاربری را تکمیل کنید')
+              return
+            }
+            mutate({
+              birthDay: data?.birthDay,
               Latitude: position[0].toFixed(6),
               Longitude: position[1].toFixed(6),
-            };
-            try {
-              const response = await mutateAsync(data);
-              toast.success("اطلاعات لوکیشن با موفقیت ثبت شد");
-            } catch (error) {
-              toast.error(
-                error.response?.data?.message || "ثبت اطلاعات شکست خورد"
-              );
-            }
+            });
           }}
           className="rounded-xl bg-(--main-blue) px-5 py-3 text-sm text-(--white) cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:scale-[0.95]"
         >

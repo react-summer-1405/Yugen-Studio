@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { Outlet } from "react-router-dom";
 import ProfileSideNav from "./components/ProfileSideNav";
 

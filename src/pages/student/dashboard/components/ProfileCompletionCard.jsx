@@ -43,6 +43,8 @@ const ProfileCompletionCard = ({ percentage }) => {
       <p className="text-center sm:text-base bold">
         {percentage == 100
           ? "اطلاعات حساب کاربری شما کامل است"
+          : percentage > 90
+          ? "اطلاعات ضروری حساب شما تکمیل شده است"
           : "اطلاعات حساب کاربری شما کامل نیست"}
       </p>
     </section>

@@ -4,7 +4,7 @@ import SubmitBtn from "../../../components/SubmitBtn";
 import * as Yup from "yup";
 import BirthDateField from "../../../../../common/components/BirthDateField";
 import { useSelector } from "react-redux";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { updateUser } from "../../../../../core/services/user/user.service";
 
@@ -35,7 +35,10 @@ const validationSchema = Yup.object({
     excludeEmptyString: true,
   }),
 
-  birthDay: Yup.date().nullable().max(new Date(), "تاریخ وارد شده معتبر نیست"),
+  birthDay: Yup.date()
+    .required("وارد کردن تاریخ تولد الزامی است")
+    .nullable()
+    .max(new Date(), "تاریخ وارد شده معتبر نیست"),
 
   gender: Yup.boolean()
     .typeError("جنسیت معتبر نیست")
@@ -54,8 +57,22 @@ const validationSchema = Yup.object({
 const AccountInfo = () => {
   const userId = useSelector((state) => state.auth.userId);
 
-  const { mutateAsync, isPending } = useMutation({
+  const queryClient = useQueryClient();
+  
+  const { mutate, isPending } = useMutation({
     mutationFn: updateUser,
+
+    onSuccess: () => {
+      toast.success("اطلاعات با موفقیت ویرایش شد");
+
+      queryClient.invalidateQueries({
+        queryKey: ["user", "details"],
+      });
+    },
+
+    onError: (error) => {
+      toast.error(error.response?.data?.message || "ویرایش اطلاعات ناموفق بود");
+    },
   });
 
   return (
@@ -65,33 +82,23 @@ const AccountInfo = () => {
         fName: null,
         lName: null,
         userAbout: "",
-        HomeAdderess: "",
+        homeAdderess: "",
         nationalCode: "",
         birthDay: null,
         gender: null,
         gmail: null,
         phoneNumber: null,
       }}
-      onSubmit={async (value) => {
+      onSubmit={(value) => {
         if (!userId) {
           toast.error("شناسه کاربر یافت نشد");
           return;
         }
 
-        const data = {
+        mutate({
           ...value,
           gender: value.gender === "true",
-        };
-        console.log("all values :", data);
-
-        try {
-          const response = await mutateAsync(data);
-          toast.success("اطلاعات با موفقیت ویرایش شد");
-        } catch (error) {
-          toast.error(
-            error.response?.data?.message || "ویرایش اطلاعات ناموفق بود"
-          );
-        }
+        });
       }}
       validationSchema={validationSchema}
     >
