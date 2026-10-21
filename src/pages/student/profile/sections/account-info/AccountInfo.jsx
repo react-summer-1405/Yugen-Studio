@@ -46,7 +46,7 @@ const validationSchema = Yup.object({
     .trim()
     .email("ایمیل واردشده معتبر نیست"),
 
-  homeAdderess: Yup.string()
+  HomeAdderess: Yup.string()
     .trim()
     .max(250, "آدرس نمی‌تواند بیشتر از 250 کاراکتر باشد"),
 });
@@ -54,7 +54,7 @@ const validationSchema = Yup.object({
 const AccountInfo = () => {
   const userId = useSelector((state) => state.auth.userId);
 
-  const { mutateAsync, isError, isPending, error } = useMutation({
+  const { mutateAsync, isPending } = useMutation({
     mutationFn: updateUser,
   });
 
@@ -62,28 +62,15 @@ const AccountInfo = () => {
     <Formik
       initialValues={{
         id: userId,
-        fName: "",
-        lName: "",
+        fName: null,
+        lName: null,
         userAbout: "",
-        phoneNumber: null,
+        HomeAdderess: "",
         nationalCode: "",
         birthDay: null,
         gender: null,
         gmail: null,
-        homeAdderess: "",
-        active: true,
-        isDelete: false,
-        isTecher: true,
-        isStudent: true,
-        recoveryEmail: null,
-        twoStepAuth: false,
-        currentPictureAddress: "",
-        linkdinProfile: "",
-        telegramLink: "",
-        receiveMessageEvent: false,
-        latitude: "",
-        longitude: "",
-        insertDate: "",
+        phoneNumber: null,
       }}
       onSubmit={async (value) => {
         if (!userId) {
@@ -99,10 +86,8 @@ const AccountInfo = () => {
 
         try {
           const response = await mutateAsync(data);
-          console.log("Update response:", response.data);
           toast.success("اطلاعات با موفقیت ویرایش شد");
         } catch (error) {
-          console.log(error);
           toast.error(
             error.response?.data?.message || "ویرایش اطلاعات ناموفق بود"
           );
@@ -205,7 +190,7 @@ const AccountInfo = () => {
           </div>
           <div className="col-span-full">
             <FormField
-              name={"homeAdderess"}
+              name={"HomeAdderess"}
               placeholder={"آدرس محل سکونت خود را وارد کنید"}
               label={"آدرس سکونت"}
             />

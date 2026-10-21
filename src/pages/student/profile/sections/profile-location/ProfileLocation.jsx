@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { useMutation } from "@tanstack/react-query";
+import { updateUserLocation } from "../../../../../core/services/user/user.service";
+import { toast } from "react-toastify";
+import { data } from "react-router-dom";
 
 const MapClickHandler = ({ setPosition }) => {
   useMapEvents({
@@ -15,6 +19,10 @@ const MapClickHandler = ({ setPosition }) => {
 const ProfileLocation = () => {
   const [position, setPosition] = useState([36.5633, 53.0601]);
   const [hasSelectedLocation, setHasSelectedLocation] = useState(false);
+
+  const { mutateAsync, isPending } = useMutation({
+    mutationFn: updateUserLocation,
+  });
 
   const handleLocationChange = (newPosition) => {
     setPosition(newPosition);
@@ -60,7 +68,20 @@ const ProfileLocation = () => {
         <button
           type="button"
           disabled={!hasSelectedLocation}
-          onClick={()=>{console.log(position)}}
+          onClick={async () => {
+            const data = {
+              Latitude: position[0].toFixed(6),
+              Longitude: position[1].toFixed(6),
+            };
+            try {
+              const response = await mutateAsync(data);
+              toast.success("اطلاعات لوکیشن با موفقیت ثبت شد");
+            } catch (error) {
+              toast.error(
+                error.response?.data?.message || "ثبت اطلاعات شکست خورد"
+              );
+            }
+          }}
           className="rounded-xl bg-(--main-blue) px-5 py-3 text-sm text-(--white) cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:scale-[0.95]"
         >
           ثبت موقعیت

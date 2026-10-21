@@ -1,4 +1,4 @@
-const RefetchButton = ({ onClick}) => {
+const RefetchButton = ({onClick}) => {
   return (
     <div className="w-full flex flex-col items-center gap-3 py-5">
       <p>مشکلی در دریافت اطلاعات پیش آمده!</p>

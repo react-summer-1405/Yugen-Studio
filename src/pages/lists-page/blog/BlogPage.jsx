@@ -12,6 +12,7 @@ import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
 import { useEffect } from "react";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
+import { getListViewState } from "../../../utils/getListViewState";
 
 const BlogPage = () => {
   const { get } = useFilterParams();
@@ -26,8 +27,8 @@ const BlogPage = () => {
     startDate: get("StartDate") || null,
     endDate: get("endDate") || null,
     query: get("Query") || null,
-    sortingCol: get('SortingCol') || null,
-    SortType : get('SortType') || null,
+    sortingCol: get("SortingCol") || null,
+    SortType: get("SortType") || null,
   };
   const {
     data: blogs = [],
@@ -47,12 +48,20 @@ const BlogPage = () => {
 
   const news = blogs?.news ?? [];
   const hasData = news?.length > 0;
-  const showSkeleton = isLoading;
-  const showError = isError && !hasData;
-  const showEmpty = !isLoading && !isError && !hasData;
-  const showList = !isLoading && hasData;
-  const showFetching = isFetching && !isLoading && !isPlaceholderData;
-  const showFiltering = isPlaceholderData;
+  const {
+    showSkeleton,
+    showError,
+    showEmpty,
+    showList,
+    showFetching,
+    showFiltering,
+  } = getListViewState({
+    isLoading,
+    isError,
+    isFetching,
+    isPlaceholderData,
+    hasData,
+  });
 
   return (
     <>

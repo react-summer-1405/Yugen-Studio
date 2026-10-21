@@ -2,29 +2,25 @@ import DashboardCourses from "./components/DashboardCourses";
 import DashboardHeader from "./components/DashboardHeader";
 import ProfileCompletionCard from "./components/ProfileCompletionCard";
 import DashboardReservations from './components/DashboardReservations'
-import { useSelector } from "react-redux";
 import { useQuery } from "@tanstack/react-query";
 import { getUserDetails } from "../../../core/services/user/user.service";
 
 const StudentDashboard = () => {
 
-  const userId = useSelector((state)=> state.auth.userId)
-  // const data = useQuery({
-  //   queryKey: ['user', 'details', userId],
-  //   queryFn: () => getUserDetails(userId),
-  //   select: (response) => response.data,
-  //   gcTime: 1000 * 60 * 15,
-  // })
-
-  // console.log(data.data)
+  const {data , isLoading} = useQuery({
+    queryKey: ['user', 'details'],
+    queryFn: () => getUserDetails(),
+    select: (response) => response.data,
+    staleTime: 1000 * 60, 
+    gcTime: 1000 * 60 * 15,
+  })
 
   return (
     <div className="flex flex-col flex-1 gap-4">
       <DashboardHeader
-        firstName="پارسا"
-        bio={
-          "سلام ، من پارسام \n اینم بیو پروفایلمه واقعا نمیدونم چی بنویسم خودتون بیایید منو بشناسید حال ندارم بخدا خستم"
-        }
+        firstName={data?.fName}
+        bio={data?.userAbout}
+        isLoading = {isLoading}
       />
 
       <div className="grid flex-1 grid-cols-1 gap-4 xl:grid-cols-12">
@@ -33,7 +29,7 @@ const StudentDashboard = () => {
         </div>
 
         <div className="min-h-52 rounded-2xl bg-(--student-card-bg) p-7 xl:col-span-3">
-          <ProfileCompletionCard />
+          <ProfileCompletionCard percentage={data?.profileCompletionPercentage ?? 0}/>
         </div>
       </div>
 

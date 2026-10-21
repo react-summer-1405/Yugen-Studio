@@ -12,13 +12,14 @@ import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
 import { useEffect } from "react";
+import { getListViewState } from "../../../utils/getListViewState";
 
 const CoursePage = () => {
   const { get } = useFilterParams();
-  
-    useEffect(() => {
-      resetPageScroll();
-    }, []);
+
+  useEffect(() => {
+    resetPageScroll();
+  }, []);
 
   const filter = {
     rowsOfPage: 9,
@@ -30,8 +31,8 @@ const CoursePage = () => {
     costUp: get("CostUp") || null,
     startDate: get("StartDate") || null,
     endDate: get("endDate") || null,
-    sortingCol: get('SortingCol') || null,
-    SortType : get('SortType') || null,
+    sortingCol: get("SortingCol") || null,
+    SortType: get("SortType") || null,
   };
 
   const {
@@ -52,12 +53,21 @@ const CoursePage = () => {
 
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
   const hasData = courseFilterDtos?.length > 0;
-  const showSkeleton = isLoading;
-  const showError = isError && !hasData;
-  const showEmpty = !isLoading && !isError && !hasData;
-  const showList = !isLoading && hasData;
-  const showFetching = isFetching && !isLoading && !isPlaceholderData;
-  const showFiltering = isPlaceholderData;
+
+  const {
+    showSkeleton,
+    showError,
+    showEmpty,
+    showList,
+    showFetching,
+    showFiltering,
+  } = getListViewState({
+    isLoading,
+    isError,
+    isFetching,
+    isPlaceholderData,
+    hasData,
+  });
 
   return (
     <>

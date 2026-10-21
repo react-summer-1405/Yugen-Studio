@@ -2,7 +2,12 @@ import { tableFeatures, useTable } from "@tanstack/react-table";
 
 const features = tableFeatures({});
 
-const StudentTable = ({ data = [], columns = [] }) => {
+const StudentTable = ({
+  data = [],
+  columns = [],
+  isLoading = false,
+  skeletonRows = 3,
+}) => {
   const table = useTable({
     features,
     data,
@@ -25,7 +30,17 @@ const StudentTable = ({ data = [], columns = [] }) => {
           </tr>
         </thead>
         <tbody>
-          {table.getRowModel().rows.length === 0 && (
+          {isLoading &&
+            [...Array(skeletonRows)].map((_, index) => (
+              <tr key={index}>
+                {columns.map((_, colIndex) => (
+                  <td key={colIndex} className="px-3 py-4">
+                    <div className="h-5 w-full max-w-32 rounded-lg bg-(--skeleton-bg) animate-pulse" />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          {!isLoading && table.getRowModel().rows.length === 0 && (
             <tr>
               <td colSpan={columns.length} className="py-10 text-center">
                 اطلاعاتی برای نمایش وجود ندارد.

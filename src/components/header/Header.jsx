@@ -9,18 +9,20 @@ import Peppe from "../../common/svg/peppe.svg?react";
 import BottomArrow from "../../common/svg/bottomArrow.svg?react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 
 const Header = () => {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
   const navigateToPath = useNavigate();
+  const { t } = useTranslation();
 
   const isLoggedIn = useSelector((state) => !!state.auth.token);
 
   const navItems = [
-    { title: "خانه", path: "/" },
-    { title: "دوره ها", path: "/courses" },
-    { title: "بلاگ ها", path: "/blogs" },
-    { title: "درباره ما", path: "/about" },
+    { title: t("nav.home"), path: "/" },
+    { title: t("nav.courses"), path: "/courses" },
+    { title: t("nav.blogs"), path: "/blogs" },
+    { title: t("nav.about"), path: "/about" },
   ];
   return (
     <header className="relative flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
@@ -43,7 +45,7 @@ const Header = () => {
           navItems={[
             ...navItems,
             {
-              title: isLoggedIn ? "پروفایل من" : "ثبت نام یا ورود",
+              title: isLoggedIn ? t("nav.panel") : t("nav.login"),
               path: isLoggedIn ? "/student" : "/auth",
             },
           ]}
@@ -60,7 +62,7 @@ const Header = () => {
       </ActionBtn>
 
       <MobileMenu
-        navItems={[...navItems, { title: "ارتباط باما", path: "/about" }]}
+        navItems={[...navItems, { title: t("nav.contact"), path: "/about" }]}
         isOpen={menuIsOpen}
         closeMenu={() => {
           setMenuIsOpen(false);

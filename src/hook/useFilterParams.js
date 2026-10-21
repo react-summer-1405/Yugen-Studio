@@ -40,7 +40,7 @@ export const useFilterParams = () => {
     setSearchParams(
       (prev) => {
         const urlSearch = new URLSearchParams(prev)
-        if (value == "" || value == null || value == "all") urlSearch.delete(key)
+        if (value == "" || value == null || value == "1") urlSearch.delete(key)
         else urlSearch.set(key, value)
         return urlSearch
       },
