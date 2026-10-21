@@ -1,20 +1,29 @@
 import ThumbsUp from "../../../svg/thumbsUp.svg?react";
 import { useMutation } from "@tanstack/react-query";
 import {
+  addCourseCommentDislike,
   addCourseCommentLike,
+  removeCourseCommentDislike,
   removeCourseCommentLike,
 } from "../../../../core/services/comments/comments.service";
 import { useState } from "react";
 
 const CommentReactions = ({ commentInfo }) => {
   const reactionButtonBaseStyle =
-    "flex items-center gap-1 size-fit group duration-100 cursor-pointer p-1 rounded-full";
+    "flex items-center gap-1 size-fit group duration-100 cursor-pointer p-1.5 rounded-full";
   const reactionIconBaseStyle = "size-6 duration-100";
 
   const [isLiked, setIsLiked] = useState(
     commentInfo?.currentUserIsLike ?? false,
   );
   const [likeCount, setLikeCount] = useState(commentInfo?.likeCount ?? 0);
+
+  const [isDisliked, setIsDisliked] = useState(
+    commentInfo?.currentUserIsDissLike ?? false,
+  );
+  const [dislikeCount, setDislikeCount] = useState(
+    commentInfo?.disslikeCount ?? 0,
+  );
 
   const { mutate: addLike, isPending: isLikePending } = useMutation({
     mutationFn: addCourseCommentLike,
@@ -32,21 +41,78 @@ const CommentReactions = ({ commentInfo }) => {
     },
   });
 
+  // const { mutate: addDislike, isPending: isDislikePending } = useMutation({
+  //   mutationFn: addCourseCommentDislike,
+  //   onError: () => {
+  //     setIsDisliked(false);
+  //     setDislikeCount((prev) => prev - 1);
+  //   },
+  // });
+
+  // const { mutate: removeDislike, isPending: isRemoveDislikePending } =
+  //   useMutation({
+  //     mutationFn: removeCourseCommentDislike,
+  //     onError: () => {
+  //       setIsDisliked(true);
+  //       setDislikeCount((prev) => prev + 1);
+  //     },
+  //   });
+
+  const isReactionPending = isLikePending || isRemoveLikePending;
+  // isDislikePending ||
+  // isRemoveDislikePending;
+
   const handleLike = () => {
-    if (isLikePending || isLiked) return;
+    if (isReactionPending) return;
 
-    setIsLiked(true);
-    setLikeCount((prev) => prev + 1);
+    if (isDisliked) {
+      setIsDisliked(false);
+      setDislikeCount((prev) => prev - 1);
 
-    addLike(commentInfo.id);
+      // removeDislike(commentInfo.id);
+    }
+
+    if (isLiked) {
+      setIsLiked(false);
+      setLikeCount((prev) => prev - 1);
+      removeLike(commentInfo.id);
+    } else {
+      setIsLiked(true);
+      setLikeCount((prev) => prev + 1);
+
+      addLike(commentInfo.id);
+    }
+  };
+
+  const handleDislike = () => {
+    if (isReactionPending) return;
+
+    if (isLiked) {
+      setIsLiked(false);
+      setLikeCount((prev) => prev - 1);
+
+      removeLike(commentInfo.id);
+    }
+
+    if (isDisliked) {
+      setIsDisliked(false);
+      setDislikeCount((prev) => prev - 1);
+      // removeDislike(commentInfo.id);
+    } else {
+      setIsDisliked(true);
+      setDislikeCount((prev) => prev + 1);
+
+      // addDislike(commentInfo.id);
+    }
   };
 
   return (
-    <div className="mt-2 flex shrink-0 items-center gap-3">
+    <div className="flex items-center gap-2">
       <button
         type="button"
         onClick={handleLike}
-        className={`${reactionButtonBaseStyle} ${isLiked ? "text-(--main-blue) bg-(--main-blue)/20" : "hover:text-(--main-blue)"}`}
+        disabled={isReactionPending}
+        className={`${reactionButtonBaseStyle} ${isLiked ? "text-(--main-blue) bg-(--main-blue)/15" : "hover:text-(--main-blue)"}`}
       >
         <ThumbsUp
           className={`${reactionIconBaseStyle} ${isLiked ? "fill-(--main-blue)/30" : "group-hover:fill-(--main-blue)/30"}`}
@@ -54,9 +120,16 @@ const CommentReactions = ({ commentInfo }) => {
         <span>{likeCount}</span>
       </button>
 
-      <button type="button" className={reactionButtonBaseStyle}>
-        <ThumbsUp className={`${reactionIconBaseStyle} scale-y-[-1]`} />
-        <span>{commentInfo.disslikeCount ?? 0}</span>
+      <button
+        type="button"
+        onClick={handleDislike}
+        disabled={isReactionPending}
+        className={`${reactionButtonBaseStyle} ${isDisliked ? "text-(--main-red) bg-(--main-red)/15" : "hover:text-(--main-red)"}`}
+      >
+        <ThumbsUp
+          className={`${reactionIconBaseStyle} ${isDisliked ? "fill-(--main-red)/30" : "group-hover:fill-(--main-red)/30"} scale-y-[-1]`}
+        />
+        <span>{dislikeCount}</span>
       </button>
     </div>
   );

@@ -19,7 +19,7 @@ export const getCoursesWithPagination = ({
   startDate,
   endDate,
   sortingCol,
-  sortType ,
+  sortType,
 }) => {
   return apiClient.get("/Home/GetCoursesWithPagination", {
     params: {
@@ -33,7 +33,7 @@ export const getCoursesWithPagination = ({
       StartDate: startDate,
       EndDate: endDate,
       SortingCol: sortingCol,
-      SortType : sortType,
+      SortType: sortType,
     },
   });
 };
