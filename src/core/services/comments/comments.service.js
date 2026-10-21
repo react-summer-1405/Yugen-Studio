@@ -29,3 +29,19 @@ export const removeCourseCommentLike = (commentId) => {
     },
   });
 };
+
+export const addCourseCommentDislike = (commentId) => {
+  return apiClient.post("/Course/AddCourseCommentDissLike", null, {
+    params: {
+      CourseCommandId: commentId,
+    },
+  });
+};
+
+export const removeCourseCommentDislike = (commentId) => {
+  return apiClient.delete("/Course/RemoveCourseCommentDissLike", null, {
+    params: {
+      CourseCommandId: commentId,
+    },
+  });
+};

@@ -1,6 +1,6 @@
 import HeroActions from "./HeroActions";
 import CourseImage from "./CourseImage";
-import CourseInfoTable from "./CourseInfoTable";
+import InfoTable from "./InfoTable";
 import HeroTitle from "./HeroTitle";
 import RatingPriceSection from "./RatingPriceSection";
 
@@ -10,16 +10,20 @@ const badgeColors = {
   pink: "bg-[#ed35d6]",
 };
 
-const DetailsHero = ({
-  title,
-  courseInfoTableDetails,
-  currentRate,
-  ratingCount,
-  cost,
-  userIsLiked,
-  userIsDissLike,
-  imageAddress,
-}) => {
+const DetailsHero = ({ courseDetails, infoTableDetails }) => {
+  const {
+    title,
+    // teacherName,
+    currentRate,
+    ratingCount,
+    cost,
+    // userIsLiked,
+    // userIsDissLike,
+    imageAddress,
+    // courseStatusName,
+    // courseLevelName,
+  } = courseDetails;
+
   return (
     <section
       dir="rtl"
@@ -28,8 +32,8 @@ const DetailsHero = ({
       <CourseImage imageAddress={imageAddress} />
       <div className="py-5 flex flex-1 flex-col justify-between gap-5">
         <HeroTitle title={title} />
-        <CourseInfoTable
-          courseInfoTableDetails={courseInfoTableDetails}
+        <InfoTable
+          infoTableDetails={infoTableDetails}
           badgeColors={badgeColors}
         />
         <RatingPriceSection
@@ -37,10 +41,7 @@ const DetailsHero = ({
           cost={cost}
           ratingCount={ratingCount}
         />
-        <HeroActions
-          userIsLiked={userIsLiked}
-          userIsDissLike={userIsDissLike}
-        />
+        <HeroActions reserveInfo={courseDetails} />
       </div>
     </section>
   );

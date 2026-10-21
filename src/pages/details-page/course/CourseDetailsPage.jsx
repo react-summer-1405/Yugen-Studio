@@ -54,14 +54,8 @@ const CourseDetailsPage = () => {
       {!isPending && !isError && (
         <>
           <DetailsHero
-            title={course.title}
-            courseInfoTableDetails={courseInfoTableDetails}
-            currentRate={course.currentRate}
-            cost={course.cost}
-            ratingCount={course.studentCount}
-            userIsLiked={course.userIsLiked}
-            userIsDissLike={course.userIsDissLike}
-            imageAddress={course.imageAddress}
+            courseDetails={course}
+            infoTableDetails={courseInfoTableDetails}
           />
           <DetailsDescription description={course.describe} />
           <CommentsSection courseTitle={course.title} CourseId={CourseId} />

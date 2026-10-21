@@ -84,7 +84,7 @@ const CommentsSection = ({ courseTitle, CourseId }) => {
               خطا در دریافت نظرات - تلاش مجدد
             </button>
           ) : (
-            <CommentsModal />
+            courseComments.length > 0 && <CommentsModal />
           )}
         </>
       </CommentsContext.Provider>
