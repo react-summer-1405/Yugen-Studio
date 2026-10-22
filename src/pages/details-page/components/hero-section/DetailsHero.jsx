@@ -13,7 +13,7 @@ const badgeColors = {
 const DetailsHero = ({
   courseDetails,
   infoTableDetails,
-  reserveAction = {},
+  heroActions = {},
 }) => {
   const { title, currentRate, studentCount, cost, imageAddress } =
     courseDetails;
@@ -37,7 +37,7 @@ const DetailsHero = ({
         />
         <HeroActions
           reserveInfo={courseDetails}
-          reserveAction={reserveAction}
+          heroActions={heroActions}
         />
       </div>
     </section>

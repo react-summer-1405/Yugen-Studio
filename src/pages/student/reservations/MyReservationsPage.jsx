@@ -48,7 +48,7 @@ const columns = [
     header: "",
     cell: ({ row }) => (
       <Link
-        to={`/courses/${row.original.id}`}
+        to={`/courses/details/${row.original.id}`}
         className="text-(--main-blue) hover:opacity-70"
       >
         <ViewIcon className="size-5" />
@@ -104,10 +104,7 @@ const MyReservationsPage = () => {
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
       {showSkeleton && <StudentTable columns={columns} isLoading />}
-      {showList &&
-        courses.map((_, index) => (
-          <StudentTable key={index} data={courses} columns={columns} />
-        ))}
+      {showList && <StudentTable data={courses} columns={columns} />}
       {showEmpty && !courses?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

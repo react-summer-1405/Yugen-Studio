@@ -2,7 +2,10 @@
   "nav": {
     "home": "Home",
     "courses": "Courses",
-    "blogs": "Articles",
-    "login": "Login"
+    "blogs": "Blogs",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "panel": "Profile",
+    "login": "Login/Register"
   }
 }

@@ -101,7 +101,7 @@ const columns = [
     header: "",
     cell: ({ row }) => (
       <Link
-        to={`/courses/${row.original.id}`}
+        to={`/courses/details/${row.original.id}`}
         className="text-(--main-blue) hover:opacity-70"
       >
         <ViewIcon className="size-5" />
@@ -136,7 +136,7 @@ const FavoriteCoursesPage = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["myFavoriteCourses", "table" , 'favorite' , 'course' , filter],
+    queryKey: ["myFavoriteCourses", "table", "favorite", "course", filter],
     queryFn: getMyFavoriteCourses,
     select: (response) => response.data,
     staleTime: 1000 * 60,
@@ -157,17 +157,20 @@ const FavoriteCoursesPage = () => {
     <StudentListLayout
       title="دوره های موردعلاقه"
       toolbar={<FavoriteToolBar />}
-      pagination={<Pagination mt={"mt-7"} totalCount={coursesList?.length} rowOfPage={6} />}
+      pagination={
+        <Pagination
+          mt={"mt-7"}
+          totalCount={coursesList?.length}
+          rowOfPage={6}
+        />
+      }
     >
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList &&
-        coursesList.map((_, index) => (
-          <StudentTable key={index} data={coursesList} columns={columns} />
-        ))}
+      {showList && <StudentTable data={coursesList} columns={columns} />}
       {showEmpty && !coursesList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

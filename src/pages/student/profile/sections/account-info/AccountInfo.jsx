@@ -23,7 +23,7 @@ const validationSchema = Yup.object({
 
   userAbout: Yup.string().max(
     1050,
-    "متن درباره من نمی‌تواند بیشتر از 1050 کاراکتر باشد"
+    "متن درباره من نمی‌تواند بیشتر از 1050 کاراکتر باشد",
   ),
 
   phoneNumber: Yup.string()
@@ -49,7 +49,7 @@ const validationSchema = Yup.object({
     .trim()
     .email("ایمیل واردشده معتبر نیست"),
 
-  HomeAdderess: Yup.string()
+  homeAdderess: Yup.string()
     .trim()
     .max(250, "آدرس نمی‌تواند بیشتر از 250 کاراکتر باشد"),
 });
@@ -58,7 +58,7 @@ const AccountInfo = () => {
   const userId = useSelector((state) => state.auth.userId);
 
   const queryClient = useQueryClient();
-  
+
   const { mutate, isPending } = useMutation({
     mutationFn: updateUser,
 
@@ -203,7 +203,7 @@ const AccountInfo = () => {
           </div>
           <div className="col-span-full">
             <FormField
-              name={"HomeAdderess"}
+              name={"homeAdderess"}
               placeholder={"آدرس محل سکونت خود را وارد کنید"}
               label={"آدرس سکونت"}
             />

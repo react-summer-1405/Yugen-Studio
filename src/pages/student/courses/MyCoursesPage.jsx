@@ -101,7 +101,7 @@ const columns = [
     header: "",
     cell: ({ row }) => (
       <Link
-        to={`/courses/${row.original.id}`}
+        to={`/courses/details/${row.original.id}`}
         className="text-(--main-blue) hover:opacity-70"
       >
         <ViewIcon className="size-5" />
@@ -159,10 +159,9 @@ const MyCoursesPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList &&
-        coursesList.map((_, index) => (
-          <StudentTable key={index} data={coursesList} columns={columns} />
-        ))}
+      {showList && (
+        <StudentTable data={coursesList} columns={columns} />
+      )}
       {showEmpty && !coursesList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

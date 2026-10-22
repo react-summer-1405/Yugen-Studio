@@ -101,7 +101,7 @@ const columns = [
     header: "",
     cell: ({ row }) => (
       <Link
-        to={`/courses/${row.original.id}`}
+        to={`/blogs/details/${row.original.id}`}
         className="text-(--main-blue) hover:opacity-70"
       >
         <ViewIcon className="size-5" />
@@ -166,10 +166,9 @@ const FavoriteBlogsPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList &&
-        coursesList.map((_, index) => (
-          <StudentTable key={index} data={newsListnewsList} columns={columns} />
-        ))}
+      {showList && (
+        <StudentTable data={newsList} columns={columns} />
+      )}
       {showEmpty && !newsList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );
