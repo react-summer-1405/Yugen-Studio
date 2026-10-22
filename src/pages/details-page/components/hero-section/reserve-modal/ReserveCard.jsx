@@ -1,4 +1,4 @@
-import RatingStar from '../../../svg/star.svg?react'
+import RatingStar from "../../../svg/star.svg?react";
 
 const ReserveCard = ({ reserveInfo }) => {
   const {
@@ -6,15 +6,15 @@ const ReserveCard = ({ reserveInfo }) => {
     teacherName,
     currentRate,
     cost,
-    imageAddress,
+    // imageAddress,
     courseStatusName,
     courseLevelName,
   } = reserveInfo;
 
   return (
-    <div
+    <article
       dir="rtl"
-      className="mx-auto my-auto flex w-full max-w-75 flex-col gap-3"
+      className="mx-auto my-auto flex w-75 flex-col gap-3 reserve-card "
     >
       <div className="relative aspect-[1.1/1] w-full overflow-hidden rounded-3xl bg-(--service-bg)">
         <img
@@ -27,22 +27,25 @@ const ReserveCard = ({ reserveInfo }) => {
         />
 
         <div className="absolute top-3 right-3 flex items-center gap-1">
-          <span className="rounded-full bg-[#FF595E] px-3 py-1 text-xs text-white">
+          <span className="rounded-full bg-(--badge-red) px-3 py-1 text-sm text-white">
             {courseStatusName}
           </span>
-          <span className="rounded-full bg-(--main-blue) px-3 py-1 text-xs text-white">
+          <span className="rounded-full bg-(--badge-blue) px-3 py-1 text-sm text-white">
             {courseLevelName}
           </span>
         </div>
       </div>
 
-      <h3 className="text-xl font-bold text-(--text-primary)">{title}</h3>
+      <h3 className="text-2xl font-bold text-(--text-primary)">{title}</h3>
 
-      <div className="flex items-center justify-between gap-3 text-sm">
+      <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <span className="text-(--text-secondary)">{teacherName}</span>
+          <span className="text-(--text-secondary)  text-sm">
+            {teacherName}
+          </span>
 
-          <span className="flex flex-row-reverse mb-1">
+          <span className="items-center flex flex-row-reverse mb-1">
+            <span className="mr-1.5 text-sm translate-y-0.75">( {currentRate} )</span>
             {[...Array(5)].map((_, index) => (
               <RatingStar
                 key={index}
@@ -54,11 +57,12 @@ const ReserveCard = ({ reserveInfo }) => {
           </span>
         </div>
 
-        <span className="font-bold whitespace-nowrap text-(--text-primary)">
-          {cost.toLocaleString("fa-IR")} تومان
+        <span className="flex items-end gap-1 text-lg bold text-(--text-primary)">
+          {cost.toLocaleString("fa-IR")}
+          <span className="font-normal text-base ">تومان</span>
         </span>
       </div>
-    </div>
+    </article>
   );
 };
 

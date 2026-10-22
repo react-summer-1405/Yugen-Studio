@@ -1,12 +1,17 @@
 import { useParams } from "react-router-dom";
 import DetailsHero from "../components/hero-section/DetailsHero";
-import { useQuery } from "@tanstack/react-query";
-import { getCourseDetails } from "../../../core/services/courses/course.service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  addCourseReserve,
+  deleteCourseReserve,
+  getCourseDetails,
+} from "../../../core/services/courses/course.service";
 import { dateConversion } from "../../../utils/dateConversion";
 import DetailsDescription from "../components/description-section/DetailsDescription";
 import CommentsSection from "../../../common/components/comments-section/CommentsSection";
 import { useEffect } from "react";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
+import { toast } from "react-toastify";
 
 const CourseDetailsPage = () => {
   const { CourseId } = useParams();
@@ -14,6 +19,8 @@ const CourseDetailsPage = () => {
   useEffect(() => {
     resetPageScroll();
   }, []);
+
+  const queryClient = useQueryClient();
 
   const {
     data: course,
@@ -26,6 +33,32 @@ const CourseDetailsPage = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
+  });
+
+  const { mutate: reserveCourse, isPending: isCourseReservePending } =
+    useMutation({
+      mutationFn: addCourseReserve,
+      onSuccess: (response) => {
+        toast.success(response?.data?.message);
+        queryClient.invalidateQueries({
+          queryKey: ["courseDetails", CourseId],
+        });
+      },
+      onError: (error) => toast.error(error?.response?.data?.message),
+    });
+
+  const {
+    mutate: deleteReserveCourse,
+    isPending: isDeleteCourseReservePending,
+  } = useMutation({
+    mutationFn: deleteCourseReserve,
+    onSuccess: (response) => {
+      toast.success(response?.data?.message);
+      queryClient.invalidateQueries({
+        queryKey: ["courseDetails", CourseId],
+      });
+    },
+    onError: (error) => toast.error(error?.response?.data?.message),
   });
 
   const courseInfoTableDetails = [
@@ -56,6 +89,13 @@ const CourseDetailsPage = () => {
           <DetailsHero
             courseDetails={course}
             infoTableDetails={courseInfoTableDetails}
+            reserveAction={{
+              reserveCourse,
+              deleteReserveCourse,
+              isCourseReservePending,
+              isDeleteCourseReservePending,
+              CourseId,
+            }}
           />
           <DetailsDescription description={course.describe} />
           <CommentsSection courseTitle={course.title} CourseId={CourseId} />

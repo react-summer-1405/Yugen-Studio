@@ -49,3 +49,15 @@ export const getCourseDetails = ({ CourseId }) => {
 export const getAllCourseLevel = () => {
   return apiClient.get("/CourseLevel/GetAllCourseLevel");
 };
+
+export const addCourseReserve = ({ courseId }) => {
+  return apiClient.post("/CourseReserve/ReserveAdd", {
+    courseId,
+  });
+};
+
+export const deleteCourseReserve = ({ courseId }) => {
+  return apiClient.delete("/CourseReserve", {
+    id: courseId,
+  });
+};

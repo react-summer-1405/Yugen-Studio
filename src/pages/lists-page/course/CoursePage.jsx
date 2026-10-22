@@ -15,10 +15,10 @@ import { useEffect } from "react";
 
 const CoursePage = () => {
   const { get } = useFilterParams();
-  
-    useEffect(() => {
-      resetPageScroll();
-    }, []);
+
+  useEffect(() => {
+    resetPageScroll();
+  }, []);
 
   const filter = {
     rowsOfPage: 9,
@@ -30,8 +30,8 @@ const CoursePage = () => {
     costUp: get("CostUp") || null,
     startDate: get("StartDate") || null,
     endDate: get("endDate") || null,
-    sortingCol: get('SortingCol') || null,
-    SortType : get('SortType') || null,
+    sortingCol: get("SortingCol") || null,
+    SortType: get("SortType") || null,
   };
 
   const {
@@ -50,6 +50,7 @@ const CoursePage = () => {
     placeholderData: keepPreviousData,
   });
 
+  
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
   const hasData = courseFilterDtos?.length > 0;
   const showSkeleton = isLoading;
@@ -58,7 +59,8 @@ const CoursePage = () => {
   const showList = !isLoading && hasData;
   const showFetching = isFetching && !isLoading && !isPlaceholderData;
   const showFiltering = isPlaceholderData;
-
+  console.log(courseFilterDtos)
+  
   return (
     <>
       <HeroSectionsMainText

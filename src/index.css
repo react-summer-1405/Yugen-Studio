@@ -219,10 +219,24 @@ input[type="number"] {
   }
 }
 
+@keyframes reserve-card-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .reserve-sheet[data-state="open"] {
   animation: reserve-sheet-in 250ms ease-out;
 }
 
 .reserve-sheet[data-state="closed"] {
-  animation: reserve-sheet-out 220ms ease-in;
+  animation: reserve-sheet-out 200ms ease-in;
+}
+
+.reserve-card {
+  animation: reserve-card-in 250ms ease-in;
 }

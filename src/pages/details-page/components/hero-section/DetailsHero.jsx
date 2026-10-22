@@ -10,19 +10,13 @@ const badgeColors = {
   pink: "bg-[#ed35d6]",
 };
 
-const DetailsHero = ({ courseDetails, infoTableDetails }) => {
-  const {
-    title,
-    // teacherName,
-    currentRate,
-    ratingCount,
-    cost,
-    // userIsLiked,
-    // userIsDissLike,
-    imageAddress,
-    // courseStatusName,
-    // courseLevelName,
-  } = courseDetails;
+const DetailsHero = ({
+  courseDetails,
+  infoTableDetails,
+  reserveAction = {},
+}) => {
+  const { title, currentRate, studentCount, cost, imageAddress } =
+    courseDetails;
 
   return (
     <section
@@ -39,9 +33,12 @@ const DetailsHero = ({ courseDetails, infoTableDetails }) => {
         <RatingPriceSection
           currentRate={currentRate}
           cost={cost}
-          ratingCount={ratingCount}
+          ratingCount={studentCount}
         />
-        <HeroActions reserveInfo={courseDetails} />
+        <HeroActions
+          reserveInfo={courseDetails}
+          reserveAction={reserveAction}
+        />
       </div>
     </section>
   );

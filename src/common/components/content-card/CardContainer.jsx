@@ -5,7 +5,7 @@ const CardContainer = ({ children, image, articleWidth, courseId, title }) => {
 
   return (
     <article
-      className={`transition-all ${articleWidth}`}
+      className={`relative transition-all ${articleWidth}`}
       onClick={() => navigateToPath(`/courses/details/${courseId}`)}
     >
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm cursor-pointer">
