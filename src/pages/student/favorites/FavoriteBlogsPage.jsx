@@ -83,8 +83,8 @@ const columns = [
       </div>
     ),
   },
-  { accessorKey: "name", header: "نام دوره" },
-  { accessorKey: "teacher", header: "مدرس" },
+  { accessorKey: "name", header: "نام بلاگ" },
+  { accessorKey: "teacher", header: "نویسنده" },
   { accessorKey: "startDate", header: "تاریخ برگزاری" },
   { accessorKey: "endDate", header: "تاریخ اتمام" },
   {

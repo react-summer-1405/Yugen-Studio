@@ -11,60 +11,7 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useUserDetails } from "../../../hook/useUserDetails";
-
-const columns = [
-  {
-    accessorKey: "image",
-    header: "#",
-    cell: (info) => (
-      <div className="size-12 rounded-lg overflow-hidden">
-        <img
-          src={info.getValue()}
-          alt={info.row.original.name}
-          className="size-full object-cover"
-        />
-      </div>
-    ),
-  },
-  { accessorKey: "name", header: "نام دوره" },
-  { accessorKey: "teacher", header: "مدرس" },
-  { accessorKey: "startDate", header: "تاریخ برگزاری" },
-  { accessorKey: "endDate", header: "تاریخ اتمام" },
-  {
-    accessorKey: "status",
-    header: "وضعیت",
-    cell: (info) => (
-      <span
-        className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap ${
-          info.getValue() ? "bg-(--main-blue)" : "bg-(--logout-red)"
-        }`}
-      >
-        {info.getValue() ? "تایید شده" : "تایید نشده"}
-      </span>
-    ),
-  },
-  {
-    id: "actions",
-    header: "",
-    cell: ({ row }) => (
-      <Link
-        to={`/courses/details/${row.original.id}`}
-        className="text-(--main-blue) hover:opacity-70"
-      >
-        <ViewIcon className="size-5" />
-      </Link>
-    ),
-  },
-  {
-    id: "close",
-    header: "",
-    cell: () => (
-      <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
-        ✖
-      </ActionBtn>
-    ),
-  },
-];
+import { dateConversion } from "../../../utils/dateConversion";
 
 const MyReservationsPage = () => {
   const { data } = useUserDetails();
@@ -92,6 +39,71 @@ const MyReservationsPage = () => {
       isFetching,
       hasData,
     });
+
+  console.log(courses);
+
+  const columns = [
+    {
+      accessorKey: "image",
+      header: "#",
+      cell: (info) => (
+        <div className="size-12 rounded-lg overflow-hidden">
+          <img
+            src={info.getValue()}
+            alt={info.row.original.name}
+            className="size-full object-cover"
+          />
+        </div>
+      ),
+    },
+    { accessorKey: "courseName", header: "نام دوره" },
+    { accessorKey: "teacher", header: "مدرس" },
+    {
+      accessorKey: "startDate",
+      header: "تاریخ برگزاری",
+      cell: (date) => dateConversion(date.getValue(), "long"),
+    },
+    {
+      accessorKey: "endDate",
+      header: "تاریخ اتمام",
+      cell: (date) => dateConversion(date.getValue(), "long"),
+    },
+    {
+      accessorKey: "accept",
+      header: "وضعیت",
+      cell: (status) => (
+        <span
+          className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap ${
+            status.getValue() ? "bg-(--main-blue)" : "bg-(--logout-red)"
+          }`}
+        >
+          {status.getValue() ? "تایید شده" : "تایید نشده"}
+        </span>
+      ),
+    },
+    {
+      id: "actions",
+      accessorKey: "courseId",
+      header: "",
+      cell: (id) => (
+        <Link
+          to={`/courses/details/${id.getValue()}`}
+          className="text-(--main-blue) hover:opacity-70"
+        >
+          <ViewIcon className="size-5" />
+        </Link>
+      ),
+    },
+    {
+      id: "close",
+      header: "",
+      cell: () => (
+        <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
+          ✖
+        </ActionBtn>
+      ),
+    },
+  ];
 
   return (
     <StudentListLayout

@@ -6,118 +6,16 @@ import ViewIcon from "../svg/viewIcon.svg?react";
 import FavoriteToolBar from "./components/FavoriteToolBar";
 import ActionBtn from "../../../common/components/ActionBtn";
 import { useFilterParams } from "../../../hook/useFilterParams";
-import { useQuery } from "@tanstack/react-query";
-import { getMyFavoriteCourses } from "../../../core/services/courses/course.service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  deleteCourseFavorite,
+  getMyFavoriteCourses,
+} from "../../../core/services/courses/course.service";
 import { getListViewState } from "../../../utils/getListViewState";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
-
-// const courses = [
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   level: "پیشرفته",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   level: "پیشرفته",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-// ];
-
-const columns = [
-  {
-    accessorKey: "image",
-    header: "#",
-    cell: (info) => (
-      <div className="size-12 rounded-lg overflow-hidden">
-        <img
-          src={info.getValue()}
-          alt={info.row.original.name}
-          className="size-full object-cover"
-        />
-      </div>
-    ),
-  },
-  { accessorKey: "name", header: "نام دوره" },
-  { accessorKey: "teacher", header: "مدرس" },
-  { accessorKey: "startDate", header: "تاریخ برگزاری" },
-  { accessorKey: "endDate", header: "تاریخ اتمام" },
-  {
-    accessorKey: "level",
-    header: "سطح",
-    cell: (info) => (
-      <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
-        {info.getValue()}
-      </span>
-    ),
-  },
-  {
-    id: "actions",
-    header: "",
-    cell: ({ row }) => (
-      <Link
-        to={`/courses/details/${row.original.id}`}
-        className="text-(--main-blue) hover:opacity-70"
-      >
-        <ViewIcon className="size-5" />
-      </Link>
-    ),
-  },
-  {
-    id: "close",
-    header: "",
-    cell: () => (
-      <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
-        ✖
-      </ActionBtn>
-    ),
-  },
-];
+import { dateConversion } from "../../../utils/dateConversion";
+import { toast } from "react-toastify";
 
 const FavoriteCoursesPage = () => {
   const { get } = useFilterParams();
@@ -143,6 +41,23 @@ const FavoriteCoursesPage = () => {
     gcTime: 1000 * 60 * 10,
   });
 
+  const queryClient = useQueryClient();
+  const { mutate, isPending } = useMutation({
+    mutationFn: deleteCourseFavorite,
+
+    onSuccess: (response) => {
+      toast.success(response?.data?.message || "موفق");
+
+      return queryClient.invalidateQueries({
+        queryKey: ["myFavoriteCourses", "table", "favorite", "course"],
+      });
+    },
+
+    onError: (error) => {
+      toast.error(error?.response?.data?.message || "شکست");
+    },
+  });
+
   const coursesList = courses?.favoriteCourseDto;
   const hasData = coursesList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
@@ -152,6 +67,69 @@ const FavoriteCoursesPage = () => {
       isFetching,
       hasData,
     });
+
+  const columns = [
+    {
+      accessorKey: "imageAddress",
+      header: "#",
+      cell: (info) => (
+        <div className="size-12 rounded-lg overflow-hidden">
+          <img
+            src={info.getValue()}
+            alt={info.row.original.name}
+            className="size-full object-cover"
+          />
+        </div>
+      ),
+    },
+    { accessorKey: "courseTitle", header: "نام دوره" },
+    { accessorKey: "teacheName", header: "مدرس" },
+    {
+      accessorKey: "course.startTime",
+      header: "تاریخ برگزاری",
+      cell: (date) => dateConversion(date.getValue(), "long"),
+    },
+    {
+      accessorKey: "course.endTime",
+      header: "تاریخ اتمام",
+      cell: (date) => dateConversion(date.getValue(), "long"),
+    },
+    {
+      accessorKey: "level",
+      header: "سطح",
+      cell: (info) => (
+        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
+          {"نامشخص"}
+        </span>
+      ),
+    },
+    {
+      id: "actions",
+      accessorKey: "courseId",
+      header: "",
+      cell: (data) => (
+        <Link
+          to={`/courses/details/${data.getValue()}`}
+          className="text-(--main-blue) hover:opacity-70"
+        >
+          <ViewIcon className="size-5" />
+        </Link>
+      ),
+    },
+    {
+      id: "close",
+      accessorKey: "favoriteId",
+      header: "",
+      cell: (data) => (
+        <ActionBtn
+          onClick={() => mutate(data.getValue())}
+          addClass={"cursor-pointer text-center text-(--logout-red)"}
+        >
+          ✖
+        </ActionBtn>
+      ),
+    },
+  ];
 
   return (
     <StudentListLayout
@@ -170,7 +148,14 @@ const FavoriteCoursesPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList && <StudentTable data={coursesList} columns={columns} />}
+
+      {showList && (
+        <StudentTable
+          data={coursesList}
+          columns={columns}
+          isPlaceholderData={isPending}
+        />
+      )}
       {showEmpty && !coursesList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );
