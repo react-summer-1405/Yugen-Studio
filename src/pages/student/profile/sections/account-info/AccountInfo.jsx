@@ -4,7 +4,7 @@ import SubmitBtn from "../../../components/SubmitBtn";
 import * as Yup from "yup";
 import BirthDateField from "../../../../../common/components/BirthDateField";
 import { useSelector } from "react-redux";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { updateUser } from "../../../../../core/services/user/user.service";
 
@@ -35,7 +35,10 @@ const validationSchema = Yup.object({
     excludeEmptyString: true,
   }),
 
-  birthDay: Yup.date().nullable().max(new Date(), "تاریخ وارد شده معتبر نیست"),
+  birthDay: Yup.date()
+    .required("وارد کردن تاریخ تولد الزامی است")
+    .nullable()
+    .max(new Date(), "تاریخ وارد شده معتبر نیست"),
 
   gender: Yup.boolean()
     .typeError("جنسیت معتبر نیست")
@@ -46,7 +49,7 @@ const validationSchema = Yup.object({
     .trim()
     .email("ایمیل واردشده معتبر نیست"),
 
-  homeAdderess: Yup.string()
+  HomeAdderess: Yup.string()
     .trim()
     .max(250, "آدرس نمی‌تواند بیشتر از 250 کاراکتر باشد"),
 });
@@ -54,59 +57,48 @@ const validationSchema = Yup.object({
 const AccountInfo = () => {
   const userId = useSelector((state) => state.auth.userId);
 
-  const { mutateAsync, isError, isPending, error } = useMutation({
+  const queryClient = useQueryClient();
+  
+  const { mutate, isPending } = useMutation({
     mutationFn: updateUser,
+
+    onSuccess: () => {
+      toast.success("اطلاعات با موفقیت ویرایش شد");
+
+      queryClient.invalidateQueries({
+        queryKey: ["user", "details"],
+      });
+    },
+
+    onError: (error) => {
+      toast.error(error.response?.data?.message || "ویرایش اطلاعات ناموفق بود");
+    },
   });
 
   return (
     <Formik
       initialValues={{
         id: userId,
-        fName: "",
-        lName: "",
+        fName: null,
+        lName: null,
         userAbout: "",
-        phoneNumber: null,
+        homeAdderess: "",
         nationalCode: "",
         birthDay: null,
         gender: null,
         gmail: null,
-        homeAdderess: "",
-        active: true,
-        isDelete: false,
-        isTecher: true,
-        isStudent: true,
-        recoveryEmail: null,
-        twoStepAuth: false,
-        currentPictureAddress: "",
-        linkdinProfile: "",
-        telegramLink: "",
-        receiveMessageEvent: false,
-        latitude: "",
-        longitude: "",
-        insertDate: "",
+        phoneNumber: null,
       }}
-      onSubmit={async (value) => {
+      onSubmit={(value) => {
         if (!userId) {
           toast.error("شناسه کاربر یافت نشد");
           return;
         }
 
-        const data = {
+        mutate({
           ...value,
           gender: value.gender === "true",
-        };
-        console.log("all values :", data);
-
-        try {
-          const response = await mutateAsync(data);
-          console.log("Update response:", response.data);
-          toast.success("اطلاعات با موفقیت ویرایش شد");
-        } catch (error) {
-          console.log(error);
-          toast.error(
-            error.response?.data?.message || "ویرایش اطلاعات ناموفق بود"
-          );
-        }
+        });
       }}
       validationSchema={validationSchema}
     >
@@ -158,6 +150,12 @@ const AccountInfo = () => {
               تاریخ تولد
             </label>
             <BirthDateField name="birthDay" />
+
+            <ErrorMessage
+              name={"birthDay"}
+              component="p"
+              className="mt-1 px-3 text-(--error-text)"
+            />
           </div>
 
           <div className="col-span-full sm:col-span-6">
@@ -205,7 +203,7 @@ const AccountInfo = () => {
           </div>
           <div className="col-span-full">
             <FormField
-              name={"homeAdderess"}
+              name={"HomeAdderess"}
               placeholder={"آدرس محل سکونت خود را وارد کنید"}
               label={"آدرس سکونت"}
             />

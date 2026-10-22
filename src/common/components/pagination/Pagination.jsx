@@ -5,7 +5,7 @@ import { useFilterParams } from "../../../hook/useFilterParams";
 const Pagination = ({ totalCount, rowOfPage , mt='mt-15'}) => {
   const pageCount = Math.ceil(totalCount / rowOfPage);
   const { setPagination, get } = useFilterParams();
-  if (pageCount <= 1) return <></>;
+  if (pageCount <= 1) return null;
   return (
     <div className={`flex justify-center w-full ${mt}`} dir="ltr">
       <ResponsivePagination

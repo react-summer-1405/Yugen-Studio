@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import TimeIcon from "../svg/timeIcon.svg?react";
 import CalendarIcon from "../../../../common/svg/calendarIcon.svg?react";
 
-const DashboardHeader = ({ firstName, bio }) => {
+const DashboardHeader = ({ firstName, bio, isLoading }) => {
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const DashboardHeader = ({ firstName, bio }) => {
       <div className="flex flex-col gap-5 xl:gap-7">
         <div className="xl:flex gap-2">
           <h1 className="bold text-xl xl:text-2xl">
-            سلام {firstName}، روزت بخیر 👋
+            سلام {firstName ?? ''}، روزت بخیر 👋
           </h1>
           <p className="mt-1 text-sm text-(--text-secondary)">
             امیدوارم امروز روز خوبی رو داشته باشی
@@ -59,7 +59,13 @@ const DashboardHeader = ({ firstName, bio }) => {
       </div>
 
       <p className="max-w-100 whitespace-pre-line wrap-break-word line-clamp-5 text-sm leading-7 xl:mt-1 xl:text-base">
-        {bio || "هنوز بیوگرافی ثبت نشده است."}
+        {isLoading && (
+          <>
+            <div className="w-95 h-5 rounded-md bg-(--skeleton-bg) animate-pulse" />
+            <div className="w-50 h-5 mt-2 rounded-md bg-(--skeleton-bg) animate-pulse" />
+          </>
+        )}
+        {!isLoading && (bio || "هنوز بیوگرافی ثبت نشده است.")}
       </p>
     </section>
   );

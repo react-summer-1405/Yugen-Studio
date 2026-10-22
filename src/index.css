@@ -98,7 +98,9 @@ body {
   --logout-red: var(--main-red);
   --comment-card-bg: #f6f6f6;
 
-  --profile-progress-fill: #ffde37;
+  --profile-progress-fill1: #ef4444;
+  --profile-progress-fill2: #ffde37;
+  --profile-progress-fill3: #00c985;
   --profile-progress-track: #dcdcdc;
   --student-scroll-thumb: #d1d1d1;
   --table-th-bg: #f1f1f1;
@@ -166,7 +168,9 @@ body {
   --logout-red: #ff5353;
   --comment-card-bg: #23282e;
 
-  --profile-progress-fill: #ffdb30;
+  --profile-progress-fill1: #ef4444;
+  --profile-progress-fill2: #ffde37;
+  --profile-progress-fill3: #00c985;
   --profile-progress-track: #494949;
   --student-scroll-thumb: #555555;
   --table-th-bg: #252a31;

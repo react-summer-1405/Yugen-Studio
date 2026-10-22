@@ -19,11 +19,15 @@ export const getNewsWithPagination = ({
       StartDate: startDate,
       EndDate: endDate,
       SortingCol: sortingCol,
-      SortType : sortType,
+      SortType: sortType,
     },
   });
 };
 
 export const getListNewsCategory = () => {
-  return apiClient.get('/News/GetListNewsCategory')
-} 
+  return apiClient.get("/News/GetListNewsCategory");
+};
+
+export const getMyFavoriteNews = () => {
+  return apiClient.get("/SharePanel/GetMyFavoriteNews");
+};

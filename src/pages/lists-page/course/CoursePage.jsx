@@ -12,6 +12,7 @@ import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
 import { useEffect } from "react";
+import { getListViewState } from "../../../utils/getListViewState";
 
 const CoursePage = () => {
   const { get } = useFilterParams();
@@ -53,14 +54,22 @@ const CoursePage = () => {
   
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
   const hasData = courseFilterDtos?.length > 0;
-  const showSkeleton = isLoading;
-  const showError = isError && !hasData;
-  const showEmpty = !isLoading && !isError && !hasData;
-  const showList = !isLoading && hasData;
-  const showFetching = isFetching && !isLoading && !isPlaceholderData;
-  const showFiltering = isPlaceholderData;
-  console.log(courseFilterDtos)
-  
+
+  const {
+    showSkeleton,
+    showError,
+    showEmpty,
+    showList,
+    showFetching,
+    showFiltering,
+  } = getListViewState({
+    isLoading,
+    isError,
+    isFetching,
+    isPlaceholderData,
+    hasData,
+  });
+
   return (
     <>
       <HeroSectionsMainText

@@ -61,3 +61,29 @@ export const deleteCourseReserve = ({ courseId }) => {
     id: courseId,
   });
 };
+
+export const getMyCourses = ({
+  pageNumber,
+  rowsOfPage,
+  sortingCol,
+  sortType,
+  query,
+}) => {
+  return apiClient.get("/SharePanel/GetMyCourses", {
+    params: {
+      PageNumber: pageNumber,
+      RowsOfPage: rowsOfPage,
+      SortingCol: sortingCol,
+      SortType: sortType,
+      query: query,
+    },
+  });
+};
+
+export const getMyCoursesReserve = () => {
+  return apiClient.get("/SharePanel/GetMyCoursesReserve");
+};
+
+export const getMyFavoriteCourses = () => {
+  return apiClient.get("/SharePanel/GetMyFavoriteCourses");
+};
