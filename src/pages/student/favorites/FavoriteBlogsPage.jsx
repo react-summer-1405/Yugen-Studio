@@ -124,11 +124,11 @@ const FavoriteBlogsPage = () => {
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
     rowsOfPage: 6,
-    sortingCol: get("SortingCol"),
-    sortType: get("SortType"),
-    query: get("Query"),
+    startDate: get("StartDate") || null,
+    endDate: get("EndDate") || null,
+    query: get("Query") || null,
   };
-
+  
   const {
     data: news = [],
     isLoading,
@@ -161,6 +161,7 @@ const FavoriteBlogsPage = () => {
         <Pagination mt={"mt-7"} totalCount={newsList?.length} rowOfPage={6} />
       }
     >
+      <div>یادآوری بخش فیلتر</div>
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
       {showSkeleton && (

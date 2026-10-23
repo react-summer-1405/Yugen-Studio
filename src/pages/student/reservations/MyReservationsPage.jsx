@@ -12,9 +12,21 @@ import RefetchButton from "../../../common/components/RefetchButton";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useUserDetails } from "../../../hook/useUserDetails";
 import { dateConversion } from "../../../utils/dateConversion";
+import { useFilterParams } from "../../../hook/useFilterParams";
+import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 
 const MyReservationsPage = () => {
   const { data } = useUserDetails();
+
+  const { get } = useFilterParams();
+  const filter = {
+    pageNumber: Number(get("PageNumber")) || 1,
+    rowsOfPage: 6,
+    courseStatus: get("CourseStatus") || null,
+    startDate: get("StartDate") || null,
+    endDate: get("EndDate") || null,
+    query: get("Query") || null,
+  };
 
   const {
     data: courses = [],
@@ -28,10 +40,28 @@ const MyReservationsPage = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
-    enabled: data?.profileCompletionPercentage > 90,
+    enabled: data?.profileCompletionPercentage >= 90,
   });
 
-  const hasData = courses?.length > 0;
+  const filteredList = courses?.filter((el) =>
+    filterByQueryAndDate({
+      queryUrl: filter.query,
+      queryObject: el.courseName,
+      startDateUrl: filter.startDate,
+      endDateUrl: filter.endDate,
+      startObject: el.startDate,
+      endObject: el.endDate,
+    })
+  );
+
+
+  if (filter.courseStatus == "true") {
+    filteredList?.sort((a, b) => Number(b.accept) - Number(a.accept));
+  } else if (filter.courseStatus == "false") {
+    filteredList?.sort((a, b) => Number(a.accept) - Number(b.accept));
+  }
+
+  const hasData = filteredList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({
       isLoading,
@@ -39,8 +69,6 @@ const MyReservationsPage = () => {
       isFetching,
       hasData,
     });
-
-  console.log(courses);
 
   const columns = [
     {
@@ -110,14 +138,18 @@ const MyReservationsPage = () => {
       title="رزرو من"
       toolbar={<ReservationsTollbar />}
       pagination={
-        <Pagination mt={"mt-7"} totalCount={courses?.length} rowOfPage={6} />
+        <Pagination
+          mt={"mt-7"}
+          totalCount={filteredList?.length}
+          rowOfPage={6}
+        />
       }
     >
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
       {showSkeleton && <StudentTable columns={columns} isLoading />}
-      {showList && <StudentTable data={courses} columns={columns} />}
-      {showEmpty && !courses?.length && <StudentTable columns={columns} />}
+      {showList && <StudentTable data={filteredList} columns={columns} />}
+      {showEmpty && !filteredList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );
 };

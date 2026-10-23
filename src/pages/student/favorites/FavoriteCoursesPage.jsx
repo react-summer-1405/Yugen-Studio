@@ -16,15 +16,17 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { dateConversion } from "../../../utils/dateConversion";
 import { toast } from "react-toastify";
+import { useEffect } from "react";
+import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 
 const FavoriteCoursesPage = () => {
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
     rowsOfPage: 6,
-    sortingCol: get("SortingCol"),
-    sortType: get("SortType"),
-    query: get("Query"),
+    startDate: get("StartDate") || null,
+    endDate: get("EndDate") || null,
+    query: get("Query") || null,
   };
 
   const {
@@ -34,7 +36,7 @@ const FavoriteCoursesPage = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["myFavoriteCourses", "table", "favorite", "course", filter],
+    queryKey: ["myFavoriteCourses", "table", "favorite", "course"],
     queryFn: getMyFavoriteCourses,
     select: (response) => response.data,
     staleTime: 1000 * 60,
@@ -59,7 +61,19 @@ const FavoriteCoursesPage = () => {
   });
 
   const coursesList = courses?.favoriteCourseDto;
-  const hasData = coursesList?.length > 0;
+
+  const filteredList = coursesList?.filter((el) =>
+    filterByQueryAndDate({
+      queryUrl: filter.query,
+      queryObject: el.courseTitle,
+      startDateUrl: filter.startDate,
+      endDateUrl: filter.endDate,
+      startObject: el.course.startTime,
+      endObject: el.course.endTime,
+    })
+  );
+
+  const hasData = filteredList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({
       isLoading,
@@ -138,7 +152,7 @@ const FavoriteCoursesPage = () => {
       pagination={
         <Pagination
           mt={"mt-7"}
-          totalCount={coursesList?.length}
+          totalCount={filteredList?.length}
           rowOfPage={6}
         />
       }
@@ -151,12 +165,12 @@ const FavoriteCoursesPage = () => {
 
       {showList && (
         <StudentTable
-          data={coursesList}
+          data={filteredList}
           columns={columns}
           isPlaceholderData={isPending}
         />
       )}
-      {showEmpty && !coursesList?.length && <StudentTable columns={columns} />}
+      {showEmpty && !filteredList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );
 };
