@@ -18,6 +18,8 @@ body {
   direction: rtl;
   background: var(--page-bg);
   color: var(--text-primary);
+  /* max-width: 1920px;
+  margin-inline: auto; */
 }
 
 .bold {

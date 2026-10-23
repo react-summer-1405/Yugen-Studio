@@ -32,14 +32,12 @@ const PopularBlogs = () => {
             <ContentSkeleton key={index} variant={"blog"} />
           ))}
 
-        {isError && !blogs.length && (
-          <RefetchButton onClick={refetch}/>
-        )}
+        {isError && !blogs.length && <RefetchButton onClick={refetch} />}
 
         {!isLoading &&
           !isError &&
-          (news.length >=1) &&
-          news.map((item) => <BlogCard key={item.courseId} {...item} />)}
+          news.length >= 1 &&
+          news.map((item) => <BlogCard key={item.id} {...item} />)}
       </div>
 
       <LinkToListPageBtn link={"/blogs"} />

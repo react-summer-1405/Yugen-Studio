@@ -5,7 +5,12 @@ import CommentUserDetails from "./CommentUserDetails";
 import CommentReactions from "../../../CommentReactions";
 import ModalAddCommentButton from "../comment-modal-content/ModalAddCommentButton";
 
-const ModalCommentItem = ({ comment, isReply = false, replyQuery }) => {
+const ModalCommentItem = ({
+  comment,
+  isReply = false,
+  replyQuery,
+  onMobileReply,
+}) => {
   const [replyOpen, setReplyOpen] = useState(false);
   const [showReplies, setShowReplies] = useState(false);
 
@@ -21,41 +26,61 @@ const ModalCommentItem = ({ comment, isReply = false, replyQuery }) => {
     >
       <CommentUserDetails userInfo={comment} />
       <h3 className="mt-4 text-lg font-bold ">{comment.title}</h3>
-      <p className="mt-2 leading-7 text-(--text-primary)">{comment.describe}</p>
-      <div className="flex items-start gap-3 mt-2">
+      <p className="mt-2 leading text-(--text-primary)">{comment.describe}</p>
+      <div className="flex flex-wrap items-start gap-2 mt-2">
         <CommentReactions commentInfo={comment} />
         {!isReply && (
-          <ModalAddCommentButton
-            isOpen={replyOpen}
-            onOpenChange={setReplyOpen}
-            isReply={true}
-            buttonStyle="border border-(--main-blue) text-(--main-blue) transition-all hover:bg-(--main-blue)/10 cursor-pointer"
-            buttonText="جواب دادن"
-          />
+          <>
+            <button
+              type="button"
+              onClick={() => onMobileReply(comment)}
+              className="sm:hidden flex items-center justify-center rounded-full border border-(--main-blue) px-3.5 py-2 text-(--main-blue) transition-all hover:bg-(--main-blue)/10 cursor-pointer"
+            >
+              جواب دادن
+            </button>
+            <div
+              className={
+                replyOpen
+                  ? "hidden sm:block sm:w-[calc(100%-200px)]"
+                  : "hidden sm:block"
+              }
+            >
+              <ModalAddCommentButton
+                isOpen={replyOpen}
+                onOpenChange={setReplyOpen}
+                isReply={true}
+                replyToId={comment.id}
+                buttonStyle="border border-(--main-blue) text-(--main-blue) transition-all hover:bg-(--main-blue)/10 cursor-pointer"
+                buttonText="جواب دادن"
+              />
+            </div>
+          </>
         )}
+        {!isReply &&
+          (isRepliesPending ? (
+            <div className="mt-3 h-10 w-36 animate-pulse rounded-full bg-(--skeleton-bg)" />
+          ) : isRepliesError ? (
+            <button
+              type="button"
+              onClick={() => replyQuery.refetch()}
+              className="mt-3 flex items-center gap-2 rounded-full border border-(--main-red) px-4 py-2 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
+            >
+              <RetryIcon className="size-3" />
+              تلاش مجدد
+            </button>
+          ) : replyCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => setShowReplies((prev) => !prev)}
+              className="flex w-fit items-center gap-2 underline underline-offset-6 px-4 truncate py-2 text-(--text-primary) hover:text-(--main-blue) transition-colors cursor-pointer"
+            >
+              {showReplies
+                ? "مخفی کردن جواب‌ها"
+                : `مشاهده جواب‌ها (${replyCount})`}
+              <ArrowDown className={showReplies ? "-scale-y-100" : ""} />
+            </button>
+          ) : null)}
       </div>
-      {!isReply &&
-        (isRepliesPending ? (
-          <div className="mt-3 h-10 w-36 animate-pulse rounded-full bg-(--skeleton-bg)" />
-        ) : isRepliesError ? (
-          <button
-            type="button"
-            onClick={() => replyQuery.refetch()}
-            className="mt-3 flex items-center gap-2 rounded-full border border-(--main-red) px-4 py-2 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
-          >
-            <RetryIcon className="size-3" />
-            تلاش مجدد
-          </button>
-        ) : replyCount > 0 ? (
-          <button
-            type="button"
-            onClick={() => setShowReplies((prev) => !prev)}
-            className="mt-3 flex w-fit items-center gap-2 rounded-full border border-(--main-blue) px-4 py-2 text-(--main-blue) transition-colors hover:bg-(--main-blue)/10 cursor-pointer"
-          >
-            {showReplies ? "مخفی کردن پاسخ‌ها" : `مشاهده ${replyCount} پاسخ`}
-            <ArrowDown className={showReplies ? "-scale-y-100" : ""} />
-          </button>
-        ) : null)}
       {showReplies &&
         commentReplies.map((reply) => (
           <ModalCommentItem key={reply.id} comment={reply} isReply={true} />

@@ -1,4 +1,4 @@
-const CourseImage = ({ imageAddress }) => {
+const ContentImage = ({ imageAddress }) => {
   return (
     <div className="relative flex-1 min-h-80 rounded-3xl overflow-hidden bg-(--main-blue)/20 shadow-sm">
       <img
@@ -12,4 +12,4 @@ const CourseImage = ({ imageAddress }) => {
     </div>
   );
 };
-export default CourseImage;
+export default ContentImage;

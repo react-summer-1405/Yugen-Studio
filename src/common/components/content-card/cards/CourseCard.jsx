@@ -15,7 +15,8 @@ const CourseCard = ({
       image={imageAddress}
       articleWidth={`w-80 sm:w-85 ${addClassArticle}`}
       title={title}
-      courseId={courseId}
+      pathId={courseId}
+      path='courses'
     >
       <div className="absolute top-3 right-3 flex items-center gap-1">
         <span className="rounded-full bg-(--badge-pink) px-3 py-1 text-sm text-white">

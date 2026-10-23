@@ -1,12 +1,19 @@
 import { useNavigate } from "react-router-dom";
 
-const CardContainer = ({ children, image, articleWidth, courseId, title }) => {
+const CardContainer = ({
+  children,
+  image,
+  articleWidth,
+  pathId,
+  title,
+  path,
+}) => {
   const navigateToPath = useNavigate();
 
   return (
     <article
       className={`relative transition-all ${articleWidth}`}
-      onClick={() => navigateToPath(`/courses/details/${courseId}`)}
+      onClick={() => navigateToPath(`/${path}/details/${pathId}`)}
     >
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm cursor-pointer">
         <img

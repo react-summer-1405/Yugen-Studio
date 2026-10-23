@@ -1,14 +1,17 @@
 import ThumbsUp from "../../../svg/thumbsUp.svg?react";
-import { useMutation } from "@tanstack/react-query";
-import {
-  addCourseCommentDislike,
-  addCourseCommentLike,
-  removeCourseCommentDislike,
-  removeCourseCommentLike,
-} from "../../../../core/services/comments/comments.service";
-import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useContext, useState } from "react";
+import { CommentsContext } from "../context/CommentsContext";
 
 const CommentReactions = ({ commentInfo }) => {
+  const {
+    commentsQueryKey,
+    addCommentLikeFn,
+    removeCommentLikeFn,
+    // addCommentDislikeFn,
+    // removeCommentDislikeFn,
+  } = useContext(CommentsContext);
+
   const reactionButtonBaseStyle =
     "flex items-center gap-1 size-fit group duration-100 cursor-pointer p-1.5 rounded-full";
   const reactionIconBaseStyle = "size-6 duration-100";
@@ -25,8 +28,15 @@ const CommentReactions = ({ commentInfo }) => {
     commentInfo?.disslikeCount ?? 0,
   );
 
+  const queryClient = useQueryClient();
+
   const { mutate: addLike, isPending: isLikePending } = useMutation({
-    mutationFn: addCourseCommentLike,
+    mutationFn: addCommentLikeFn,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: commentsQueryKey,
+      });
+    },
     onError: () => {
       setIsLiked(false);
       setLikeCount((prev) => prev - 1);
@@ -34,7 +44,11 @@ const CommentReactions = ({ commentInfo }) => {
   });
 
   const { mutate: removeLike, isPending: isRemoveLikePending } = useMutation({
-    mutationFn: removeCourseCommentLike,
+    mutationFn: removeCommentLikeFn,
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: commentsQueryKey,
+      }),
     onError: () => {
       setIsLiked(true);
       setLikeCount((prev) => prev + 1);
@@ -42,7 +56,7 @@ const CommentReactions = ({ commentInfo }) => {
   });
 
   // const { mutate: addDislike, isPending: isDislikePending } = useMutation({
-  //   mutationFn: addCourseCommentDislike,
+  //   mutationFn: addCommentDislikeFn,
   //   onError: () => {
   //     setIsDisliked(false);
   //     setDislikeCount((prev) => prev - 1);
@@ -51,7 +65,7 @@ const CommentReactions = ({ commentInfo }) => {
 
   // const { mutate: removeDislike, isPending: isRemoveDislikePending } =
   //   useMutation({
-  //     mutationFn: removeCourseCommentDislike,
+  //     mutationFn: removeCommentDislikeFn,
   //     onError: () => {
   //       setIsDisliked(true);
   //       setDislikeCount((prev) => prev + 1);
@@ -107,7 +121,7 @@ const CommentReactions = ({ commentInfo }) => {
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-0.5">
       <button
         type="button"
         onClick={handleLike}

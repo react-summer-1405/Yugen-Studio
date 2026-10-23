@@ -6,6 +6,7 @@ const RatingPriceSection = ({ currentRate, cost, ratingCount }) => {
       <div className="flex items-center gap-2 text-xl md:text-base">
         <span>( {currentRate} )</span>
         <span className="flex flex-row-reverse mb-1">
+          {/* <div className="absolute inset-0 size-full bg-yellow-300 bg-blend-"></div> */}
           {[...Array(5)].map((_, index) => (
             <RatingStar
               key={index}
@@ -17,10 +18,12 @@ const RatingPriceSection = ({ currentRate, cost, ratingCount }) => {
         </span>
         <span>( {ratingCount} ) نظرات</span>
       </div>
-      <p className="flex gap-2 items-end text-2xl font-bold">
-        {cost.toLocaleString("fa-IR")}
-        <span className="font-medium text-sm -translate-y-0.5">تومان</span>
-      </p>
+      {cost && (
+        <p className="flex gap-2 items-end text-2xl font-bold">
+          {cost.toLocaleString("fa-IR")}
+          <span className="font-medium text-sm -translate-y-0.5">تومان</span>
+        </p>
+      )}
     </div>
   );
 };

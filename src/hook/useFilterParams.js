@@ -16,7 +16,7 @@ export const useFilterParams = () => {
         urlFilter.set("PageNumber", "1");
         return urlFilter;
       },
-      { replace: true }
+      { replace: true },
     );
   };
 
@@ -32,20 +32,18 @@ export const useFilterParams = () => {
         urlFilter.set("PageNumber", "1");
         return urlFilter;
       },
-      { replace: true }
+      { replace: true },
     );
   };
 
   const setPagination = ({ key, value }) => {
-    setSearchParams(
-      (prev) => {
-        const urlSearch = new URLSearchParams(prev)
-        if (value == "" || value == null || value == "1") urlSearch.delete(key)
-        else urlSearch.set(key, value)
-        return urlSearch
-      },
-    )
-  }
+    setSearchParams((prev) => {
+      const urlSearch = new URLSearchParams(prev);
+      if (value == "" || value == null || value == "1") urlSearch.delete(key);
+      else urlSearch.set(key, value);
+      return urlSearch;
+    });
+  };
 
-  return { searchParams, set, get, setMany , setPagination};
+  return { searchParams, set, get, setMany, setPagination };
 };

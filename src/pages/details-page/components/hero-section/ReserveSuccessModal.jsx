@@ -33,10 +33,11 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
         >
           <div className="flex h-[calc(100dvh-var(--snap-point-height))] flex-col overflow-y-auto p-6 pt-3 transition-[height] duration-500 ease-out sm:h-auto sm:p-6">
             {!isDesktop && (
-              <div className="mb-4 flex shrink-0 justify-center cursor-grab">
+              <div className="mb-4 cursor-grab group">
+                <div className="bg-(--input-placeholder)/25 transition-colors w-14 h-1.5 mx-auto rounded-full group-hover:bg-(--input-placeholder)/35"></div>
                 <Drawer.Handle
-                  style={{ backgroundColor: "var(--gray-400)", width: "50px" }}
-                />
+                  style={{ width: "100%", backgroundColor: "transparent" }}
+                ></Drawer.Handle>
               </div>
             )}
 

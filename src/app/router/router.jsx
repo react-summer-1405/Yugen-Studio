@@ -7,7 +7,6 @@ import LoginSection from "../../pages/auth/LoginSection/LoginSection";
 import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
 import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import BlogPage from "../../pages/lists-page/blog/BlogPage";
-import BlogDetails from "../../pages/details-page/blog/BlogDetails";
 import StudentLayout from "../../layout/student/StudentLayout";
 import StudentDashboard from "../../pages/student/dashboard/StudentDashboard";
 import CourseDetailsPage from "../../pages/details-page/course/CourseDetailsPage";
@@ -21,6 +20,7 @@ import ProfilePhotos from "../../pages/student/profile/sections/profile-photos/P
 import ProfileLocation from "../../pages/student/profile/sections/profile-location/ProfileLocation";
 import ProfileLinks from "../../pages/student/profile/sections/profile-links/ProfileLinks";
 import NotFoundPage from "../../pages/not-found-page/NotFoundPage";
+import BlogsDetailsPage from "../../pages/details-page/blog/BlogDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -40,7 +40,7 @@ const router = createBrowserRouter([
         path: "blogs",
         children: [
           { index: true, element: <BlogPage /> },
-          { path: "details/:blogId", element: <BlogDetails /> },
+          { path: "details/:BlogId", element: <BlogsDetailsPage /> },
         ],
       },
     ],
