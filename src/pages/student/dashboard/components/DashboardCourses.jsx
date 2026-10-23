@@ -71,7 +71,7 @@ const DashboardCourses = ({percentage}) => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
-    enabled: percentage > 90,
+    enabled: (percentage > 90),
   });
 
   const coursesList = courses?.listOfMyCourses;

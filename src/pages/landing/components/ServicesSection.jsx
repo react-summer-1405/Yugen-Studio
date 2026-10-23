@@ -37,7 +37,7 @@ const ServicesSection = () => {
     <Container as="section" addClass="mt-30">
       <SectionsTitle
         text="خدماتی که ما در طی دوره‌ها به شما ارائه میدیم"
-        addClass="w-97"
+        addClass="w-full sm:w-97"
       />
 
       <div className="flex flex-wrap gap-5 justify-between">

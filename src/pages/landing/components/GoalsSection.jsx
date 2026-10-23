@@ -37,8 +37,7 @@ const goals = [
 const GoalsSection = () => {
   return (
     <section className="relative mt-15 md:mt-20">
-      <GoalsLine className="absolute top-[67.18%] -translate-y-1/2 left-360 w-fit -z-10 hidden lg:block pointer-events-none " />
-      <GoalsLine className="absolute top-[50%] -translate-y-1/2 left-0 w-fit -z-10 hidden lg:block pointer-events-none" />
+      <GoalsLine className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-60 -z-10 hidden lg:block pointer-events-none" />
 
       <Container>
         <SectionsTitle text="اهداف ما در آکادمی" />

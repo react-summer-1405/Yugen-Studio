@@ -39,3 +39,24 @@ export const updateUserLinks = (values) => {
 
   return apiClient.put(`/SharePanel/UpdateProfileInfo`, formData);
 };
+
+export const addProfileImage = (value) => {
+  const formData = new FormData();
+  formData.append("formFile", value);
+  return apiClient.post("/SharePanel/AddProfileImage", formData);
+};
+
+export const selectProfileImage = (value) => {
+  const formData = new FormData();
+  formData.append("ImageId", value);
+  return apiClient.post("/SharePanel/SelectProfileImage");
+};
+
+export const deleteProfileImage = (value) => {
+  const formData = new FormData();
+  formData.append("DeleteEntityId", value);
+
+  return apiClient.delete("/SharePanel/DeleteProfileImage", {
+    data: formData,
+  });
+};

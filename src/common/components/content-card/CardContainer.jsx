@@ -21,7 +21,7 @@ const CardContainer = ({ children, image, articleWidth, courseId, title }) => {
 
       <div className="mt-3">
         <h2 className="bold text-2xl h-7.5 truncate" title={title}>
-          {title ?? "بلاگ"}
+          {title ?? "نام پیش فرض"}
         </h2>
         {children}
       </div>

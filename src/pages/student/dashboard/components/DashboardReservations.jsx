@@ -61,7 +61,7 @@ const columns = [
   },
 ];
 
-const DashboardReservations = ({percentage}) => {
+const DashboardReservations = ({ percentage }) => {
   const {
     data: courses = [],
     isLoading,
@@ -74,22 +74,17 @@ const DashboardReservations = ({percentage}) => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
-    enabled: percentage > 90 ,
+    enabled: percentage > 90,
   });
 
   const hasData = courses?.length > 0;
-  const {
-    showSkeleton,
-    showError,
-    showEmpty,
-    showList,
-    showFetching,
-  } = getListViewState({
-    isLoading,
-    isError,
-    isFetching,
-    hasData,
-  });
+  const { showSkeleton, showError, showEmpty, showList, showFetching } =
+    getListViewState({
+      isLoading,
+      isError,
+      isFetching,
+      hasData,
+    });
 
   return (
     <section className="h-full p-4 flex flex-col gap-4 rounded-2xl bg-(--student-card-bg)">
@@ -99,10 +94,9 @@ const DashboardReservations = ({percentage}) => {
 
       <div className="flex-1">
         {showSkeleton && <StudentTable columns={columns} isLoading />}
-        {showList &&
-          courses.map((_, index) => (
-            <StudentTable key={index} data={courses} columns={columns} />
-          ))}
+        {showList && (
+          <StudentTable data={courses} columns={columns} />
+        )}
         {showEmpty && !courses?.length && <StudentTable columns={columns} />}
       </div>
     </section>
