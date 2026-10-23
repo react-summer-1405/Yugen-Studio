@@ -5,8 +5,8 @@ const NotFoundPage = () => {
   const navigate = useNavigate();
 
   return (
-    <main className="mx-auto w-full max-w-380 flex items-center px-5 py-10 sm:px-8 md:py-16 lg:px-12 xl:px-14">
-      <div className="w-full pb-15 grid items-center gap-8 lg:grid-cols-12 lg:gap-6 xl:gap-12">
+    <main className="mx-auto w-full max-w-380 min-h-[calc(95dvh-(180px))] flex items-center px-5 py-10 sm:px-8 md:py-8 lg:px-12 xl:px-14">
+      <div className="w-full grid items-center gap-8 lg:grid-cols-12 lg:gap-6 xl:gap-12">
         <div className="order-2 text-center lg:order-1 lg:text-right lg:col-span-5">
           <span className="bold text-(--main-blue) text-lg sm:text-xl">
             خطای ۴۰۴

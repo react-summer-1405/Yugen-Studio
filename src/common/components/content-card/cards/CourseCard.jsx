@@ -13,7 +13,7 @@ const CourseCard = ({
   return (
     <CardContainer
       image={imageAddress}
-      articleWidth={`w-80 sm:w-85 ${addClassArticle}`}
+      articleWidth={`w-[clamp(290px,90vw,320px)] sm:w-85 ${addClassArticle}`}
       title={title}
       pathId={courseId}
       path='courses'

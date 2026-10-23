@@ -7,6 +7,7 @@ const StudentTable = ({
   columns = [],
   isLoading = false,
   skeletonRows = 3,
+  isPlaceholderData,
 }) => {
   const table = useTable({
     features,
@@ -15,7 +16,11 @@ const StudentTable = ({
   });
 
   return (
-    <div className="w-full min-w-0 overflow-x-auto rounded-xl border shadow-md sm:shadow-none border-(--gray-400) sm:border-0">
+    <div
+      className={`w-full min-w-0 overflow-x-auto rounded-xl border shadow-md sm:shadow-none border-(--gray-400) sm:border-0 transition-all ${
+        isPlaceholderData ? "opacity-80 scale-[0.99] animate-pulse" : ""
+      }`}
+    >
       <table className="w-full min-w-180 border-separate border-spacing-0 text-right text-base">
         <thead>
           <tr>

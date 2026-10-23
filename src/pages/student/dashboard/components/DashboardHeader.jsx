@@ -30,12 +30,23 @@ const DashboardHeader = ({ firstName, bio, isLoading }) => {
     { label: "تاریخ", value: date, icon: CalendarIcon },
   ];
 
+  const hour = now.getHours();
+
+  const getGreeting = (hour) => {
+    if (hour < 0) return "شبت";
+    if (hour < 12) return "صبحت";
+    if (hour < 14) return "ظهرت";
+    if (hour < 17) return "روزت";
+    if (hour < 20) return "عصرت";
+    return "شبت";
+  };
+
   return (
     <section className="flex flex-col xl:flex-row xl:justify-between gap-6">
       <div className="flex flex-col gap-5 xl:gap-7">
         <div className="xl:flex gap-2">
           <h1 className="bold text-xl xl:text-2xl">
-            سلام {firstName ?? ''}، روزت بخیر 👋
+            سلام {firstName ?? ""}، {getGreeting(hour)} بخیر 👋
           </h1>
           <p className="mt-1 text-sm text-(--text-secondary)">
             امیدوارم امروز روز خوبی رو داشته باشی

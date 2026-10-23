@@ -71,10 +71,10 @@ const DashboardCourses = ({percentage}) => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
-    enabled: percentage > 90,
+    enabled: (percentage > 90),
   });
 
-  const coursesList = courses?.listOfMyCourses;
+  const coursesList = courses?.listOfMyCourses?.slice(0 , 3) ;
   const hasData = coursesList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({

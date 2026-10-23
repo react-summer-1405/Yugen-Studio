@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CalendarFilter from "../../../../common/components/filter/CalendarFilter";
 import SearchBoxFilter from "../../../../common/components/filter/SearchBoxFilter";
 import SortingItems from "../../../../common/components/sort/SortingItems";
+import { useFilterParams } from "../../../../hook/useFilterParams";
 
 const ReservationsTollbar = () => {
   const [filterSelect, setFiltertSelect] = useState({ value: "", type: "" });
+
+  const { set } = useFilterParams();
+  useEffect(() => {
+    set({ key: "CourseStatus", value: filterSelect.type });
+  }, [filterSelect]);
+
   return (
     <>
       <div className="flex px-15 sm:px-0 flex-col sm:flex-row gap-3">

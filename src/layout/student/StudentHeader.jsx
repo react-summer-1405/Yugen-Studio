@@ -16,7 +16,7 @@ const StudentHeader = () => {
     queryKey: ["user", "details"],
     queryFn: () => getUserDetails(),
     select: (response) => response.data,
-    staleTime: 1000 * 60, 
+    staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 15,
   });
 
@@ -25,11 +25,22 @@ const StudentHeader = () => {
   return (
     <header className="px-6 py-2 text-(--white) grid-cols-2 grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
       <div className="flex items-center gap-3">
-        <Pepe className="size-11 shrink-0" />
+        <div className="size-10 rounded-full bg-(--action-bg) overflow-hidden">
+          <img
+            src={
+              // data?.currentPictureAddress ||
+              "http://fe-api.hexorix.net/files/formFile-1786226394728.jpg"
+            }
+            alt="profile"
+            className="w-full h-full object-cover"
+          />
+        </div>
         <div className="flex flex-col">
           <span className="truncate max-w-40 xl:max-w-60">
-            {isLoading && <div className="w-35 md:w-40 h-5 rounded-md bg-(--action-bg) brightness-120 animate-pulse"/>}
-            {!isLoading && `${data?.fName || ''} ${data?.lName || ''}`}
+            {isLoading && (
+              <div className="w-35 md:w-40 h-5 rounded-md bg-(--action-bg) brightness-120 animate-pulse" />
+            )}
+            {!isLoading && `${data?.fName || ""} ${data?.lName || ""}`}
           </span>
           <span className="text-sm text-(--white)/70">دانشجو</span>
         </div>

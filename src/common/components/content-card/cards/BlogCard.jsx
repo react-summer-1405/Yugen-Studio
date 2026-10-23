@@ -15,7 +15,7 @@ const BlogCard = ({
   return (
     <CardContainer
       image={currentImageAddressTumb}
-      articleWidth={`w-95 sm:w-110 lg:w-115 xl:w-120 ${addClassArticle}`}
+      articleWidth={`w-[clamp(290px,90vw,380px)] sm:w-110 lg:w-115 xl:w-120 ${addClassArticle}`}
       title={title}
       pathId={blogId}
       path="blogs"

@@ -1,39 +1,105 @@
-import MoreIcon from "../../../../../common/svg/more-vertical-circle.svg?react";
-import Peppe from "../../../../../assets/image/profile/Peppe.png";
-import Froge from "../../../../../assets/image/profile/Froge.png";
-import Lady from "../../../../../assets/image/profile/Lady.png";
-import Smeed from "../../../../../assets/image/profile/Smeed.png";
-
-const ProfileItems = ({ src }) => {
-  return (
-    <div className="aspect-square overflow-hidden rounded-2xl bg-(--filter-inputs) relative">
-      <img src={src} alt="تصویر پروفایل" className="size-full object-cover" />
-
-      <button
-        type="button"
-        className="size-10 top-2 right-2 cursor-pointer flex items-center justify-center rounded-full bg-(--more-vertical-circle) text-(--more-vertical-circle-icon) shadow-sm transition-all hover:scale-[1.07] absolute"
-      >
-        <MoreIcon className="size-5" />
-      </button>
-    </div>
-  );
-};
+import Peppe from "../../../../../assets/image/profile/Peppe.jpg";
+import Froge from "../../../../../assets/image/profile/Froge.jpg";
+import Lady from "../../../../../assets/image/profile/Lady.jpg";
+import Smeed from "../../../../../assets/image/profile/Smeed.jpg";
+import { useUserDetails } from "../../../../../hook/useUserDetails";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { addProfileImage } from "../../../../../core/services/user/user.service";
+import { toast } from "react-toastify";
+import { getListViewState } from "../../../../../utils/getListViewState";
+import FetchLoading from "../../../../../common/components/FetchLoading";
+import ProfileItems from "./ProfileItems";
 
 const ProfilePhotos = () => {
+  const { data, isLoading, isError, isFetching } = useUserDetails();
+
+  const queryClient = useQueryClient();
+  const { mutate, isPending: isAddPending } = useMutation({
+    mutationFn: addProfileImage,
+
+    onSuccess: (response) => {
+      toast.success(response?.data?.message || "عکس با موفقیت اضافه شد");
+
+      queryClient.invalidateQueries({
+        queryKey: ["user", "details"],
+      });
+    },
+
+    onError: (error) => {
+      toast.error(error?.response?.data?.message || "عملیات ناموفق");
+    },
+  });
+
+  const userImageList = data?.userImage;
+  const hasData = userImageList?.length > 0;
+
+  const {
+    showSkeleton,
+    showError,
+    showEmpty,
+    showList,
+    showFetching,
+    showFiltering,
+  } = getListViewState({
+    isLoading,
+    isError,
+    isFetching,
+    isPlaceholderData: false,
+    hasData,
+  });
+
+  console.log("Selected:", data?.currentPictureAddress);
+
+  console.log(
+    "Images:",
+    data?.userImage?.map((image) => image.puctureAddress)
+  );
+
   return (
     <section className="flex min-w-0 flex-col gap-4">
-      <button
-        type="button"
+      <label
+        htmlFor="selectFileImage"
         className="w-fit px-4 py-2.5 rounded-full bg-(--main-blue) text-sm bold text-(--white) cursor-pointer transition duration-200 hover:opacity-85 active:scale-[0.95]"
       >
         + اضافه کردن عکس
-      </button>
-
+      </label>
+      <input
+        id="selectFileImage"
+        disabled={isAddPending}
+        type="file"
+        className="sr-only"
+        accept="image/jpeg,image/png,image/webp"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) mutate(file);
+          e.target.value = "";
+        }}
+      />
+      {(showFetching || isAddPending) && <FetchLoading />}
       <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
-        <ProfileItems src={Peppe} />
+        {/* <ProfileItems src={Peppe} />
         <ProfileItems src={Froge} />
         <ProfileItems src={Lady} />
-        <ProfileItems src={Smeed} />
+        <ProfileItems src={Smeed} /> */}
+
+        {showSkeleton &&
+          [...Array(4)].map((_, index) => (
+            <div
+              key={index}
+              className="aspect-square overflow-hidden rounded-2xl bg-(--filter-inputs) animate-pulse"
+            />
+          ))}
+        {showError && <div>مشکلی در دریافت اطلاعات پیش امده!</div>}
+        {showEmpty && <div>عکسی برای انتخاب اپلود نشده!</div>}
+        {showList &&
+          userImageList.map(({ id, puctureAddress }) => (
+            <ProfileItems
+              key={id}
+              src={puctureAddress}
+              imageId={id}
+              isSelect={data?.currentPictureAddress === puctureAddress}
+            />
+          ))}
       </div>
     </section>
   );
