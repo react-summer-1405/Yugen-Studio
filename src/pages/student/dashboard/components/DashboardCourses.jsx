@@ -74,7 +74,7 @@ const DashboardCourses = ({percentage}) => {
     enabled: (percentage > 90),
   });
 
-  const coursesList = courses?.listOfMyCourses;
+  const coursesList = courses?.listOfMyCourses?.slice(0 , 3) ;
   const hasData = coursesList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({

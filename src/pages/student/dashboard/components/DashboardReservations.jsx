@@ -77,7 +77,8 @@ const DashboardReservations = ({ percentage }) => {
     enabled: percentage > 90,
   });
 
-  const hasData = courses?.length > 0;
+  const courseList = courses?.slice(0 , 3) 
+  const hasData = courseList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({
       isLoading,
@@ -95,9 +96,9 @@ const DashboardReservations = ({ percentage }) => {
       <div className="flex-1">
         {showSkeleton && <StudentTable columns={columns} isLoading />}
         {showList && (
-          <StudentTable data={courses} columns={columns} />
+          <StudentTable data={courseList} columns={columns} />
         )}
-        {showEmpty && !courses?.length && <StudentTable columns={columns} />}
+        {showEmpty && !courseList?.length && <StudentTable columns={columns} />}
       </div>
     </section>
   );

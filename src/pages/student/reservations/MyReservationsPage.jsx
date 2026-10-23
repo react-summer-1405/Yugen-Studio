@@ -14,6 +14,7 @@ import { useUserDetails } from "../../../hook/useUserDetails";
 import { dateConversion } from "../../../utils/dateConversion";
 import { useFilterParams } from "../../../hook/useFilterParams";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
+import { getPageItems } from "../../../utils/getPageItems";
 
 const MyReservationsPage = () => {
   const { data } = useUserDetails();
@@ -54,12 +55,17 @@ const MyReservationsPage = () => {
     })
   );
 
-
   if (filter.courseStatus == "true") {
     filteredList?.sort((a, b) => Number(b.accept) - Number(a.accept));
   } else if (filter.courseStatus == "false") {
     filteredList?.sort((a, b) => Number(a.accept) - Number(b.accept));
   }
+
+  const paginationItemsList = getPageItems({
+    list: filteredList,
+    pageNumber: filter.pageNumber,
+    rowsOfPage: filter.rowsOfPage,
+  });
 
   const hasData = filteredList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
@@ -148,7 +154,9 @@ const MyReservationsPage = () => {
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
       {showSkeleton && <StudentTable columns={columns} isLoading />}
-      {showList && <StudentTable data={filteredList} columns={columns} />}
+      {showList && (
+        <StudentTable data={paginationItemsList} columns={columns} />
+      )}
       {showEmpty && !filteredList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

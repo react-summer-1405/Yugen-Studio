@@ -18,6 +18,7 @@ import { dateConversion } from "../../../utils/dateConversion";
 import { toast } from "react-toastify";
 import { useEffect } from "react";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
+import { getPageItems } from "../../../utils/getPageItems";
 
 const FavoriteCoursesPage = () => {
   const { get } = useFilterParams();
@@ -72,6 +73,12 @@ const FavoriteCoursesPage = () => {
       endObject: el.course.endTime,
     })
   );
+
+  const paginationItemsList = getPageItems({
+    list: filteredList,
+    pageNumber: filter.pageNumber,
+    rowsOfPage: filter.rowsOfPage,
+  });
 
   const hasData = filteredList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
@@ -165,7 +172,7 @@ const FavoriteCoursesPage = () => {
 
       {showList && (
         <StudentTable
-          data={filteredList}
+          data={paginationItemsList}
           columns={columns}
           isPlaceholderData={isPending}
         />
