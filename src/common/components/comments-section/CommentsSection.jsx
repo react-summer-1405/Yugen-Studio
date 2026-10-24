@@ -89,36 +89,34 @@ const CommentsSection = ({
                   addClass={index === 3 && "hidden 2xl:flex"}
                 />
               ))
-            ) : !isCommentsError ? (
-              comments.length > 0 ? (
-                comments
-                  .slice(0, 4)
-                  .map((comment, index) => (
-                    <CommentCard
-                      key={comment.id}
-                      comment={comment}
-                      addClass={index === 3 && "hidden 2xl:flex"}
-                    />
-                  ))
-              ) : (
-                <NoCommentsFoundCard />
-              )
-            ) : null}
+            ) : isCommentsError ? (
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="self-center text-xl rounded-full border border-(--main-red) px-4 py-2 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
+              >
+                خطا در دریافت نظرات - تلاش مجدد
+              </button>
+            ) : comments.length > 0 ? (
+              comments
+                .slice(0, 4)
+                .map((comment, index) => (
+                  <CommentCard
+                    key={comment.id}
+                    comment={comment}
+                    addClass={index === 3 && "hidden 2xl:flex"}
+                  />
+                ))
+            ) : (
+              <NoCommentsFoundCard />
+            )}
           </div>
         </div>
 
         {isCommentsPending ? (
           <div className="mx-auto h-10 w-32 animate-pulse rounded-full bg-(--skeleton-bg)" />
-        ) : isCommentsError ? (
-          <button
-            type="button"
-            onClick={() => refetch()}
-            className="mx-auto text-(--main-red) cursor-pointer"
-          >
-            خطا در دریافت نظرات - تلاش مجدد
-          </button>
         ) : (
-          comments.length > 0 && <CommentsModal />
+          !isCommentsError && comments.length > 0 && <CommentsModal />
         )}
       </CommentsContext.Provider>
     </section>

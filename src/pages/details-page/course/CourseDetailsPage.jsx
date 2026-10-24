@@ -114,6 +114,7 @@ const CourseDetailsPage = () => {
           <DetailsHero
             key={CourseId}
             contentDetails={course}
+            contentDetailsRateCount={course.studentCount}
             contentDetailsRate={course.currentRate}
             infoTableDetails={courseInfoTableDetails}
             image={<ContentImage imageAddress={course.imageAddress} />}
@@ -163,7 +164,7 @@ const CourseDetailsPage = () => {
             setIsOpen={setIsReserveModalOpen}
             reserveInfo={course}
           />
-          <DetailsDescription description={course.describe} />
+          <DetailsDescription description={course.describe} isCourse={true} />
           <CommentsSection
             contentId={CourseId}
             contentTitle={course.title}

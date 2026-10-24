@@ -21,7 +21,7 @@ const ReactionBtn = ({
 };
 
 const HeroActions = ({ heroActions = {} }) => {
-  const { reserve, favorite, reactions } = heroActions;
+  const { reserve, favorite, reactions, copyPageLink } = heroActions;
 
   const [isLiked, setIsLiked] = useState(reactions?.isLiked ?? false);
   const [isDisliked, setIsDisliked] = useState(reactions?.isDisliked ?? false);
@@ -86,6 +86,8 @@ const HeroActions = ({ heroActions = {} }) => {
               : "رزرو دوره"}
         </button>
       )}
+
+      {copyPageLink}
 
       {favorite && (
         <button

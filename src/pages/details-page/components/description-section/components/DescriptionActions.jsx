@@ -1,11 +1,11 @@
 import CopyPageLinkAction from "./CopyPageLinkAction";
 import RatingAction from "./RatingAction";
 
-const DescriptionActions = ({ contentType }) => {
+const DescriptionActions = ({ isCourse }) => {
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-6">
       <RatingAction />
-      {!contentType === "blog" && <CopyPageLinkAction />}
+      <CopyPageLinkAction isCourse={isCourse} />
     </div>
   );
 };

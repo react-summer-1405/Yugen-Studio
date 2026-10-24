@@ -15,6 +15,7 @@ const DetailsHero = ({
   heroActions,
   image,
   contentDetailsRate,
+  contentDetailsRateCount,
 }) => {
   return (
     <section
@@ -30,13 +31,9 @@ const DetailsHero = ({
           badgeColors={badgeColors}
         />
         <RatingPriceSection
-          currentRate={
-            contentDetailsRate
-          }
           cost={contentDetails.cost}
-          ratingCount={
-            contentDetails.studentCount ?? contentDetails.inUsersFavoriteCount
-          }
+          currentRate={contentDetailsRate}
+          ratingCount={contentDetailsRateCount}
         />
         {heroActions && <HeroActions heroActions={heroActions} />}
       </div>

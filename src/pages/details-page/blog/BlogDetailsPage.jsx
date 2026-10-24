@@ -17,6 +17,14 @@ import {
 } from "../../../core/services/blogs/blogs.service";
 import ContentImage from "../components/hero-section/ContentImage";
 import AddToFavIcon from "../svg/addToFavIcon.svg?react";
+import CopyPageLinkAction from "../components/description-section/components/CopyPageLinkAction";
+import {
+  addBlogComment,
+  addBlogCommentLike,
+  getBlogComments,
+  getBlogCommentsReplies,
+  removeBlogCommentLike,
+} from "../../../core/services/comments/blogsComments.service";
 
 const BlogsDetailsPage = () => {
   const { BlogId } = useParams();
@@ -27,7 +35,11 @@ const BlogsDetailsPage = () => {
 
   const blogQueryKey = ["blogDetails", BlogId];
 
-  const { data, isPending, isError } = useQuery({
+  const {
+    data: blogData,
+    isPending,
+    isError,
+  } = useQuery({
     queryKey: blogQueryKey,
     queryFn: () => getBlogDetails(BlogId),
     enabled: !!BlogId,
@@ -36,8 +48,7 @@ const BlogsDetailsPage = () => {
     gcTime: 1000 * 60 * 10,
   });
 
-  const blog = data?.detailsNewsDto;
-  console.log(blog);
+  const blog = blogData?.detailsNewsDto;
 
   const { mutate: blogFavorite, isPending: isBlogFavoritePending } =
     useHeroAction(addBlogFavorite, blogQueryKey);
@@ -61,7 +72,13 @@ const BlogsDetailsPage = () => {
   const blogInfoTableDetails = [
     [
       { label: "دسته‌بندی", text: blog?.newsCatregoryName, badge: "blue" },
-      { label: "منتشرکننده", text: blog?.addUserFullName },
+      {
+        label: "منتشرکننده",
+        text:
+          blog?.addUserFullName === "null null"
+            ? "کاربر آکادمی"
+            : blog?.addUserFullName,
+      },
       { label: "تاریخ انتشار", text: dateConversion(blog?.insertDate, "long") },
       { label: "بازدیدکنندگان", text: `${blog?.currentView} نفر` },
     ],
@@ -80,10 +97,17 @@ const BlogsDetailsPage = () => {
         <>
           <DetailsHero
             contentDetails={blog}
+            contentDetailsRateCount={blog.newsRate.count}
             contentDetailsRate={blog.newsRate.count}
             infoTableDetails={blogInfoTableDetails}
             image={<ContentImage imageAddress={blog.currentImageAddressTumb} />}
             heroActions={{
+              copyPageLink: (
+                <CopyPageLinkAction
+                  addClass="text-xl hidden md:flex md:flex-1"
+                  addClassIcon="size-6"
+                />
+              ),
               favorite: {
                 isFavorite: blog.currentUserFavoriteId,
                 isPending: isBlogFavoritePending || isRemoveBlogFavoritePending,
@@ -92,7 +116,7 @@ const BlogsDetailsPage = () => {
                   : "در حال حذف...",
                 icon: <AddToFavIcon />,
                 onClick: () =>
-                  blog.isCurrentUserFavorite
+                  blog.currentUserFavoriteId
                     ? removeBlogFavorite(blog.currentUserFavoriteId)
                     : blogFavorite(BlogId),
               },
@@ -102,42 +126,38 @@ const BlogsDetailsPage = () => {
                 isPending:
                   isLikePending || isRemoveLikePending || isDislikePending,
                 addLike: (options) => likeBlog(BlogId, options),
-                removeLike: (options) =>
-                  removeLikeBlog(blog.likeId, options),
+                removeLike: (options) => removeLikeBlog(blog.likeId, options),
                 addDislike: (options) => dislikeBlog(BlogId, options),
               },
             }}
           />
-          <DetailsDescription description={blog.describe} contentType="blog" />
-          {/* <CommentsSection
-            contentId={CourseId}
+          <DetailsDescription description={blog.describe} />
+          <CommentsSection
+            contentData={blog}
+            contentId={BlogId}
             contentTitle={blog.title}
-            commentsQueryKey={["courseComments", CourseId]}
-            getCommentsFn={() => getCourseComments({ CourseId })}
-            getRepliesFn={(commentId) =>
-              getCourseCommentReplies({
-                CourseId,
-                CommentId: commentId,
-              })
-            }
+            commentsQueryKey={["courseComments", BlogId]}
+            getCommentsFn={() => getBlogComments(BlogId)}
+            getRepliesFn={getBlogCommentsReplies}
             addCommentFn={({ title, describe }) =>
-              addCourseComment({
-                CourseId,
+              addBlogComment({
+                BlogId,
+                userId: blog.id,
                 commentTitle: title,
                 commentDesc: describe,
               })
             }
             addCommentReplyFn={({ replyToId, title, describe }) =>
-              addCourseCommentReply({
-                CourseId,
+              getBlogCommentsReplies({
+                BlogId,
                 CommentId: replyToId,
                 commentTitle: title,
                 commentDesc: describe,
               })
             }
-            addCommentLikeFn={addCourseCommentLike}
-            removeCommentLikeFn={removeCourseCommentLike}
-          /> */}
+            addCommentLikeFn={addBlogCommentLike}
+            removeCommentLikeFn={removeBlogCommentLike}
+          />
         </>
       )}
     </main>
