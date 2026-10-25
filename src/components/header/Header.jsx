@@ -14,7 +14,13 @@ import { useTranslation } from "react-i18next";
 const Header = () => {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
   const navigateToPath = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  const handleChangeLanguage = () => {
+    const newLanguage = i18n.language === "fa" ? "en" : "fa";
+
+    i18n.changeLanguage(newLanguage);
+  };
 
   const isLoggedIn = useSelector((state) => !!state.auth.token);
 
@@ -40,7 +46,7 @@ const Header = () => {
         </ActionBtn>
       </div>
 
-      <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
+      <div className="hidden md:flex gap-5 absolute left-1/2 -translate-x-1/2">
         <HeaderNav
           navItems={[
             ...navItems,
@@ -69,7 +75,16 @@ const Header = () => {
         }}
       />
 
-      <HeaderActions />
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={handleChangeLanguage}
+          className="cursor-pointer rounded-xl border border-(--gray-400) px-4 py-2 text-(--text-primary)"
+        >
+          {i18n.language === "fa" ? "EN" : "FA"}
+        </button>
+        <HeaderActions />
+      </div>
     </header>
   );
 };

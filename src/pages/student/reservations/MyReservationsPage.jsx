@@ -15,8 +15,22 @@ import { dateConversion } from "../../../utils/dateConversion";
 import { useFilterParams } from "../../../hook/useFilterParams";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
+import { useTranslation } from "react-i18next";
 
 const MyReservationsPage = () => {
+  const { t, i18n } = useTranslation("student");
+  const formatDate = (value) => {
+    if (!value) return "";
+
+    return i18n.language === "fa"
+      ? dateConversion(value, "long")
+      : new Intl.DateTimeFormat("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }).format(new Date(value));
+  };
+
   const { data } = useUserDetails();
 
   const { get } = useFilterParams();
@@ -90,58 +104,44 @@ const MyReservationsPage = () => {
         </div>
       ),
     },
-    { accessorKey: "courseName", header: "نام دوره" },
-    { accessorKey: "teacher", header: "مدرس" },
+    {
+      accessorKey: "courseName",
+      header: t("dashboard.reservations.table.courseName"),
+    },
+    {
+      accessorKey: "teacher",
+      header: t("dashboard.reservations.table.teacher"),
+    },
     {
       accessorKey: "startDate",
-      header: "تاریخ برگزاری",
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      header: t("dashboard.courses.table.date"),
+      cell: (date) => formatDate(date.getValue()),
     },
     {
       accessorKey: "endDate",
-      header: "تاریخ اتمام",
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      header: t("dashboard.courses.table.endDate"),
+      cell: (date) => formatDate(date.getValue()),
     },
     {
       accessorKey: "accept",
-      header: "وضعیت",
+      header: t("dashboard.reservations.table.status"),
       cell: (status) => (
         <span
           className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap ${
             status.getValue() ? "bg-(--main-blue)" : "bg-(--logout-red)"
           }`}
         >
-          {status.getValue() ? "تایید شده" : "تایید نشده"}
+          {status.getValue()
+            ? t("dashboard.reservations.table.approved")
+            : t("dashboard.reservations.table.notApproved")}
         </span>
-      ),
-    },
-    {
-      id: "actions",
-      accessorKey: "courseId",
-      header: "",
-      cell: (id) => (
-        <Link
-          to={`/courses/details/${id.getValue()}`}
-          className="text-(--main-blue) hover:opacity-70"
-        >
-          <ViewIcon className="size-5" />
-        </Link>
-      ),
-    },
-    {
-      id: "close",
-      header: "",
-      cell: () => (
-        <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
-          ✖
-        </ActionBtn>
       ),
     },
   ];
 
   return (
     <StudentListLayout
-      title="رزرو من"
+      title={t("dashboard.reservations.title")}
       toolbar={<ReservationsTollbar />}
       pagination={
         <Pagination

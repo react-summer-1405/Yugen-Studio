@@ -6,10 +6,10 @@ const ProfileLayout = () => {
     <div className="min-w-0 flex-1 flex flex-col gap-6">
       <h1 className="bold text-xl">پروفایل من</h1>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-5 xl:flex-row xl:gap-0">
+      <div className="flex min-w-0 flex-1 flex-col gap-5 xl:flex-row xl:gap-6">
         <ProfileSideNav />
 
-        <div className="min-w-0 flex-1 xl:pr-6">
+        <div className="min-w-0 flex-1 ">
           <Outlet />
         </div>
       </div>

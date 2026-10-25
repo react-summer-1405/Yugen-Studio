@@ -16,11 +16,23 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { dateConversion } from "../../../utils/dateConversion";
 import { toast } from "react-toastify";
-import { useEffect } from "react";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
+import { useTranslation } from "react-i18next";
 
 const FavoriteCoursesPage = () => {
+  const { t, i18n } = useTranslation("student");
+  const formatDate = (value) => {
+    if (!value) return "";
+
+    return i18n.language === "fa"
+      ? dateConversion(value, "long")
+      : new Intl.DateTimeFormat("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }).format(new Date(value));
+  };
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -49,7 +61,9 @@ const FavoriteCoursesPage = () => {
     mutationFn: deleteCourseFavorite,
 
     onSuccess: (response) => {
-      toast.success(response?.data?.message || "موفق");
+      toast.success(
+        response?.data?.message || t("dashboard.favorites.success")
+      );
 
       return queryClient.invalidateQueries({
         queryKey: ["myFavoriteCourses", "table", "favorite", "course"],
@@ -57,7 +71,9 @@ const FavoriteCoursesPage = () => {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "شکست");
+      toast.error(
+        error?.response?.data?.message || t("dashboard.favorites.error")
+      );
     },
   });
 
@@ -103,24 +119,30 @@ const FavoriteCoursesPage = () => {
         </div>
       ),
     },
-    { accessorKey: "courseTitle", header: "نام دوره" },
-    { accessorKey: "teacheName", header: "مدرس" },
+    {
+      accessorKey: "courseTitle",
+      header: t("dashboard.courses.table.courseName"),
+    },
+    {
+      accessorKey: "teacheName",
+      header: t("dashboard.courses.table.teacher"),
+    },
     {
       accessorKey: "course.startTime",
-      header: "تاریخ برگزاری",
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      header: t("dashboard.courses.table.date"),
+      cell: (date) => formatDate(date.getValue()),
     },
     {
       accessorKey: "course.endTime",
-      header: "تاریخ اتمام",
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      header: t("dashboard.courses.table.endDate"),
+      cell: (date) => formatDate(date.getValue()),
     },
     {
       accessorKey: "level",
-      header: "سطح",
+      header: t("dashboard.courses.table.level"),
       cell: (info) => (
         <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
-          {"نامشخص"}
+          {t("dashboard.favorites.unknown")}
         </span>
       ),
     },
@@ -154,7 +176,7 @@ const FavoriteCoursesPage = () => {
 
   return (
     <StudentListLayout
-      title="دوره های موردعلاقه"
+      title={t("sidebar.favoriteCourses")}
       toolbar={<FavoriteToolBar />}
       pagination={
         <Pagination

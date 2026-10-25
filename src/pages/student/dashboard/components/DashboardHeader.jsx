@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import TimeIcon from "../svg/timeIcon.svg?react";
 import CalendarIcon from "../../../../common/svg/calendarIcon.svg?react";
+import { useTranslation } from "react-i18next";
 
 const DashboardHeader = ({ firstName, bio, isLoading }) => {
+  const { t, i18n } = useTranslation("student");
   const [now, setNow] = useState(() => new Date());
 
   useEffect(() => {
@@ -13,32 +15,33 @@ const DashboardHeader = ({ firstName, bio, isLoading }) => {
     return () => clearInterval(timer);
   }, []);
 
-  const date = now.toLocaleDateString("fa-IR", {
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
+
+  const date = now.toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 
-  const time = now.toLocaleTimeString("fa-IR", {
+  const time = now.toLocaleTimeString(locale, {
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
   });
 
   const dateTimeItems = [
-    { label: "ساعت", value: time, icon: TimeIcon },
-    { label: "تاریخ", value: date, icon: CalendarIcon },
+    { label: t("dashboard.header.time"), value: time, icon: TimeIcon },
+    { label: t("dashboard.header.date"), value: date, icon: CalendarIcon },
   ];
 
   const hour = now.getHours();
 
   const getGreeting = (hour) => {
-    if (hour < 0) return "شبت";
-    if (hour < 12) return "صبحت";
-    if (hour < 14) return "ظهرت";
-    if (hour < 17) return "روزت";
-    if (hour < 20) return "عصرت";
-    return "شبت";
+    if (hour < 12) return t("dashboard.header.greetings.morning");
+    if (hour < 14) return t("dashboard.header.greetings.noon");
+    if (hour < 17) return t("dashboard.header.greetings.day");
+    if (hour < 20) return t("dashboard.header.greetings.evening");
+    return t("dashboard.header.greetings.night");
   };
 
   return (
@@ -46,10 +49,13 @@ const DashboardHeader = ({ firstName, bio, isLoading }) => {
       <div className="flex flex-col gap-5 xl:gap-7">
         <div className="xl:flex gap-2">
           <h1 className="bold text-xl xl:text-2xl">
-            سلام {firstName ?? ""}، {getGreeting(hour)} بخیر 👋
+            {t("dashboard.header.welcome", {
+              name: firstName ?? "",
+              greeting: getGreeting(hour),
+            })}
           </h1>
           <p className="mt-1 text-sm text-(--text-secondary)">
-            امیدوارم امروز روز خوبی رو داشته باشی
+            {t("dashboard.header.subtitle")}
           </p>
         </div>
 
@@ -69,15 +75,15 @@ const DashboardHeader = ({ firstName, bio, isLoading }) => {
         </div>
       </div>
 
-      <p className="max-w-100 whitespace-pre-line wrap-break-word line-clamp-5 text-sm leading-7 xl:mt-1 xl:text-base">
+      <div className="max-w-100 whitespace-pre-line wrap-break-word line-clamp-5 text-sm leading-7 xl:mt-1 xl:text-base text-center">
         {isLoading && (
           <>
             <div className="w-95 h-5 rounded-md bg-(--skeleton-bg) animate-pulse" />
             <div className="w-50 h-5 mt-2 rounded-md bg-(--skeleton-bg) animate-pulse" />
           </>
         )}
-        {!isLoading && (bio || "هنوز بیوگرافی ثبت نشده است.")}
-      </p>
+        {!isLoading && <p>{(bio || t("dashboard.header.emptyBio"))}</p>}
+      </div>
     </section>
   );
 };

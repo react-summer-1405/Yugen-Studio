@@ -3,8 +3,10 @@ import FiltersContainer from "./FiltersContainer";
 import MoneyIcon from "../../svg/moneyIcon.svg?react";
 import { useState } from "react";
 import { useFilterParams } from "../../../../hook/useFilterParams";
+import { useTranslation } from "react-i18next";
 
 const PriceFilter = () => {
+  const { t, i18n } = useTranslation("common");
   const { setMany, get } = useFilterParams();
   const [priceRange, setPriceRange] = useState([
     Number(get("CostDown")) || 0,
@@ -12,22 +14,30 @@ const PriceFilter = () => {
   ]);
 
   return (
-    <FiltersContainer htmlFor={"rangeSlider"} label={"قیمت"} Icon={MoneyIcon}>
+    <FiltersContainer
+      htmlFor={"rangeSlider"}
+      label={t("filters.price.label")}
+      Icon={MoneyIcon}
+    >
       <div className="flex items-center justify-between gap-2 mt-3">
         <div className="flex items-center gap-2">
-          <span className="text-(--text-secondary)">از</span>
+          <span className="text-(--text-secondary)">
+            {t("filters.price.from")}
+          </span>
           <span className="bold">{priceRange[0].toLocaleString()}</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-(--text-secondary)">تا</span>
+          <span className="text-(--text-secondary)">
+            {t("filters.price.to")}
+          </span>
           <span className="bold">{priceRange[1].toLocaleString()}</span>
         </div>
       </div>
 
       <Slider.Root
         id="rangeSlider"
-        dir="rtl"
+        dir={i18n.language === "fa" ? "rtl" : "ltr"}
         className=" w-full h-9 relative flex items-center select-none"
         value={priceRange}
         onValueChange={setPriceRange}

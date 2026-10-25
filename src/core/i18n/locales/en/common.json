@@ -7,5 +7,70 @@
     "contact": "Contact Us",
     "panel": "Profile",
     "login": "Login/Register"
+  },
+
+  "refetch": {
+    "errorMessage": "Something went wrong while fetching data!",
+    "retryButton": "Try Again"
+  },
+
+  "buttons": {
+    "viewMore": "View More"
+  },
+
+  "footer": {
+    "home": "Home",
+    "courses": "Courses",
+    "blogs": "Blogs",
+    "teachers": "Instructors",
+    "about": "About Us",
+    "contact": "Contact Us",
+    "services": "Our Services"
+  },
+
+  "listing": {
+    "filter": "Filter",
+    "sort": "Sort By"
+  },
+
+  "filters": {
+    "search": {
+      "label": "Search"
+    },
+
+    "level": {
+      "label": "Course Level",
+      "placeholder": "Select a course level"
+    },
+
+    "category": {
+      "label": "Category",
+      "placeholder": "Select a category"
+    },
+
+    "teacher": {
+      "label": "Instructors",
+      "placeholder": "Select an instructor"
+    },
+
+    "price": {
+      "label": "Price",
+      "from": "From",
+      "to": "To"
+    },
+
+    "calendar": {
+      "label": "Start - End Date",
+      "selectRange": "Select Date Range",
+      "selectDateRange": "Select a date range",
+      "rangeFrom": "From {{from}} to {{to}}",
+      "apply": "Apply Filter",
+      "clear": "Clear"
+    }
+  },
+
+  "sort": {
+    "newest": "Newest",
+    "mostPopular": "Most Popular"
   }
 }

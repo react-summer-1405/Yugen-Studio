@@ -10,6 +10,7 @@ import RateTwo from "../svg/medal-second-place.svg?react";
 import RateThree from "../svg/medal-third-place.svg?react";
 import StarOne from "../svg/Star1.svg?react";
 import StarTwo from "../svg/Star2.svg?react";
+import { useTranslation } from "react-i18next";
 
 const teachersList = [
   {
@@ -50,6 +51,7 @@ const TeachersRated = ({ img, rate, name, addClass, Icon }) => {
 };
 
 const TeachersSection = () => {
+  const { t } = useTranslation("landing");
   return (
     <Container
       as="section"
@@ -59,22 +61,18 @@ const TeachersSection = () => {
       <div className="bg-(--teachers-bg) rounded-4xl px-6 lg:px-10 py-8 flex items-center gap-10 flex-col lg:flex-row lg:justify-center">
         <div className="w-full lg:w-[40%]">
           <h2 className="text-2xl bold text-(--teachers-text)">
-            اساتید برتر هفته آکادمی
+            {t("teachers.sectionTitle")}
           </h2>
 
           <p className="text-[20px] leading-8 text-(--teachers-muted) mt-5">
-            در هفته جاری، اکادمی برنامه‌نویسی ما مفتخر است که از اساتید برتر خود
-            تقدیر کند. این اساتید با دانش عمیق و تجربه گسترده خود در زمینه‌های
-            مختلف برنامه‌نویسی، نه تنها به ارتقاء مهارت‌های دانشجویان کمک
-            کرده‌اند، بلکه با برگزاری کارگاه‌ها و جلسات مشاوره، فضایی پویا و
-            انگیزشی را برای یادگیری فراهم آورده‌اند.
+            {t("teachers.description")}
           </p>
 
           <Link
             to="/teachers"
             className="mt-10 block w-fit rounded-full px-6 py-3 text-(--teachers-text) bg-(--main-blue) transition-all hover:bg-(--main-blue)/80"
           >
-            صفحه اساتید
+            {t("teachers.button")}
           </Link>
         </div>
 

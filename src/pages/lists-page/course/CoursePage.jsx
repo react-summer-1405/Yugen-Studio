@@ -13,8 +13,10 @@ import Pagination from "../../../common/components/pagination/Pagination";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
 import { useEffect } from "react";
 import { getListViewState } from "../../../utils/getListViewState";
+import { useTranslation } from "react-i18next";
 
 const CoursePage = () => {
+  const { t } = useTranslation("courses");
   const { get } = useFilterParams();
 
   useEffect(() => {
@@ -51,7 +53,6 @@ const CoursePage = () => {
     placeholderData: keepPreviousData,
   });
 
-  
   const courseFilterDtos = courses?.courseFilterDtos ?? [];
   const hasData = courseFilterDtos?.length > 0;
 
@@ -74,9 +75,9 @@ const CoursePage = () => {
     <>
       <HeroSectionsMainText
         addClass="mt-20"
-        titleTextLineOne="شروع ماجراجویی جدید"
-        textLineOne={"یک شروع قوی برای یادگیری یک مسئله"}
-        textLineTwo={" جدید میتونه تو پیشرفت کمکت کنه"}
+        titleTextLineOne={t("page.title")}
+        textLineOne={t("page.descriptionLineOne")}
+        textLineTwo={t("page.descriptionLineTwo")}
       />
       <ListingLayout
         filters={<CourseFilterSection />}
@@ -93,7 +94,7 @@ const CoursePage = () => {
 
         {showError && <RefetchButton onClick={refetch} />}
 
-        {showEmpty && <span className="mt-5">داده ای یافت نشد!</span>}
+        {showEmpty && <span className="mt-5">{t("page.emptyMessage")}</span>}
 
         {showList &&
           courseFilterDtos.map((item) => (

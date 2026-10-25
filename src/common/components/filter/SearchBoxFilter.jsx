@@ -2,13 +2,15 @@ import { useState } from "react";
 import { useFilterParams } from "../../../hook/useFilterParams";
 import SearchIcon from "../../svg/searchIcon.svg?react";
 import FiltersContainer from "../../../pages/lists-page/components/filters/FiltersContainer";
+import { useTranslation } from "react-i18next";
 
 const SearchBoxFilter = ({ inputPlaceholder }) => {
+  const { t } = useTranslation("common");
   const { set, get } = useFilterParams();
   const [inputValue, setInputValue] = useState(get("Query") || "");
   return (
     <FiltersContainer
-      label={"جست‌جو"}
+      label={t("filters.search.label")}
       Icon={SearchIcon}
       htmlFor={"courseSearch"}
     >
@@ -22,7 +24,8 @@ const SearchBoxFilter = ({ inputPlaceholder }) => {
             setInputValue(e.target.value);
           }}
           onKeyUp={(e) => {
-            if (e.key === "Enter" || inputValue == '') set({ key: "Query", value: inputValue });
+            if (e.key === "Enter" || inputValue == "")
+              set({ key: "Query", value: inputValue });
           }}
           className="flex-1 h-full px-3 text-xs bg-transparent outline-none"
         />

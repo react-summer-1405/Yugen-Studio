@@ -4,8 +4,10 @@ import SelectBoxFilter from "./SelectBoxFilter";
 import { getListNewsCategory } from "../../../../core/services/blogs/blogs.service";
 import { useQuery } from "@tanstack/react-query";
 import { createSelectOptions } from "../../../../utils/createSelectOptions";
+import { useTranslation } from "react-i18next";
 
 const CategoryFilter = () => {
+  const { t } = useTranslation("common");
   const { data: category = [] } = useQuery({
     queryKey: ["category", "blogs", "all"],
     queryFn: () => getListNewsCategory(),
@@ -22,12 +24,12 @@ const CategoryFilter = () => {
   return (
     <FiltersContainer
       htmlFor={"blogCategorys"}
-      label={"دسته بندی"}
+      label={t("filters.category.label")}
       Icon={CategorysIcon}
     >
       <SelectBoxFilter
         id={"blogCategorys"}
-        placeholder={"دسته مورد نظر را انتخاب کنید"}
+        placeholder={t("filters.category.placeholder")}
         itemsList={categoryList}
         urlKeyName={"NewsCategoryId"}
       />

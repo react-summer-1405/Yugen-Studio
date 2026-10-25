@@ -5,6 +5,7 @@ const CardContainer = ({ children, image, articleWidth, courseId, title }) => {
 
   return (
     <article
+      dir="rtl"
       className={`relative transition-all ${articleWidth}`}
       onClick={() => navigateToPath(`/courses/details/${courseId}`)}
     >

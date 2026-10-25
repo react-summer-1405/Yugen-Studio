@@ -1,0 +1,66 @@
+{
+  "hero": {
+    "titleLineOne": "Modern Learning",
+    "titleLineTwo": "Rapid Progress",
+    "descriptionLineOne": "Bahr Academy for Specialized Programming Education",
+    "descriptionLineTwo": "From Childhood to Adulthood",
+    "activeStudents": "active students enrolled",
+    "topTeachers": "world-class instructors",
+    "ctaLineOne": "Start your journey",
+    "ctaLineTwo": "of learning today!",
+    "coursesButton": "Explore Latest Courses"
+  },
+  "goals": {
+    "sectionTitle": "Our Goals at the Academy",
+    "talent": {
+      "title": "Talent Discovery",
+      "description": "Discovering individual interests and talents through pilot programs, regardless of age, educational background, location, or gender."
+    },
+    "motivation": {
+      "title": "Guidance & Motivation",
+      "description": "Exploring programming languages and technology stacks through hands-on learning to encourage creativity throughout the educational journey."
+    },
+    "education": {
+      "title": "Specialized Training",
+      "description": "Offering advanced workshops on industry-relevant platforms and organizing competitive team tournaments to strengthen teamwork skills."
+    },
+    "career": {
+      "title": "Career Preparation",
+      "description": "Providing CV and resume-building sessions, guidance on professional job platforms, and preparation for employment opportunities."
+    }
+  },
+
+  "services": {
+    "sectionTitle": "Services We Offer Throughout Your Courses",
+    "credential": {
+      "title": "Recognized Certificate",
+      "description": "Our certificate can help you get hired more easily wherever you apply."
+    },
+    "exams": {
+      "title": "Placement Tests",
+      "description": "Assess your knowledge and skills through our placement tests."
+    },
+    "consultation": {
+      "title": "24/7 Support",
+      "description": "Our advisors are available around the clock to answer your questions."
+    },
+    "jobs": {
+      "title": "Career Opportunities",
+      "description": "Discover job opportunities recommended based on your skills and abilities."
+    }
+  },
+
+  "popularCourses": {
+    "sectionTitle": "Top Courses of the Week"
+  },
+
+  "popularBlogs": {
+    "sectionTitle": "Top Blogs of the Week"
+  },
+
+  "teachers": {
+    "sectionTitle": "Academy's Top Instructors of the Week",
+    "description": "This week, our programming academy is proud to recognize its outstanding instructors. With their extensive knowledge and experience across various fields of programming, these instructors have not only helped students improve their skills but have also created a dynamic and motivating learning environment through workshops and mentoring sessions.",
+    "button": "Meet Our Instructors"
+  }
+}

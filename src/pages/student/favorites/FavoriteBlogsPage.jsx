@@ -11,115 +11,10 @@ import { getMyFavoriteNews } from "../../../core/services/blogs/blogs.service";
 import { getListViewState } from "../../../utils/getListViewState";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
-
-// const courses = [
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   level: "پیشرفته",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 1,
-//   //   name: "دوره فیگما",
-//   //   teacher: "محمدحسین خلیل‌پور",
-//   //   level: "پیشرفته",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-//   // {
-//   //   id: 2,
-//   //   name: "دوره جاوااسکریپت",
-//   //   teacher: "محمدحسین جلال‌لوهی",
-//   //   level: "مقدماتی",
-//   //   image: "https://placehold.net/building.svg",
-//   //   startDate: "29 اردیبهشت 1403",
-//   //   endDate: "29 اردیبهشت 1403",
-//   // },
-// ];
-
-const columns = [
-  {
-    accessorKey: "image",
-    header: "#",
-    cell: (info) => (
-      <div className="size-12 rounded-lg overflow-hidden">
-        <img
-          src={info.getValue()}
-          alt={info.row.original.name}
-          className="size-full object-cover"
-        />
-      </div>
-    ),
-  },
-  { accessorKey: "name", header: "نام بلاگ" },
-  { accessorKey: "teacher", header: "نویسنده" },
-  { accessorKey: "startDate", header: "تاریخ برگزاری" },
-  { accessorKey: "endDate", header: "تاریخ اتمام" },
-  {
-    accessorKey: "level",
-    header: "سطح",
-    cell: (info) => (
-      <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
-        {info.getValue()}
-      </span>
-    ),
-  },
-  {
-    id: "actions",
-    header: "",
-    cell: ({ row }) => (
-      <Link
-        to={`/blogs/details/${row.original.id}`}
-        className="text-(--main-blue) hover:opacity-70"
-      >
-        <ViewIcon className="size-5" />
-      </Link>
-    ),
-  },
-  {
-    id: "close",
-    header: "",
-    cell: () => (
-      <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
-        ✖
-      </ActionBtn>
-    ),
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const FavoriteBlogsPage = () => {
+  const { t } = useTranslation("student");
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -128,7 +23,7 @@ const FavoriteBlogsPage = () => {
     endDate: get("EndDate") || null,
     query: get("Query") || null,
   };
-  
+
   const {
     data: news = [],
     isLoading,
@@ -153,9 +48,71 @@ const FavoriteBlogsPage = () => {
       hasData,
     });
 
+  const columns = [
+    {
+      accessorKey: "image",
+      header: "#",
+      cell: (info) => (
+        <div className="size-12 rounded-lg overflow-hidden">
+          <img
+            src={info.getValue()}
+            alt={info.row.original.name}
+            className="size-full object-cover"
+          />
+        </div>
+      ),
+    },
+    {
+      accessorKey: "name",
+      header: t("dashboard.favorites.blogs.blogName"),
+    },
+    {
+      accessorKey: "teacher",
+      header: t("dashboard.favorites.blogs.author"),
+    },
+    {
+      accessorKey: "startDate",
+      header: t("dashboard.courses.table.date"),
+    },
+    {
+      accessorKey: "endDate",
+      header: t("dashboard.courses.table.endDate"),
+    },
+    {
+      accessorKey: "level",
+      header: t("dashboard.courses.table.level"),
+      cell: (info) => (
+        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
+          {info.getValue()}
+        </span>
+      ),
+    },
+    {
+      id: "actions",
+      header: "",
+      cell: ({ row }) => (
+        <Link
+          to={`/blogs/details/${row.original.id}`}
+          className="text-(--main-blue) hover:opacity-70"
+        >
+          <ViewIcon className="size-5" />
+        </Link>
+      ),
+    },
+    {
+      id: "close",
+      header: "",
+      cell: () => (
+        <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
+          ✖
+        </ActionBtn>
+      ),
+    },
+  ];
+
   return (
     <StudentListLayout
-      title="بلاگ های موردعلاقه"
+      title={t("sidebar.favoriteBlogs")}
       toolbar={<FavoriteToolBar />}
       pagination={
         <Pagination mt={"mt-7"} totalCount={newsList?.length} rowOfPage={6} />
@@ -167,9 +124,7 @@ const FavoriteBlogsPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList && (
-        <StudentTable data={newsList} columns={columns} />
-      )}
+      {showList && <StudentTable data={newsList} columns={columns} />}
       {showEmpty && !newsList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

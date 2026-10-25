@@ -1,0 +1,78 @@
+{
+  "header": {
+    "home": "Home",
+    "report": "Reports",
+    "contact": "Contact Us",
+    "role": "Student"
+  },
+
+  "sidebar": {
+    "dashboard": "Dashboard",
+    "myCourses": "My Courses",
+    "reservations": "My Reservations",
+    "favoriteCourses": "Favorite Courses",
+    "favoriteBlogs": "Favorite Blogs",
+    "profile": "Profile",
+    "payments": "Payments",
+    "logout": "Log Out",
+    "logoutSuccess": "You have successfully logged out"
+  },
+
+  "dashboard": {
+    "header": {
+      "greetings": {
+        "morning": "morning",
+        "noon": "afternoon",
+        "day": "afternoon",
+        "evening": "evening",
+        "night": "evening"
+      },
+      "welcome": "Good {{greeting}}, {{name}}! 👋",
+      "subtitle": "Hope you're having a great day!",
+      "time": "Time",
+      "date": "Date",
+      "emptyBio": "No biography has been added yet."
+    },
+
+    "courses": {
+      "title": "My Courses",
+      "table": {
+        "courseName": "Course Name",
+        "teacher": "Instructor",
+        "date": "Start Date",
+        "endDate": "End Date",
+        "level": "Level"
+      }
+    },
+    "profileCompletion": {
+      "title": "Account Information Status",
+      "completed": "Your account information is complete",
+      "essentialCompleted": "Your essential account information is complete",
+      "incomplete": "Your account information is incomplete"
+    },
+
+    "reservations": {
+      "title": "My Reservations",
+      "table": {
+        "courseName": "Course Name",
+        "teacher": "Instructor",
+        "status": "Status",
+        "approved": "Approved",
+        "notApproved": "Not Approved"
+      }
+    },
+
+    "favorites": {
+      "unknown": "Unknown",
+      "success": "Success",
+      "error": "Failed",
+      "blogs": {
+        "blogName": "Blog Name",
+        "author": "Author"
+      }
+    }
+  },
+  "table": {
+    "empty": "No data available to display."
+  }
+}

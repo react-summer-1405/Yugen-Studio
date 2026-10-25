@@ -6,41 +6,40 @@ import Container from "../../../components/Container";
 import GoalCard from "./GoalCard";
 import GoalsLine from "../svg/goalsLine.svg?react";
 import SectionsTitle from "./SectionsTitle";
-
-const goals = [
-  {
-    title: "استعدادیابی",
-    description:
-      "یافتن رگه های علاقه و استعداد در دوره های پایلوت استعدادیابی صرف نظر از سن ، رشته تحصیلی ، جغرافیا و جنسیت و ...",
-    Image: TalentImage,
-  },
-  {
-    title: "راهنمایی و ایجاد انگیزه",
-    description:
-      "آشنایی با پشته ای تکنولوژیک از زبان های کدنویسی با نگاهی عمل محور برای تحریک ذهنیت خلاق در طول فرآیند آموزش",
-    Image: MotivationImage,
-  },
-  {
-    title: "آموزش‌های تخصصی",
-    description:
-      "کارگاه های تخصصی و تکمیلی برای کار با پلتفرم های بازاری مورد اقبال و برگزاری تورنمت های تیمی رقابتی برای تقویت روحیه کار تیمی و ...",
-    Image: EducationImage,
-  },
-  {
-    title: "آماده سازی برای بازار کار",
-    description:
-      "جلسات تنظیم cv برای ساخت‌واشتراک رزومه فنی دربسترهای داخلی و بین المللی کاریابی و آماده سازی برای شرکت ها",
-    Image: CareerImage,
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const GoalsSection = () => {
+  const { t } = useTranslation("landing");
+
+  const goals = [
+    {
+      title: t("goals.talent.title"),
+      description: t("goals.talent.description"),
+      Image: TalentImage,
+    },
+    {
+      title: t("goals.motivation.title"),
+      description: t("goals.motivation.description"),
+      Image: MotivationImage,
+    },
+    {
+      title: t("goals.education.title"),
+      description: t("goals.education.description"),
+      Image: EducationImage,
+    },
+    {
+      title: t("goals.career.title"),
+      description: t("goals.career.description"),
+      Image: CareerImage,
+    },
+  ];
+
   return (
     <section className="relative mt-15 md:mt-20">
       <GoalsLine className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-60 -z-10 hidden lg:block pointer-events-none" />
 
       <Container>
-        <SectionsTitle text="اهداف ما در آکادمی" />
+        <SectionsTitle text={t("goals.sectionTitle")} />
 
         <div className="mx-auto flex w-full flex-col items-center gap-5 md:flex-row md:flex-wrap md:justify-center md:gap-10 lg:flex-nowrap lg:gap-10">
           {goals.map((goal, index) => (

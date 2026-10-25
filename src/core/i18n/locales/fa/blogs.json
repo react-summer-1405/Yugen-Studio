@@ -1,0 +1,12 @@
+{
+  "page": {
+    "title": "اطلاعات بیشتر ، درک بهتر",
+    "descriptionLineOne": "ما در بلاگ ها اطلاعات شما رو نسبت به",
+    "descriptionLineTwo": "تکنولوژی ای که یاد میگیرید بیشتر میکنیم",
+    "emptyMessage": "داده ای یافت نشد!"
+  },
+
+  "filters": {
+    "searchPlaceholder": "بلاگ مورد نظر را جست‌جو کنید..."
+  }
+}

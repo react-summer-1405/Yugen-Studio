@@ -1,17 +1,22 @@
 import { useState } from "react";
 import { Popover } from "radix-ui";
-import { DayPicker, faIR } from "@daypicker/persian";
+import { DayPicker as PersianDayPicker, faIR } from "@daypicker/persian";
+import { DayPicker as EnglishDayPicker } from "@daypicker/react";
 import { dateConversion } from "../../../utils/dateConversion";
 import "@daypicker/react/style.css";
 import { useFilterParams } from "../../../hook/useFilterParams";
+import { useTranslation } from "react-i18next";
 
 const CalendarBoxFilter = () => {
+  const { t, i18n } = useTranslation("common");
+
+  const isPersian = i18n.language === "fa";
   const { setMany } = useFilterParams();
   const [dateRange, setDateRange] = useState();
   const selectedDate =
     dateRange?.from && dateRange?.to
       ? `${dateConversion(dateRange.from)} - ${dateConversion(dateRange.to)}`
-      : "انتخاب بازه تاریخی";
+      : t("filters.calendar.selectRange");
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -54,20 +59,40 @@ const CalendarBoxFilter = () => {
           align="start"
           className="z-80 w-fit p-3 rounded-2xl border border-(--gray-400) bg-(--page-bg) shadow-xl"
         >
-          <DayPicker
-            className="calendar-picker"
-            mode="range"
-            locale={faIR}
-            selected={dateRange}
-            onSelect={setDateRange}
-            footer={
-              dateRange
-                ? `از تاریخ ${dateConversion(
-                    dateRange.from
-                  )} تا ${dateConversion(dateRange.to)}`
-                : "بازه ی زمانی را انتخاب کنید"
-            }
-          />
+          {isPersian ? (
+            <PersianDayPicker
+              className="calendar-picker"
+              mode="range"
+              locale={faIR}
+              dir="rtl"
+              selected={dateRange}
+              onSelect={setDateRange}
+              footer={
+                dateRange?.from && dateRange?.to
+                  ? t("filters.calendar.rangeFrom", {
+                      from: dateConversion(dateRange.from),
+                      to: dateConversion(dateRange.to),
+                    })
+                  : t("filters.calendar.selectDateRange")
+              }
+            />
+          ) : (
+            <EnglishDayPicker
+              className="calendar-picker"
+              mode="range"
+              dir="ltr"
+              selected={dateRange}
+              onSelect={setDateRange}
+              footer={
+                dateRange?.from && dateRange?.to
+                  ? t("filters.calendar.rangeFrom", {
+                      from: dateConversion(dateRange.from),
+                      to: dateConversion(dateRange.to),
+                    })
+                  : t("filters.calendar.selectDateRange")
+              }
+            />
+          )}
 
           <div className="flex items-center  gap-2 mt-4">
             <button
@@ -76,7 +101,7 @@ const CalendarBoxFilter = () => {
               disabled={!dateRange?.from || !dateRange?.to}
               className="flex-1 py-3 rounded-xl bg-(--main-blue) text-xs text-(--white) cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              اعمال فیلتر
+              {t("filters.calendar.apply")}
             </button>
 
             <button
@@ -84,7 +109,7 @@ const CalendarBoxFilter = () => {
               onClick={handleClear}
               className="flex-1 py-3 rounded-xl border text-xs border-(--gray-400) text-(--text-primary) cursor-pointer"
             >
-              پاک کردن
+              {t("filters.calendar.clear")}
             </button>
           </div>
         </Popover.Content>
