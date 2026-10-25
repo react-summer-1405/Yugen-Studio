@@ -1,22 +1,35 @@
 import { useParams } from "react-router-dom";
 import DetailsHero from "../components/hero-section/DetailsHero";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   addCourseDislike,
   addCourseFavorite,
   addCourseLike,
   addCourseReserve,
+  deleteCourseDislike,
   deleteCourseFavorite,
-  deleteCourseReserve,
+  deleteCourseLike,
   getCourseDetails,
+  // deleteCourseReserve,
 } from "../../../core/services/courses/course.service";
+import {
+  addCourseComment,
+  removeCourseCommentLike,
+  addCourseCommentLike,
+  getCourseCommentReplies,
+  getCourseComments,
+  addCourseCommentReply,
+} from "../../../core/services/comments/courseComments.service";
 import { dateConversion } from "../../../utils/dateConversion";
 import DetailsDescription from "../components/description-section/DetailsDescription";
 import CommentsSection from "../../../common/components/comments-section/CommentsSection";
 import { useEffect, useState } from "react";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
-import { toast } from "react-toastify";
-import { UserReactionContext } from "../context/UserReactionContext";
+import { useHeroAction } from "../../../hook/useHeroAction";
+import ContentImage from "../components/hero-section/ContentImage";
+import ReserveSuccessModal from "../components/hero-section/ReserveSuccessModal";
+import CourseReserveIcon from "../svg/courseReserveIcon.svg?react";
+import AddToFavIcon from "../svg/addToFavIcon.svg?react";
 
 const CourseDetailsPage = () => {
   const { CourseId } = useParams();
@@ -25,14 +38,14 @@ const CourseDetailsPage = () => {
     resetPageScroll();
   }, []);
 
-  const queryClient = useQueryClient();
+  const courseQueryKey = ["courseDetails", CourseId];
 
   const {
     data: course,
     isPending,
     isError,
   } = useQuery({
-    queryKey: ["courseDetails", CourseId],
+    queryKey: courseQueryKey,
     queryFn: () => getCourseDetails({ CourseId }),
     enabled: !!CourseId,
     select: (response) => response.data,
@@ -41,88 +54,36 @@ const CourseDetailsPage = () => {
   });
 
   const { mutate: courseReserve, isPending: isCourseReservePending } =
-    useMutation({
-      mutationFn: addCourseReserve,
-      onSuccess: (response) => {
-        toast.success(response?.data?.message);
-        queryClient.invalidateQueries({
-          queryKey: ["courseDetails", CourseId],
-        });
-      },
-      onError: (error) => toast.error(error?.response?.data?.message),
-    });
+    useHeroAction(addCourseReserve, courseQueryKey);
 
-  const {
-    mutate: removeCourseReserve,
-    isPending: isRemoveCourseReservePending,
-  } = useMutation({
-    mutationFn: deleteCourseReserve,
-    onSuccess: (response) => {
-      toast.success(response?.data?.message);
-      queryClient.invalidateQueries({
-        queryKey: ["courseDetails", CourseId],
-      });
-    },
-    onError: (error) => toast.error(error?.response?.data?.message),
-  });
+  // const {
+  //   mutate: removeCourseReserve,
+  //   isPending: isRemoveCourseReservePending,
+  // } = useHeroAction(deleteCourseReserve, courseQueryKey);
 
   const { mutate: courseFavorite, isPending: isCourseFavoritePending } =
-    useMutation({
-      mutationFn: addCourseFavorite,
-      onSuccess: (response) => {
-        toast.success(response?.data?.message);
-        queryClient.invalidateQueries({
-          queryKey: ["courseDetails", CourseId],
-        });
-      },
-      onError: (error) => toast.error(error?.response?.data?.message),
-    });
+    useHeroAction(addCourseFavorite, courseQueryKey);
 
   const {
     mutate: removeCourseFavorite,
     isPending: isRemoveCourseFavoritePending,
-  } = useMutation({
-    mutationFn: deleteCourseFavorite,
-    onSuccess: (response) => {
-      toast.success(response?.data?.message);
-      queryClient.invalidateQueries({
-        queryKey: ["courseDetails", CourseId],
-      });
-    },
-    onError: (error) => toast.error(error?.response?.data?.message),
-  });
+  } = useHeroAction(deleteCourseFavorite, courseQueryKey);
 
-  const { mutate: likeCourse, isPending: isLikePending } = useMutation({
-    mutationFn: addCourseLike,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["courseDetails", CourseId],
-      });
-    },
-    onError: (error) => {
-      toast.error(error?.response?.data?.message);
-    },
-  });
+  const { mutate: likeCourse, isPending: isLikePending } = useHeroAction(
+    addCourseLike,
+    courseQueryKey,
+  );
 
-  const { mutate: dislikeCourse, isPending: isDislikePending } = useMutation({
-    mutationFn: addCourseDislike,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: ["courseDetails", CourseId],
-      });
-    },
-    onError: (error) => {
-      toast.error(error?.response?.data?.message);
-    },
-  });
+  const { mutate: removeLikeCourse, isPending: isRemoveLikePending } =
+    useHeroAction(deleteCourseLike, courseQueryKey);
 
-  console.log(course);
+  const { mutate: dislikeCourse, isPending: isDislikePending } = useHeroAction(
+    addCourseDislike,
+    courseQueryKey,
+  );
 
-  const [isLiked, setIsLiked] = useState(course?.userIsLiked ?? false);
-  const [likeCount, setLikeCount] = useState(course?.likeCount ?? 0);
-
-  const [isDisliked, setIsDisliked] = useState(course?.userIsDissLike ?? false);
-  const [dislikeCount, setDislikeCount] = useState(course?.disslikeCount ?? 0);
+  const { mutate: removeDislikeCourse, isPending: isRemoveDisikePending } =
+    useHeroAction(deleteCourseDislike, courseQueryKey);
 
   const courseInfoTableDetails = [
     [
@@ -137,51 +98,103 @@ const CourseDetailsPage = () => {
         text: dateConversion(course?.startTime, "long"),
       },
       { label: "تاریخ اتمام", text: dateConversion(course?.endTime, "long") },
-      { label: "تعداد لایک", text: `${course?.likeCount} نفر` },
-      {
-        label: "تعداد دیسلایک",
-        text: `${course?.dissLikeCount} نفر`,
-      },
+      { label: "تعداد لایک", text: `${course?.likeCount ?? 0} نفر` },
+      { label: "تعداد دیسلایک", text: `${course?.dissLikeCount ?? 0} نفر` },
     ],
   ];
+
+  console.log(course);
+
+  const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
 
   return (
     <main className="p-5 lg:p-10">
       {!isPending && !isError && (
-        <UserReactionContext.Provider
-          values={{
-            isLiked,
-            setIsLiked,
-            likeCount,
-            setLikeCount,
-            isDisliked,
-            setIsDisliked,
-            dislikeCount,
-            setDislikeCount,
-          }}
-        >
+        <>
           <DetailsHero
-            courseDetails={course}
+            key={CourseId}
+            contentDetails={course}
+            contentDetailsRateCount={course.studentCount}
+            contentDetailsRate={course.currentRate}
             infoTableDetails={courseInfoTableDetails}
+            image={<ContentImage imageAddress={course.imageAddress} />}
             heroActions={{
-              courseReserve,
-              removeCourseReserve,
-              courseFavorite,
-              removeCourseFavorite,
-              likeCourse,
-              dislikeCourse,
-              isDislikePending,
-              isLikePending,
-              isCourseReservePending,
-              isRemoveCourseReservePending,
-              isRemoveCourseFavoritePending,
-              isCourseFavoritePending,
-              CourseId,
+              reserve: {
+                isReserved: course.isCourseReseve,
+                isPending: isCourseReservePending,
+                icon: <CourseReserveIcon />,
+                onClick: () =>
+                  courseReserve(CourseId, {
+                    onSuccess: () => setIsReserveModalOpen(true),
+                  }),
+              },
+              favorite: {
+                isFavorite: course.userFavorite,
+                isPending:
+                  isCourseFavoritePending || isRemoveCourseFavoritePending,
+                pendingText: isCourseFavoritePending
+                  ? "در حال اضافه کردن..."
+                  : "در حال حذف...",
+                icon: <AddToFavIcon />,
+                onClick: () =>
+                  course.userFavorite
+                    ? removeCourseFavorite(course.userFavoriteId)
+                    : courseFavorite(CourseId),
+              },
+              reactions: {
+                isLiked: course.userIsLiked,
+                isDisliked: course.userIsDissLike,
+                isPending:
+                  isLikePending ||
+                  isRemoveLikePending ||
+                  isDislikePending ||
+                  isRemoveDisikePending,
+                addLike: (options) => likeCourse(CourseId, options),
+                removeLike: (options) =>
+                  removeLikeCourse(course.userLikeId, options),
+                addDislike: (options) => dislikeCourse(CourseId, options),
+                removeDislike: (options) =>
+                  removeDislikeCourse(course.userDissLikeId, options),
+              },
             }}
           />
-          <DetailsDescription description={course.describe} />
-          <CommentsSection courseTitle={course.title} CourseId={CourseId} />
-        </UserReactionContext.Provider>
+
+          <ReserveSuccessModal
+            isOpen={isReserveModalOpen}
+            setIsOpen={setIsReserveModalOpen}
+            reserveInfo={course}
+          />
+          <DetailsDescription description={course.describe} isCourse={true} />
+          <CommentsSection
+            contentId={CourseId}
+            contentTitle={course.title}
+            commentsQueryKey={["courseComments", CourseId]}
+            getCommentsFn={() => getCourseComments({ CourseId })}
+            getRepliesFn={(commentId) =>
+              getCourseCommentReplies({
+                CourseId,
+                CommentId: commentId,
+              })
+            }
+            addCommentFn={({ title, describe }) =>
+              addCourseComment({
+                CourseId,
+                commentTitle: title,
+                commentDesc: describe,
+              })
+            }
+            addCommentReplyFn={({ replyToId, title, describe }) =>
+              addCourseCommentReply({
+                CourseId,
+                CommentId: replyToId,
+                commentTitle: title,
+                commentDesc: describe,
+              })
+            }
+            addCommentLikeFn={addCourseCommentLike}
+            removeCommentLikeFn={removeCourseCommentLike}
+          />
+        </>
       )}
     </main>
   );

@@ -16,7 +16,7 @@ const RatingAction = () => {
             key={index}
             onMouseEnter={() => setHoveredRating(index + 1)}
             className={`cursor-pointer transition-colors duration-100 ${
-              index < hoveredRating ? "text-amber-300" : "text-[#D9D9D9]"
+              index < hoveredRating ? "text-yellow-300" : "text-(--gray-400)"
             }`}
           />
         ))}

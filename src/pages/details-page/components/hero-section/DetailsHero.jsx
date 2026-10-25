@@ -1,5 +1,4 @@
 import HeroActions from "./HeroActions";
-import CourseImage from "./CourseImage";
 import InfoTable from "./InfoTable";
 import HeroTitle from "./HeroTitle";
 import RatingPriceSection from "./RatingPriceSection";
@@ -11,34 +10,32 @@ const badgeColors = {
 };
 
 const DetailsHero = ({
-  courseDetails,
+  contentDetails,
   infoTableDetails,
-  heroActions = {},
+  heroActions,
+  image,
+  contentDetailsRate,
+  contentDetailsRateCount,
 }) => {
-  const { title, currentRate, studentCount, cost, imageAddress } =
-    courseDetails;
-
   return (
     <section
       dir="rtl"
       className="flex flex-col-reverse md:flex-col lg:flex-row gap-6"
     >
-      <CourseImage imageAddress={imageAddress} />
+      {image}
+
       <div className="py-5 flex flex-1 flex-col justify-between gap-5">
-        <HeroTitle title={title} />
+        <HeroTitle title={contentDetails.title} />
         <InfoTable
           infoTableDetails={infoTableDetails}
           badgeColors={badgeColors}
         />
         <RatingPriceSection
-          currentRate={currentRate}
-          cost={cost}
-          ratingCount={studentCount}
+          cost={contentDetails.cost}
+          currentRate={contentDetailsRate}
+          ratingCount={contentDetailsRateCount}
         />
-        <HeroActions
-          reserveInfo={courseDetails}
-          heroActions={heroActions}
-        />
+        {heroActions && <HeroActions heroActions={heroActions} />}
       </div>
     </section>
   );

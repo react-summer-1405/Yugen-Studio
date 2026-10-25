@@ -74,6 +74,7 @@ export const addCourseFavorite = (courseId) => {
 export const deleteCourseFavorite = (userFavoriteId) => {
   const formData = new FormData();
   formData.append("CourseFavoriteId", userFavoriteId);
+
   return apiClient.delete("/Course/DeleteCourseFavorite", {
     data: formData,
   });
@@ -85,13 +86,27 @@ export const addCourseLike = (CourseId) => {
   });
 };
 
-export const deleteCourseLike = (CourseId) => {
-  return apiClient.delete("/Course/DeleteCourseLike", CourseId);
+export const deleteCourseLike = (userLikeId) => {
+  const formData = new FormData();
+  formData.append("CourseLikeId", userLikeId);
+
+  return apiClient.delete("/Course/DeleteCourseLike", {
+    data: formData,
+  });
 };
 
 export const addCourseDislike = (CourseId) => {
   return apiClient.post("/Course/AddCourseDissLike", null, {
     params: { CourseId },
+  });
+};
+
+export const deleteCourseDislike = (userDissLikeId) => {
+  const formData = new FormData();
+  formData.append("CourseDissLikeId", userDissLikeId);
+
+  return apiClient.delete("/Course/DeleteCourseDissLike", {
+    data: formData,
   });
 };
 

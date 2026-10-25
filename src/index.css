@@ -20,6 +20,8 @@ body {
   color: var(--text-primary);
   max-width: 1920px;
   margin: 0 auto;
+  /* max-width: 1920px;
+  margin-inline: auto; */
 }
 
 html[lang="fa"] body {

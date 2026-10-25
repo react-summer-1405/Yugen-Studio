@@ -40,7 +40,7 @@ const PopularBlogs = () => {
         {!isLoading &&
           !isError &&
           news.length >= 1 &&
-          news.map((item) => <BlogCard key={item.courseId} {...item} />)}
+          news.map((item) => <BlogCard key={item.id} {...item} />)}
       </div>
 
       <LinkToListPageBtn link={"/blogs"} />

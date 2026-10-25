@@ -1,124 +1,132 @@
-import CourseReserveIcon from "../../svg/courseReserveIcon.svg?react";
-import CourseAddToFavIcon from "../../svg/courseAddToFavIcon.svg?react";
 import ThumbsUp from "../../../../common/svg/thumbsUp.svg?react";
-import ReserveSuccessModal from "./ReserveSuccessModal";
 import LoadingSpinner from "../../../../common/svg/loadingSpinner.svg?react";
-import { useContext, useState } from "react";
-import { UserReactionContext } from "../../context/UserReactionContext";
+import { useState } from "react";
 
-const HeroActions = ({ reserveInfo, heroActions }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const {
-    courseReserve,
-    removeCourseReserve,
-    courseFavorite,
-    removeCourseFavorite,
-    likeCourse,
-    // dislikeCourse,
-    // isLikePending,
-    // isDislikePending,
-    isRemoveCourseFavoritePending,
-    isCourseFavoritePending,
-    isCourseReservePending,
-    isRemoveCourseReservePending,
-    CourseId,
-  } = heroActions ?? {};
-  const {
-    isCourseReseve: isCourseReserve,
-    userIsDissLike: userIsDislike,
-    userIsLiked,
-    userFavorite: isUserFavorite,
-    userFavoriteId,
-    courseLvlId,
-  } = reserveInfo;
+const ReactionBtn = ({
+  reactionType,
+  onClick,
+  disabledCondition,
+  isDislike = false,
+}) => {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabledCondition}
+      className={`${isDislike ? "scale-y-[-1]" : ""} flex items-center justify-center size-15 shrink-0 rounded-full border cursor-pointer duration-150 ${reactionType ? "bg-(--main-blue) border-(--main-blue) text-white" : "border-(--gray-400) text-(--text-primary) hover:text-(--main-blue)"}`}
+    >
+      <ThumbsUp />
+    </button>
+  );
+};
 
-  // const {
-  //   isLiked,
-  //   setIsLiked,
-  //   likeCount,
-  //   setLikeCount,
-  //   isDisliked,
-  //   setIsDisliked,
-  //   dislikeCount,
-  //   setDislikeCount,
-  // } = useContext(UserReactionContext);
+const HeroActions = ({ heroActions = {} }) => {
+  const { reserve, favorite, reactions, copyPageLink } = heroActions;
 
-  console.log(userFavoriteId);
+  const [isLiked, setIsLiked] = useState(reactions?.isLiked ?? false);
+  const [isDisliked, setIsDisliked] = useState(reactions?.isDisliked ?? false);
+
+  const isReactionPending = reactions?.isPending ?? false;
+
+  const handleLike = () => {
+    if (isReactionPending) return;
+
+    if (isLiked) {
+      setIsLiked(false);
+      reactions.removeLike({
+        onError: () => setIsLiked(true),
+      });
+    } else {
+      isDisliked && setIsDisliked(false);
+
+      setIsLiked(true);
+      reactions.addLike({
+        onError: () => setIsLiked(false),
+      });
+    }
+  };
+
+  const handleDislike = () => {
+    if (isReactionPending) return;
+
+    if (isDisliked) {
+      setIsDisliked(false);
+      reactions.removeDislike({
+        onError: () => setIsDisliked(true),
+      });
+    } else {
+      isLiked && setIsLiked(false);
+
+      setIsDisliked(true);
+      reactions.addDislike({
+        onError: () => setIsDisliked(false),
+      });
+    }
+  };
 
   return (
     <div className="flex flex-wrap-reverse items-center gap-3 text-xl">
-      {courseReserve && (
+      {reserve && (
         <button
           type="button"
-          disabled={isCourseReservePending || isRemoveCourseReservePending}
+          disabled={reserve.isPending || reserve.isReserved || !reserve.onClick}
+          onClick={reserve.onClick}
           className="w-full md:w-fit flex items-center justify-center gap-2 py-3.5 md:flex-1 rounded-full bg-(--main-blue) text-white cursor-pointer duration-100 hover:opacity-80 disabled:opacity-80 disabled:cursor-not-allowed"
-          onClick={() =>
-            isCourseReserve
-              ? removeCourseReserve(courseLvlId) // DOESNT WORK - "cause": "No record was found for a delete."
-              : courseReserve(CourseId, {
-                  onSuccess: () => setIsOpen(true),
-                })
-          }
         >
-          {isCourseReservePending ? (
+          {reserve.isPending ? (
             <LoadingSpinner className="size-6" />
           ) : (
-            <CourseReserveIcon />
+            reserve.icon
           )}
-          {isCourseReservePending
+
+          {reserve.isPending
             ? "در حال رزرو..."
-            : isRemoveCourseReservePending
-              ? "در حال حذف..."
-              : isCourseReserve
-                ? "حذف رزرو"
-                : "رزرو دوره"}
+            : reserve.isReserved
+              ? "رزرو شده"
+              : "رزرو دوره"}
         </button>
       )}
-      <ReserveSuccessModal
-        isOpen={isOpen}
-        setIsOpen={setIsOpen}
-        reserveInfo={reserveInfo}
-      />
 
-      <button
-        type="button"
-        disabled={isCourseFavoritePending || isRemoveCourseFavoritePending}
-        className="flex items-center justify-center text-base md:text-xl gap-2 py-3.5 flex-2 rounded-full bg-(--action-bg) text-(--action-icon) cursor-pointer duration-100 hover:opacity-85 disabled:opacity-80 disabled:cursor-not-allowed"
-        onClick={() =>
-          isUserFavorite
-            ? removeCourseFavorite(userFavoriteId)
-            : courseFavorite(CourseId)
-        }
-      >
-        {isCourseFavoritePending ? (
-          <LoadingSpinner className="size-6" />
-        ) : (
-          <CourseAddToFavIcon />
-        )}
-        {isCourseFavoritePending
-          ? "در حال اضافه کردن به لیست موردعلاقه..."
-          : isRemoveCourseFavoritePending
-            ? "در حال حذف از لیست موردعلاقه..."
-            : isUserFavorite
+      {copyPageLink}
+
+      {favorite && (
+        <button
+          type="button"
+          disabled={favorite.isPending}
+          onClick={favorite.onClick}
+          className="flex items-center justify-center text-base md:text-xl gap-2 py-3.5 flex-2 rounded-full bg-(--action-bg) text-(--action-icon) cursor-pointer duration-100 hover:opacity-85 disabled:opacity-80 disabled:cursor-not-allowed"
+        >
+          {favorite.isPending ? (
+            <LoadingSpinner className="size-6" />
+          ) : (
+            favorite.icon
+          )}
+
+          {favorite.isPending
+            ? (favorite.pendingText ?? "در حال انجام...")
+            : favorite.isFavorite
               ? "حذف از لیست موردعلاقه"
               : "اضافه به لیست موردعلاقه"}
-      </button>
+        </button>
+      )}
 
-      <button
-        type="button"
-        className={`flex items-center justify-center size-15 rounded-full border cursor-pointer duration-100 ${userIsLiked ? "bg-(--main-blue) border-(--main-blue) text-white" : "border-(--gray-400) text-(--text-primary) hover:text-(--main-blue)"}`}
-        onClick={() => (userIsLiked ? "" : likeCourse(CourseId))}
-      >
-        <ThumbsUp />
-      </button>
-
-      <button
-        type="button"
-        className={`scale-y-[-1] flex items-center justify-center size-15 rounded-full border cursor-pointer duration-100 ${userIsDislike ? "bg-(--main-blue) border-(--main-blue) text-white" : "border-(--gray-400) text-(--text-primary) hover:text-(--main-blue)"}`}
-      >
-        <ThumbsUp />
-      </button>
+      {reactions && (
+        <>
+          <ReactionBtn
+            reactionType={isLiked}
+            onClick={handleLike}
+            disabledCondition={isReactionPending}
+          />
+          <ReactionBtn
+            reactionType={isDisliked}
+            onClick={handleDislike}
+            disabledCondition={isReactionPending}
+            isDislike={true}
+          />
+        </>
+      )}
     </div>
   );
 };
+
 export default HeroActions;

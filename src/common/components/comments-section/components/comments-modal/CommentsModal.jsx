@@ -1,22 +1,23 @@
 import { Dialog } from "radix-ui";
+import { Drawer } from "vaul";
 import { useQueries } from "@tanstack/react-query";
-import { getCourseCommentReplies } from "../../../../../core/services/comments/comments.service";
+import { useContext } from "react";
 import OpenCommentsModalBtn from "./components/OpenCommentsModalBtn";
 import CommentsModalHeader from "./components/CommentsModalHeader";
 import CommentModalScrollContent from "./components/comment-modal-content/CommentModalScrollContent";
-import { useContext } from "react";
 import { CommentsContext } from "../../context/CommentsContext";
-import { Drawer } from "vaul";
 
 const mobileSnapPoints = [1];
 
 const CommentsModal = () => {
   const {
-    courseComments,
+    comments,
     isModalOpen,
     setIsModalOpen,
     setIsNewCommentFormOpen,
-    courseTitle,
+    contentTitle,
+    getRepliesFn,
+    commentsQueryKey,
   } = useContext(CommentsContext);
 
   const isDesktop = window.matchMedia("(min-width: 640px)").matches;
@@ -28,17 +29,15 @@ const CommentsModal = () => {
   };
 
   const replyQueries = useQueries({
-    queries: (courseComments ?? []).map((comment) => ({
-      queryKey: ["commentReply", comment.courseId, comment.id],
-      queryFn: () =>
-        getCourseCommentReplies({
-          CourseId: comment.courseId,
-          CommentId: comment.id,
-        }),
+    queries: (comments ?? []).map((comment) => ({
+      queryKey: ["commentReply", ...commentsQueryKey, comment.id],
+      queryFn: () => getRepliesFn(comment.id),
       enabled: isModalOpen,
       staleTime: 5 * 60 * 1000,
     })),
   });
+
+  console.log(comments.map((comment) => console.log(comment.id)));
 
   return (
     <Modal.Root
@@ -64,16 +63,16 @@ const CommentsModal = () => {
         >
           {!isDesktop && (
             <div className="mb-4 cursor-grab group">
-              <div className="bg-(--gray-400) w-14 h-1.5 mx-auto rounded-full group-hover:"></div>
+              <div className="bg-(--input-placeholder)/25 transition-colors w-14 h-1.5 mx-auto rounded-full group-hover:bg-(--input-placeholder)/35" />
               <Drawer.Handle
                 style={{ width: "100%", backgroundColor: "transparent" }}
-              ></Drawer.Handle>
+              />
             </div>
           )}
-          <CommentsModalHeader courseTitle={courseTitle} modalType={Modal} />
+          <CommentsModalHeader contentTitle={contentTitle} modalType={Modal} />
           <CommentModalScrollContent
             replyQueries={replyQueries}
-            courseComments={courseComments}
+            comments={comments}
           />
         </Modal.Content>
       </Modal.Portal>

@@ -1,7 +1,7 @@
 // import { Dialog } from "radix-ui";
 import CloseIcon from "../../../../../svg/cross.svg?react";
 
-const CommentsModalHeader = ({ courseTitle, modalType }) => {
+const CommentsModalHeader = ({ contentTitle, modalType }) => {
   const Modal = modalType;
   return (
     <header className="flex items-start justify-between gap-4">
@@ -10,7 +10,7 @@ const CommentsModalHeader = ({ courseTitle, modalType }) => {
           نظرات دانشجوها و اساتید
         </Modal.Title>
         <Modal.Description className="text-sm lg:text-lg text-(--text-secondary)">
-          ( {courseTitle} )
+          ( {contentTitle} )
         </Modal.Description>
       </div>
       <Modal.Close asChild>

@@ -8,14 +8,17 @@ const ModalAddCommentButton = ({
   buttonStyle,
   buttonText,
   children,
+  replyToId,
 }) => {
   return (
-    <div className={`flex ${isReply ? "flex-row" : "flex-col"} gap-2 w-full`}>
+    <div
+      className={`flex gap-2 ${isReply ? (isOpen ? "w-full flex-row" : "w-fit flex-row") : "w-full flex-col"}`}
+    >
       {!isOpen ? (
         <button
           type="button"
           onClick={() => onOpenChange(true)}
-          className={`w-fit flex items-center gap-2 rounded-full ${buttonStyle} px-4 py-2.5 transition-color cursor-pointer`}
+          className={`w-full sm:w-fit flex items-center justify-center gap-2 rounded-full ${buttonStyle} px-3.5 py-2 transition-all cursor-pointer`}
         >
           {children}
           {buttonText}
@@ -26,14 +29,18 @@ const ModalAddCommentButton = ({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="w-fit h-fit flex items-center justify-center gap-2 rounded-full border border-(--input-border) px-4 py-2.5 text-(--text-secondary) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer"
+              className="hidden sm:flex w-fit h-fit items-center justify-center gap-2 rounded-full border border-(--input-border) px-4 py-2.5 text-(--text-secondary) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer"
             >
               <CloseIcon className="size-3" />
               لغو نظر
             </button>
           )}
-          <div className={isReply ? "w-2/3" : "w-full"}>
-            <ModalCommentForm isReply={isReply} onOpenChange={onOpenChange} />
+          <div className="w-full pb-5 sm:pb-0">
+            <ModalCommentForm
+              isReply={isReply}
+              onOpenChange={onOpenChange}
+              replyToId={replyToId}
+            />
           </div>
         </>
       )}
