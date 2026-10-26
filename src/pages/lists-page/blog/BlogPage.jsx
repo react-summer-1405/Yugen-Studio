@@ -13,8 +13,10 @@ import Pagination from "../../../common/components/pagination/Pagination";
 import { useEffect } from "react";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
 import { getListViewState } from "../../../utils/getListViewState";
+import { useTranslation } from "react-i18next";
 
 const BlogPage = () => {
+  const { t } = useTranslation("blogs");
   const { get } = useFilterParams();
   useEffect(() => {
     resetPageScroll();
@@ -67,9 +69,9 @@ const BlogPage = () => {
     <>
       <HeroSectionsMainText
         addClass="mt-20"
-        titleTextLineOne="اطلاعات بیشتر ، درک بهتر"
-        textLineOne={"ما در بلاگ ها اطلاعات شما رو نسبت به"}
-        textLineTwo={"تکنولوژی ای که یاد میگیرید بیشتر میکنیم"}
+        titleTextLineOne={t("page.title")}
+        textLineOne={t("page.descriptionLineOne")}
+        textLineTwo={t("page.descriptionLineTwo")}
       />
       <ListingLayout
         filters={<BlogFilterSection />}
@@ -86,7 +88,7 @@ const BlogPage = () => {
 
         {showError && <RefetchButton onClick={refetch} />}
 
-        {showEmpty && <span className="mt-5">داده ای یافت نشد!</span>}
+        {showEmpty && <span className="mt-5">{t("page.emptyMessage")}</span>}
 
         {showList &&
           news.map((item) => (

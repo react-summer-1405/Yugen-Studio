@@ -1,0 +1,79 @@
+{
+  "header": {
+    "home": "صفحه اصلی",
+    "report": "گزارش",
+    "contact": "ارتباط باما",
+    "role": "دانشجو"
+  },
+
+  "sidebar": {
+    "dashboard": "داشبورد",
+    "myCourses": "دوره من",
+    "reservations": "رزرو من",
+    "favoriteCourses": "دوره های موردعلاقه",
+    "favoriteBlogs": "بلاگ های موردعلاقه",
+    "profile": "پروفایل",
+    "payments": "پرداخت ها",
+    "logout": "خروج از حساب کاربری",
+    "logoutSuccess": "از حساب خود خارج شدید"
+  },
+
+  "dashboard": {
+    "header": {
+      "greetings": {
+        "morning": "صبحت",
+        "noon": "ظهرت",
+        "day": "روزت",
+        "evening": "عصرت",
+        "night": "شبت"
+      },
+      "welcome": "سلام {{name}}، {{greeting}} بخیر 👋",
+      "subtitle": "امیدوارم امروز روز خوبی رو داشته باشی",
+      "time": "ساعت",
+      "date": "تاریخ",
+      "emptyBio": "هنوز بیوگرافی ثبت نشده است."
+    },
+
+    "courses": {
+      "title": "دوره من",
+      "table": {
+        "courseName": "نام دوره",
+        "teacher": "مدرس",
+        "date": "تاریخ برگزاری",
+        "endDate": "تاریخ اتمام",
+        "level": "سطح"
+      }
+    },
+
+    "profileCompletion": {
+      "title": "وضعیت اطلاعات حساب کاربری",
+      "completed": "اطلاعات حساب کاربری شما کامل است",
+      "essentialCompleted": "اطلاعات ضروری حساب شما تکمیل شده است",
+      "incomplete": "اطلاعات حساب کاربری شما کامل نیست"
+    },
+
+    "reservations": {
+      "title": "رزرو من",
+      "table": {
+        "courseName": "نام دوره",
+        "teacher": "مدرس",
+        "status": "وضعیت",
+        "approved": "تایید شده",
+        "notApproved": "تایید نشده"
+      }
+    },
+
+    "favorites": {
+      "unknown": "نامشخص",
+      "success": "موفق",
+      "error": "شکست",
+      "blogs": {
+        "blogName": "نام بلاگ",
+        "author": "نویسنده"
+      }
+    }
+  },
+  "table": {
+    "empty": "اطلاعاتی برای نمایش وجود ندارد."
+  }
+}

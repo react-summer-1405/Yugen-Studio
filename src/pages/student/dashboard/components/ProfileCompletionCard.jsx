@@ -2,8 +2,10 @@ import { Link } from "react-router-dom";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 import PencilEditIcon from "../svg/pencilEdit.svg?react";
+import { useTranslation } from "react-i18next";
 
 const ProfileCompletionCard = ({ percentage }) => {
+  const { t, i18n } = useTranslation("student");
   const ringColor =
     percentage < 50
       ? "var(--profile-progress-fill1)"
@@ -13,7 +15,9 @@ const ProfileCompletionCard = ({ percentage }) => {
   return (
     <section className="h-full flex flex-col justify-between gap-6 rounded-2xl text-sm max-h-100">
       <div className="flex justify-between gap-3">
-        <h2 className="bold text-base">وضعیت اطلاعات حساب کاربری</h2>
+        <h2 className="bold text-base">
+          {t("dashboard.profileCompletion.title")}
+        </h2>
 
         <Link
           to="/student/profile"
@@ -42,10 +46,10 @@ const ProfileCompletionCard = ({ percentage }) => {
 
       <p className="text-center sm:text-base bold">
         {percentage == 100
-          ? "اطلاعات حساب کاربری شما کامل است"
+          ? t("dashboard.profileCompletion.completed")
           : percentage > 90
-          ? "اطلاعات ضروری حساب شما تکمیل شده است"
-          : "اطلاعات حساب کاربری شما کامل نیست"}
+          ? t("dashboard.profileCompletion.essentialCompleted")
+          : t("dashboard.profileCompletion.incomplete")}
       </p>
     </section>
   );

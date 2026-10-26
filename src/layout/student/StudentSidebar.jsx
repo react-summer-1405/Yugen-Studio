@@ -12,35 +12,45 @@ import { toast } from "react-toastify";
 import { removeItemFromStorages } from "../../utils/removeItemFromStorages";
 import { useDispatch } from "react-redux";
 import { logout } from "../../core/store/slices/authSlice";
-
-const sidebarItems = [
-  { text: "داشبورد", path: "/student/dashboard", Icon: Dashboard },
-  { text: "دوره من", path: "/student/my-courses", Icon: Course },
-  { text: "رزرو من", path: "/student/reservations", Icon: Book },
-  {
-    text: "دوره های موردعلاقه",
-    path: "/student/favorites/courses",
-    Icon: Books,
-  },
-  {
-    text: "بلاگ های موردعلاقه",
-    path: "/student/favorites/blogs",
-    Icon: Library,
-  },
-  { text: "پروفایل", path: "/student/profile", Icon: UserSquare },
-  { text: "پرداخت ها", path: "/student/payments", Icon: MoneySend },
-];
+import { useTranslation } from "react-i18next";
 
 const StudentSidebar = ({ onClick }) => {
+  const { t } = useTranslation("student");
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const sidebarItems = [
+    {
+      text: t("sidebar.dashboard"),
+      path: "/student/dashboard",
+      Icon: Dashboard,
+    },
+    { text: t("sidebar.myCourses"), path: "/student/my-courses", Icon: Course },
+    {
+      text: t("sidebar.reservations"),
+      path: "/student/reservations",
+      Icon: Book,
+    },
+    {
+      text: t("sidebar.favoriteCourses"),
+      path: "/student/favorites/courses",
+      Icon: Books,
+    },
+    {
+      text: t("sidebar.favoriteBlogs"),
+      path: "/student/favorites/blogs",
+      Icon: Library,
+    },
+    { text: t("sidebar.profile"), path: "/student/profile", Icon: UserSquare },
+    { text: t("sidebar.payments"), path: "/student/payments", Icon: MoneySend },
+  ];
 
   const handelLogout = () => {
     removeItemFromStorages("token");
     removeItemFromStorages("userId");
     dispatch(logout());
 
-    toast.success("از حساب خود خارج شدید");
+    toast.success(t("sidebar.logoutSuccess"));
     navigate("/", { replace: true });
   };
 
@@ -75,7 +85,7 @@ const StudentSidebar = ({ onClick }) => {
         className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]"
       >
         <Logout className="size-5" />
-        <span>خروج از حساب کاربری</span>
+        <span>{t("sidebar.logout")}</span>
       </button>
     </div>
   );

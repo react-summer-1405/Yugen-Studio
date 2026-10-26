@@ -1,9 +1,10 @@
 import { useRef } from "react";
 import { NavLink } from "react-router-dom";
 import ArrowLeft from "../../../../common/svg/arrowLeft.svg?react";
+import { useTranslation } from "react-i18next";
 
 const profileTabs = [
-  { text: "اطلاعات حساب کاربری", path: "account"},
+  { text: "اطلاعات حساب کاربری", path: "account" },
   { text: "عکس ها", path: "photos" },
   { text: "محل سکونت", path: "location" },
   { text: "لینک ها", path: "links" },
@@ -11,7 +12,10 @@ const profileTabs = [
 
 const ProfileSideNav = () => {
   const tabsRef = useRef(null);
-  console.log(tabsRef);
+  const { i18n } = useTranslation();
+
+  const isPersian = (i18n.language == "fa");
+  console.log(isPersian)
 
   return (
     <div className="flex flex-row xl:flex-col items-center xl:items-stretch min-w-0 xl:w-55 xl:shrink-0 gap-2">
@@ -27,9 +31,11 @@ const ProfileSideNav = () => {
 
       <nav
         ref={tabsRef}
-        className="min-w-0 flex-1 overflow-x-auto xl:pb-3 xl:pl-4 flex gap-2 xl:flex-col xl:overflow-visible xl:border-l xl:border-(--gray-400) profile-tabs-scroll scroll-smooth snap-x snap-mandatory"
+        className={`min-w-0 flex-1 overflow-x-auto xl:pb-3 flex gap-2 xl:flex-col xl:overflow-visible  xl:border-(--gray-400) profile-tabs-scroll scroll-smooth snap-x snap-mandatory ${
+          isPersian ? "xl:pl-4 xl:border-l" : "xl:pr-4 xl:border-r"
+        }`}
       >
-        {profileTabs.map(({ text, path, end }) => (
+        {profileTabs.map(({ text, path }) => (
           <NavLink
             key={path}
             to={path}

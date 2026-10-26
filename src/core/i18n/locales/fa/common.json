@@ -7,5 +7,70 @@
     "contact": "ارتباط با ما",
     "panel": "پروفایل من",
     "login": "ثبت نام یا ورود"
+  },
+
+  "refetch": {
+    "errorMessage": "مشکلی در دریافت اطلاعات پیش آمده!",
+    "retryButton": "تلاش دوباره"
+  },
+
+  "buttons": {
+    "viewMore": "مشاهده بیشتر"
+  },
+
+  "footer": {
+    "home": "خانه",
+    "courses": "دوره ها",
+    "blogs": "بلاگ ها",
+    "teachers": "اساتید",
+    "about": "درباره ما",
+    "contact": "ارتباط با ما",
+    "services": "خدمات ما"
+  },
+
+  "listing": {
+    "filter": "فیلتر",
+    "sort": "ترتیب"
+  },
+
+  "filters": {
+    "search": {
+      "label": "جست‌جو"
+    },
+
+    "level": {
+      "label": "سطح آموزشی",
+      "placeholder": "سطح مورد نظر را انتخاب کنید "
+    },
+
+    "category": {
+      "label": "دسته بندی",
+      "placeholder": "دسته مورد نظر را انتخاب کنید"
+    },
+
+    "teacher": {
+      "label": "اساتید",
+      "placeholder": "استاد مورد نظر را انتخاب کنید "
+    },
+
+    "price": {
+      "label": "قیمت",
+      "from": "از",
+      "to": "تا"
+    },
+
+    "calendar": {
+      "label": "تاریخ برگزاری - اتمام",
+      "selectRange": "انتخاب بازه تاریخی",
+      "selectDateRange": "بازه ی زمانی را انتخاب کنید",
+      "rangeFrom": "از تاریخ {{from}} تا {{to}}",
+      "apply": "اعمال فیلتر",
+      "clear": "پاک کردن"
+    }
+  },
+
+  "sort": {
+    "newest": "جدیدترین",
+    "mostPopular": "محبوب‌ترین"
   }
 }

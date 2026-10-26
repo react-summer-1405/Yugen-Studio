@@ -4,9 +4,11 @@ import TeacherIcon from "../../svg/teacherIcon.svg?react";
 import { useQuery } from "@tanstack/react-query";
 import { getAllTeachers } from "../../../../core/services/teachers/reachers.service";
 import { createSelectOptions } from "../../../../utils/createSelectOptions";
-import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-function TeachersFilter() {
+const TeachersFilter = () => {
+  const { t } = useTranslation("common");
+
   const { data: teacher = [] } = useQuery({
     queryKey: ["teachers", "all"],
     queryFn: () => getAllTeachers(),
@@ -20,16 +22,19 @@ function TeachersFilter() {
     text: "fullName",
   });
 
-
   return (
-    <FiltersContainer label={"اساتید"} htmlFor={"teacher"} Icon={TeacherIcon}>
+    <FiltersContainer
+      label={t("filters.teacher.label")}
+      htmlFor={"teacher"}
+      Icon={TeacherIcon}
+    >
       <SelectBoxFilter
         id={"teacher"}
-        placeholder={"استاد مورد نظر را انتخاب کنید "}
+        placeholder={t("filters.teacher.placeholder")}
         itemsList={teacherItems}
-        urlKeyName={'TeacherId'}
+        urlKeyName={"TeacherId"}
       />
     </FiltersContainer>
   );
-}
+};
 export default TeachersFilter;

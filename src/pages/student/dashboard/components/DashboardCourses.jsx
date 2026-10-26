@@ -8,48 +8,51 @@ import { useFilterParams } from "../../../../hook/useFilterParams";
 import { getListViewState } from "../../../../utils/getListViewState";
 import FetchLoading from "../../../../common/components/FetchLoading";
 import RefetchButton from "../../../../common/components/RefetchButton";
+import { useTranslation } from "react-i18next";
 
-const columns = [
-  {
-    accessorKey: "image",
-    header: "#",
-    cell: (info) => (
-      <div className="size-12 rounded-lg overflow-hidden">
-        <img
-          src={info.getValue()}
-          alt={info.row.original.name}
-          className="size-full object-cover"
-        />
-      </div>
-    ),
-  },
-  { accessorKey: "name", header: "نام دوره" },
-  { accessorKey: "teacher", header: "مدرس" },
-  { accessorKey: "date", header: "تاریخ برگزاری" },
-  {
-    accessorKey: "level",
-    header: "سطح",
-    cell: (info) => (
-      <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
-        {info.getValue()}
-      </span>
-    ),
-  },
-  {
-    id: "actions",
-    header: "",
-    cell: ({ row }) => (
-      <Link
-        to={`/courses/${row.original.id}`}
-        className="text-(--main-blue) hover:opacity-70"
-      >
-        <ViewIcon className="size-5" />
-      </Link>
-    ),
-  },
-];
+const DashboardCourses = ({ percentage }) => {
+  const { t } = useTranslation("student");
 
-const DashboardCourses = ({percentage}) => {
+  const columns = [
+    {
+      accessorKey: "image",
+      header: "#",
+      cell: (info) => (
+        <div className="size-12 rounded-lg overflow-hidden">
+          <img
+            src={info.getValue()}
+            alt={info.row.original.name}
+            className="size-full object-cover"
+          />
+        </div>
+      ),
+    },
+    { accessorKey: "name", header: t("dashboard.courses.table.courseName") },
+    { accessorKey: "teacher", header: t("dashboard.courses.table.teacher") },
+    { accessorKey: "date", header: t("dashboard.courses.table.date") },
+    {
+      accessorKey: "level",
+      header: t("dashboard.courses.table.level"),
+      cell: (info) => (
+        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
+          {info.getValue()}
+        </span>
+      ),
+    },
+    {
+      id: "actions",
+      header: "",
+      cell: (id) => (
+        <Link
+          to={`/courses/details/${id}`}
+          className="text-(--main-blue) hover:opacity-70"
+        >
+          <ViewIcon className="size-5" />
+        </Link>
+      ),
+    },
+  ];
+
   const { get } = useFilterParams();
   const filter = {
     pageNumber: 1,
@@ -71,10 +74,10 @@ const DashboardCourses = ({percentage}) => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
-    enabled: (percentage > 90),
+    enabled: percentage > 90,
   });
 
-  const coursesList = courses?.listOfMyCourses?.slice(0 , 3) ;
+  const coursesList = courses?.listOfMyCourses?.slice(0, 3);
   const hasData = coursesList?.length > 0;
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({
@@ -86,15 +89,17 @@ const DashboardCourses = ({percentage}) => {
 
   return (
     <section className="h-full p-4 flex flex-col gap-4 rounded-2xl bg-(--student-card-bg)">
-      <TitleSections title={"دوره من"} path={"/student/my-courses"} />
+      <TitleSections
+        title={t("dashboard.courses.title")}
+        path={"/student/my-courses"}
+      />
       {showFetching && <FetchLoading size="size-2" py="py-0" />}
       {showError && <RefetchButton onClick={refetch} />}
       <div className="flex-1">
         {showSkeleton && <StudentTable columns={columns} isLoading />}
-        {showList &&
-          coursesList.map((_, index) => (
-            <StudentTable key={index} data={courses} columns={columns} />
-          ))}
+        {showList && (
+          <StudentTable data={courses} columns={columns} />
+        )}
         {showEmpty && !coursesList?.length && (
           <StudentTable columns={columns} />
         )}

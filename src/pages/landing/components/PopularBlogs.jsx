@@ -6,8 +6,11 @@ import LinkToListPageBtn from "./LinkToListPageBtn";
 import BlogCard from "../../../common/components/content-card/cards/BlogCard";
 import { getNewsWithPagination } from "../../../core/services/blogs/blogs.service";
 import RefetchButton from "../../../common/components/RefetchButton";
+import { useTranslation } from "react-i18next";
 
 const PopularBlogs = () => {
+  const { t } = useTranslation("landing");
+
   const {
     data: blogs = [],
     isError,
@@ -25,7 +28,7 @@ const PopularBlogs = () => {
 
   return (
     <Container as="section" addClass="mt-30">
-      <SectionsTitle text="بلاگ های برتر هفته" />
+      <SectionsTitle text={t("popularBlogs.sectionTitle")} />
       <div className="flex gap-8 flex-wrap xl:flex-nowrap justify-center xl:justify-between min-h-50">
         {isLoading &&
           [...Array(3)].map((_, index) => (

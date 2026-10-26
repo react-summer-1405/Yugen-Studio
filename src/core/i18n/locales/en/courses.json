@@ -1,0 +1,19 @@
+{
+  "page": {
+    "title": "Start a New Adventure",
+    "descriptionLineOne": "A strong start to learning something",
+    "descriptionLineTwo": " new can help you move forward",
+    "emptyMessage": "No data found!"
+  },
+
+  "sort": {
+    "newest": "Newest",
+    "mostPopular": "Most Popular",
+    "mostExpensive": "Most Expensive",
+    "cheapest": "Cheapest"
+  },
+
+  "filters": {
+    "searchPlaceholder": "Search for a course..."
+  }
+}

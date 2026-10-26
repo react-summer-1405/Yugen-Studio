@@ -4,8 +4,11 @@ import LevelIcon from "../../svg/levelIcon.svg?react";
 import { useQuery } from "@tanstack/react-query";
 import { getAllCourseLevel } from "../../../../core/services/courses/course.service";
 import { createSelectOptions } from "../../../../utils/createSelectOptions";
+import { useTranslation } from "react-i18next";
 
-function LevelFiter() {
+const LevelFiter = () => {
+  const { t } = useTranslation("common");
+
   const { data: level = [] } = useQuery({
     queryKey: ["level", "course", "all"],
     queryFn: () => getAllCourseLevel(),
@@ -18,16 +21,20 @@ function LevelFiter() {
     value: "id",
     text: "levelName",
   });
-  
+
   return (
-    <FiltersContainer label={"سطح آموزشی"} htmlFor={"level"} Icon={LevelIcon}>
+    <FiltersContainer
+      label={t("filters.level.label")}
+      htmlFor={"level"}
+      Icon={LevelIcon}
+    >
       <SelectBoxFilter
         id={"level"}
-        placeholder={"سطح مورد نظر را انتخاب کنید "}
+        placeholder={t("filters.level.placeholder")}
         itemsList={levelItems}
-        urlKeyName = 'courseLevelId'
+        urlKeyName="courseLevelId"
       />
     </FiltersContainer>
   );
-}
+};
 export default LevelFiter;

@@ -6,37 +6,38 @@ import Taskdaily from "../svg/Taskdaily.svg?react";
 import Messageuser from "../svg/Messageuser.svg?react";
 import Joblink from "../svg/Joblink.svg?react";
 import SectionsTitle from "./SectionsTitle";
-
-const services = [
-  {
-    title: "مدرک معتبر",
-    description: "با مدرک ما میتوانید به راحتی در همه جا استخدام بشید",
-    Icon: Credential,
-  },
-  {
-    title: "آزمون ها",
-    description:
-      "با آزمون های تعیین سطح شما میتوانید سطح دانش خودتون رو بسنجید",
-    Icon: Taskdaily,
-  },
-  {
-    title: "مشاوره 24 ساعته",
-    description: "مشاورین ما 24 ساعته جوابگو سوال های شما هستند",
-    Icon: Messageuser,
-  },
-  {
-    title: "فرصت‌های شغلی",
-    description:
-      "با توجه به سطح توانایی شما فرصت های شغلی به شما پیشنهاد داده میشه",
-    Icon: Joblink,
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const ServicesSection = () => {
+  const { t } = useTranslation("landing");
+
+  const services = [
+    {
+      title: t("services.credential.title"),
+      description: t("services.credential.description"),
+      Icon: Credential,
+    },
+    {
+      title: t("services.exams.title"),
+      description: t("services.exams.description"),
+      Icon: Taskdaily,
+    },
+    {
+      title: t("services.consultation.title"),
+      description: t("services.consultation.description"),
+      Icon: Messageuser,
+    },
+    {
+      title: t("services.jobs.title"),
+      description: t("services.jobs.description"),
+      Icon: Joblink,
+    },
+  ];
+
   return (
     <Container as="section" addClass="mt-30">
       <SectionsTitle
-        text="خدماتی که ما در طی دوره‌ها به شما ارائه میدیم"
+        text={t("services.sectionTitle")}
         addClass="w-full sm:w-97"
       />
 

@@ -1,0 +1,19 @@
+{
+  "page": {
+    "title": "شروع ماجراجویی جدید",
+    "descriptionLineOne": "یک شروع قوی برای یادگیری یک مسئله",
+    "descriptionLineTwo": " جدید میتونه تو پیشرفت کمکت کنه",
+    "emptyMessage": "داده ای یافت نشد!"
+  },
+
+  "sort": {
+    "newest": "جدیدترین",
+    "mostPopular": "محبوب‌ترین",
+    "mostExpensive": "گران‌ترین",
+    "cheapest": "ارزان‌ترین"
+  },
+
+  "filters": {
+    "searchPlaceholder": "دوره مورد نظر را جست‌جو کنید..."
+  }
+}

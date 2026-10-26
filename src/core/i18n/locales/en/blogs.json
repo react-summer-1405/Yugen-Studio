@@ -1,0 +1,12 @@
+{
+  "page": {
+    "title": "More Knowledge, Better Understanding",
+    "descriptionLineOne": "Through our blogs, we help you learn more",
+    "descriptionLineTwo": "about the technologies you're studying",
+    "emptyMessage": "No data found!"
+  },
+
+  "filters": {
+    "searchPlaceholder": "Search for a blog..."
+  }
+}

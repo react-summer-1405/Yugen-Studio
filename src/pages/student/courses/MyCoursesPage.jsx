@@ -11,106 +11,64 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useUserDetails } from "../../../hook/useUserDetails";
-
-// const courses = [
-//   {
-//     id: 1,
-//     name: "دوره فیگما",
-//     teacher: "محمدحسین خلیل‌پور",
-//     level: "پیشرفته",
-//     image: "https://placehold.net/building.svg",
-//     startDate: "29 اردیبهشت 1403",
-//     endDate: "29 اردیبهشت 1403",
-//   },
-//   {
-//     id: 2,
-//     name: "دوره جاوااسکریپت",
-//     teacher: "محمدحسین جلال‌لوهی",
-//     level: "مقدماتی",
-//     image: "https://placehold.net/building.svg",
-//     startDate: "29 اردیبهشت 1403",
-//     endDate: "29 اردیبهشت 1403",
-//   },
-//   {
-//     id: 1,
-//     name: "دوره فیگما",
-//     teacher: "محمدحسین خلیل‌پور",
-//     level: "پیشرفته",
-//     image: "https://placehold.net/building.svg",
-//     startDate: "29 اردیبهشت 1403",
-//     endDate: "29 اردیبهشت 1403",
-//   },
-//   {
-//     id: 2,
-//     name: "دوره جاوااسکریپت",
-//     teacher: "محمدحسین جلال‌لوهی",
-//     level: "مقدماتی",
-//     image: "https://placehold.net/building.svg",
-//     startDate: "29 اردیبهشت 1403",
-//     endDate: "29 اردیبهشت 1403",
-//   },
-//   {
-//     id: 2,
-//     name: "دوره جاوااسکریپت",
-//     teacher: "محمدحسین جلال‌لوهی",
-//     level: "مقدماتی",
-//     image: "https://placehold.net/building.svg",
-//     startDate: "29 اردیبهشت 1403",
-//     endDate: "29 اردیبهشت 1403",
-//   },
-//   {
-//     id: 2,
-//     name: "دوره جاوااسکریپت",
-//     teacher: "محمدحسین جلال‌لوهی",
-//     level: "مقدماتی",
-//     image: "https://placehold.net/building.svg",
-//     startDate: "29 اردیبهشت 1403",
-//     endDate: "29 اردیبهشت 1403",
-//   },
-// ];
-
-const columns = [
-  {
-    accessorKey: "image",
-    header: "#",
-    cell: (info) => (
-      <div className="size-12 rounded-lg overflow-hidden">
-        <img
-          src={info.getValue()}
-          alt={info.row.original.name}
-          className="size-full object-cover"
-        />
-      </div>
-    ),
-  },
-  { accessorKey: "name", header: "نام دوره" },
-  { accessorKey: "teacher", header: "مدرس" },
-  { accessorKey: "startDate", header: "تاریخ برگزاری" },
-  { accessorKey: "endDate", header: "تاریخ اتمام" },
-  {
-    accessorKey: "level",
-    header: "سطح",
-    cell: (info) => (
-      <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
-        {info.getValue()}
-      </span>
-    ),
-  },
-  {
-    id: "actions",
-    header: "",
-    cell: ({ row }) => (
-      <Link
-        to={`/courses/details/${row.original.id}`}
-        className="text-(--main-blue) hover:opacity-70"
-      >
-        <ViewIcon className="size-5" />
-      </Link>
-    ),
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const MyCoursesPage = () => {
+  const { t } = useTranslation("student");
+
+  const columns = [
+    {
+      accessorKey: "image",
+      header: "#",
+      cell: (info) => (
+        <div className="size-12 rounded-lg overflow-hidden">
+          <img
+            src={info.getValue()}
+            alt={info.row.original.name}
+            className="size-full object-cover"
+          />
+        </div>
+      ),
+    },
+    {
+      accessorKey: "name",
+      header: t("dashboard.courses.table.courseName"),
+    },
+    {
+      accessorKey: "teacher",
+      header: t("dashboard.courses.table.teacher"),
+    },
+    {
+      accessorKey: "startDate",
+      header: t("dashboard.courses.table.date"),
+    },
+    {
+      accessorKey: "endDate",
+      header: t("dashboard.courses.table.endDate"),
+    },
+    {
+      accessorKey: "level",
+      header: t("dashboard.courses.table.level"),
+      cell: (info) => (
+        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
+          {info.getValue()}
+        </span>
+      ),
+    },
+    {
+      id: "actions",
+      header: "",
+      cell: ({ row }) => (
+        <Link
+          to={`/courses/details/${row.original.id}`}
+          className="text-(--main-blue) hover:opacity-70"
+        >
+          <ViewIcon className="size-5" />
+        </Link>
+      ),
+    },
+  ];
+
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -148,7 +106,7 @@ const MyCoursesPage = () => {
 
   return (
     <StudentListLayout
-      title="دوره من"
+      title={t("dashboard.courses.title")}
       toolbar={<CoursesToolbar />}
       pagination={
         <Pagination mt={"mt-7"} totalCount={courses.totalCount} rowOfPage={6} />
@@ -159,9 +117,7 @@ const MyCoursesPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList && (
-        <StudentTable data={coursesList} columns={columns} />
-      )}
+      {showList && <StudentTable data={coursesList} columns={columns} />}
       {showEmpty && !coursesList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

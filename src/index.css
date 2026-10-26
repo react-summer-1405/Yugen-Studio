@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@import "@fontsource-variable/inter";
+
 @font-face {
   font-family: danaBold;
   src: url("./font/dana-fanum\ bold.ttf");
@@ -14,16 +16,29 @@ body {
   padding: 0;
   box-sizing: border-box;
   overflow-x: hidden;
-  font-family: danaReg;
-  direction: rtl;
   background: var(--page-bg);
   color: var(--text-primary);
+  max-width: 1920px;
+  margin: 0 auto;
   /* max-width: 1920px;
   margin-inline: auto; */
 }
 
-.bold {
+html[lang="fa"] body {
+  font-family: danaReg, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: "Inter Variable" , danaReg, sans-serif;
+}
+
+html[lang="fa"] body .bold {
   font-family: danaBold;
+}
+
+html[lang="en"] body .bold {
+  font-family: "Inter Variable" , danaBold, sans-serif;
+  font-weight: bold;
 }
 
 .student-scroll {

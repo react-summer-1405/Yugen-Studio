@@ -1,18 +1,21 @@
 import { Link } from "react-router-dom";
 import MainLogo from "../../common/components/MainLogo";
 import SocialGroupLinks from "../../common/components/SocialGroupLinks";
-
-const footerLinks = [
-  { title: "خانه", path: "/" },
-  { title: "دوره ها", path: "/courses" },
-  { title: "بلاگ ها", path: "/blogs" },
-  { title: "اساتید", path: "/teachers" },
-  { title: "درباره ما", path: "/about" },
-  { title: "ارتباط با ما", path: "/contact" },
-  { title: "خدمات ما", path: "/services" },
-];
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+  const { t } = useTranslation("common");
+
+  const footerLinks = [
+    { title: t("footer.home"), path: "/" },
+    { title: t("footer.courses"), path: "/courses" },
+    { title: t("footer.blogs"), path: "/blogs" },
+    { title: t("footer.teachers"), path: "/teachers" },
+    { title: t("footer.about"), path: "/about" },
+    { title: t("footer.contact"), path: "/contact" },
+    { title: t("footer.services"), path: "/services" },
+  ];
+
   return (
     <footer
       className="border-t border-(--gray-400) w-[97%] mx-auto py-8 mt-10 px-8
