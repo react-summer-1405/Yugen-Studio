@@ -1,13 +1,15 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const HeaderNavItems = ({ link, text }) => {
   return (
-    <Link
+    <NavLink
       to={link}
-      className="whitespace-nowrap text-[16px] font-medium text-(--white) py-1 px-4 rounded-[40px] transition-all hover:bg-(--main-blue)"
+      className={({ isActive }) =>
+        `relative z-10 whitespace-nowrap text-[16px] font-medium text-(--white) py-1 px-4 rounded-[40px] transition-colors ${isActive ? "" : "hover:bg-white/10"}`
+      }
     >
       {text}
-    </Link>
+    </NavLink>
   );
 };
 

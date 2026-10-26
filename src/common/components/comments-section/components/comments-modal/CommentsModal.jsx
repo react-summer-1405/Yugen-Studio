@@ -37,8 +37,6 @@ const CommentsModal = () => {
     })),
   });
 
-  console.log(comments.map((comment) => console.log(comment.id)));
-
   return (
     <Modal.Root
       open={isModalOpen}

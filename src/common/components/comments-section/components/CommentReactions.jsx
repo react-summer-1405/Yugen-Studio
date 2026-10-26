@@ -8,6 +8,7 @@ const CommentReactions = ({ commentInfo }) => {
     commentsQueryKey,
     addCommentLikeFn,
     removeCommentLikeFn,
+    getRemoveLikeId,
     // addCommentDislikeFn,
     // removeCommentDislikeFn,
   } = useContext(CommentsContext);
@@ -32,8 +33,8 @@ const CommentReactions = ({ commentInfo }) => {
 
   const { mutate: addLike, isPending: isLikePending } = useMutation({
     mutationFn: addCommentLikeFn,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: commentsQueryKey,
       });
     },
@@ -76,6 +77,8 @@ const CommentReactions = ({ commentInfo }) => {
   // isDislikePending ||
   // isRemoveDislikePending;
 
+  const likeId = getRemoveLikeId(commentInfo);
+
   const handleLike = () => {
     if (isReactionPending) return;
 
@@ -89,7 +92,7 @@ const CommentReactions = ({ commentInfo }) => {
     if (isLiked) {
       setIsLiked(false);
       setLikeCount((prev) => prev - 1);
-      removeLike(commentInfo.id);
+      removeLike(likeId);
     } else {
       setIsLiked(true);
       setLikeCount((prev) => prev + 1);
@@ -105,7 +108,7 @@ const CommentReactions = ({ commentInfo }) => {
       setIsLiked(false);
       setLikeCount((prev) => prev - 1);
 
-      removeLike(commentInfo.id);
+      removeLike(likeId);
     }
 
     if (isDisliked) {

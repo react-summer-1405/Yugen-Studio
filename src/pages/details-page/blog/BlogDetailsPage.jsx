@@ -25,6 +25,9 @@ import {
   getBlogCommentsReplies,
   removeBlogCommentLike,
 } from "../../../core/services/comments/blogsComments.service";
+import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkeleton";
+import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
+import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
 
 const BlogsDetailsPage = () => {
   const { BlogId } = useParams();
@@ -93,7 +96,17 @@ const BlogsDetailsPage = () => {
 
   return (
     <main className="p-5 lg:p-10">
-      {!isPending && !isError && (
+      {isPending ? (
+        <>
+          <DetailsPageSkeleton />
+          <DetailsDescriptionSkeleton />
+          <CommentsSectionSkeleton />
+        </>
+      ) : isError ? (
+        <p className="py-20 text-center text-(--main-red)">
+          مشکلی در دریافت اطلاعات پیش آمده!
+        </p>
+      ) : (
         <>
           <DetailsHero
             contentDetails={blog}
@@ -133,6 +146,7 @@ const BlogsDetailsPage = () => {
           />
           <DetailsDescription description={blog.describe} />
           <CommentsSection
+            getRemoveLikeId={(comment) => comment.currentUserLikeId}
             contentData={blog}
             contentId={BlogId}
             contentTitle={blog.title}

@@ -114,7 +114,7 @@ const CourseDetailsPage = () => {
     <main className="p-5 lg:p-10">
       {isPending ? (
         <>
-          <DetailsPageSkeleton />
+          <DetailsPageSkeleton isCourse={true} />
           <DetailsDescriptionSkeleton />
           <CommentsSectionSkeleton />
         </>
@@ -181,6 +181,7 @@ const CourseDetailsPage = () => {
           />
           <DetailsDescription description={course.describe} isCourse={true} />
           <CommentsSection
+            getRemoveLikeId={(comment) => comment.id}
             contentId={CourseId}
             contentTitle={course.title}
             commentsQueryKey={["courseComments", CourseId]}

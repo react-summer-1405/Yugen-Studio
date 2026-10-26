@@ -16,7 +16,7 @@ const CommentUserDetails = ({ userInfo }) => {
           {userInfo.author === "null null" ? "کاربر آکادمی" : userInfo.author}
         </p>
         <p className="text-sm lg:text-xs text-(--text-secondary)">
-          {dateConversion(userInfo.insertDate, "long")}
+          {dateConversion(userInfo.insertDate ?? userInfo.inserDate, "long")}
         </p>
       </div>
     </div>

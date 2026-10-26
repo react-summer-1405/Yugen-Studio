@@ -16,7 +16,7 @@ export const getBlogCommentsReplies = (CommentId) => {
   });
 };
 
-export const addBlogCommentLike = ({ CommentId }) => {
+export const addBlogCommentLike = ( CommentId ) => {
   return apiClient.post(`/News/CommentLike/${CommentId}`, null, {
     params: {
       LikeType: true, // test to see what this means

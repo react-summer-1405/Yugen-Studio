@@ -1,4 +1,4 @@
-const DetailsHeroSkeleton = () => {
+const DetailsHeroSkeleton = ({isCourse}) => {
   const skeletonStyle = "animate-pulse bg-(--skeleton-bg) rounded-full";
 
   return (
@@ -16,12 +16,12 @@ const DetailsHeroSkeleton = () => {
           {[4, 4].map((count, rowIndex) => (
             <div
               key={rowIndex}
-              className={`grid grid-cols-2 gap-y-3 rounded-xl lg:border-2 lg:border-(--gray-400)/80 lg:overflow-hidden ${count === 2 ? "lg:w-1/2" : "lg:grid-cols-4"}`}
+              className={`grid grid-cols-2 gap-y-3 rounded-xl lg:border-2 lg:border-(--skeleton-bg) lg:overflow-hidden ${count === 2 ? "lg:w-1/2" : "lg:grid-cols-4"}`}
             >
               {[...Array(count)].map((_, index) => (
                 <div
                   key={index}
-                  className="flex min-h-20 flex-col justify-center items-start gap-2 p-3 border-y border-l odd:border-r border-(--gray-400)/80 odd:rounded-r-xl even:rounded-l-xl lg:border-0 lg:odd:border-r-0 lg:nth-[2]:rounded-none lg:not-last:border-l-2"
+                  className="flex min-h-20 flex-col justify-center items-start gap-2 p-3 border-y border-l odd:border-r border-(--skeleton-bg) +odd:rounded-r-xl even:rounded-l-xl lg:border-0 lg:odd:border-r-0 lg:nth-[2]:rounded-none lg:not-last:border-l-2"
                 >
                   <div className={`${skeletonStyle} h-3 w-16`} />
                   <div className={`${skeletonStyle} h-6 w-24`} />
@@ -32,7 +32,7 @@ const DetailsHeroSkeleton = () => {
         </div>
         <div className="py-3 flex flex-col md:flex-row justify-between gap-4">
           <div className={`${skeletonStyle} h-7 w-60`} />
-          <div className={`${skeletonStyle} h-8 w-32`} />
+          {isCourse && <div className={`${skeletonStyle} h-8 w-32`} />}
         </div>
         <div className="flex flex-wrap-reverse items-center gap-3">
           <div className={`${skeletonStyle} h-14 w-full md:flex-1`} />

@@ -13,6 +13,7 @@ import { removeItemFromStorages } from "../../utils/removeItemFromStorages";
 import { useDispatch } from "react-redux";
 import { logout } from "../../core/store/slices/authSlice";
 import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -45,11 +46,14 @@ const StudentSidebar = ({ onClick }) => {
     { text: t("sidebar.payments"), path: "/student/payments", Icon: MoneySend },
   ];
 
-  const handelLogout = () => {
+  const queryClient = useQueryClient();
+
+  const handleLogout = () => {
     removeItemFromStorages("token");
     removeItemFromStorages("userId");
     dispatch(logout());
-
+    queryClient.clear();
+    
     toast.success(t("sidebar.logoutSuccess"));
     navigate("/", { replace: true });
   };
@@ -81,7 +85,7 @@ const StudentSidebar = ({ onClick }) => {
       </nav>
 
       <button
-        onClick={handelLogout}
+        onClick={handleLogout}
         className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]"
       >
         <Logout className="size-5" />

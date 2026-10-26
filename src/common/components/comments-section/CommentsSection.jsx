@@ -18,6 +18,7 @@ const CommentsSection = ({
   commentsQueryKey,
   addCommentLikeFn,
   removeCommentLikeFn,
+  getRemoveLikeId,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNewCommentFormOpen, setIsNewCommentFormOpen] = useState(false);
@@ -35,6 +36,8 @@ const CommentsSection = ({
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
   });
+
+console.log(comments)
 
   const { mutateAsync: submitComment, isPending: isSubmittingComment } =
     useMutation({
@@ -77,6 +80,7 @@ const CommentsSection = ({
           isSubmittingCommentReply,
           addCommentLikeFn,
           removeCommentLikeFn,
+          getRemoveLikeId,
         }}
       >
         <div className="flex flex-col lg:flex-row gap-4">

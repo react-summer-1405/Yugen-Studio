@@ -3,6 +3,8 @@ import Peppe from "../../../svg/peppe.svg?react";
 import CommentReactions from "./CommentReactions";
 
 const CommentCard = ({ comment, addClass }) => {
+  const commentUserName = comment.author ?? comment.userFullName;
+
   return (
     <article
       key={comment.id}
@@ -19,10 +21,12 @@ const CommentCard = ({ comment, addClass }) => {
           <Peppe className="overflow-hidden rounded-full size-10 shrink-0" />
           <div className="flex flex-col gap-1">
             <span className="text-sm bold truncate">
-              {comment.author == "null null" ? "کاربر آکادمی" : comment.author}
+              {commentUserName == "null null"
+                ? "کاربر آکادمی"
+                : commentUserName}
             </span>
             <span className="text-xs text-(--text-secondary)">
-              {comment.insertDate && dateConversion(comment.insertDate, "long")}
+              {dateConversion(comment.insertDate ?? comment.inserDate, "long")}
             </span>
           </div>
         </div>

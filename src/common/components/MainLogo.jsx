@@ -13,7 +13,7 @@ const MainLogo = ({ addClass = "", addClassText = "", addClassLogo }) => {
       <img
         src={BahrText}
         alt="آکادمی کد نویسی بحر"
-        className={`h-full w-auto ${addClassText}`}
+        className={`h-full w-auto ltr:-ml-2 ${addClassText}`}
       />
     </div>
   );

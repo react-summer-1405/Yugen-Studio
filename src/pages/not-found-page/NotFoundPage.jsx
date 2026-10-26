@@ -43,7 +43,7 @@ const NotFoundPage = () => {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="mx-auto lg:mx-0 mt-7 lg:mt-8 cursor-pointer flex items-center gap-2 text-sm text-(--text-secondary) transition-colors hover:text-(--main-blue)"
+            className="mx-auto lg:mx-0 mt-7 lg:mt-8 cursor-pointer flex items-center gap-2 text-sm text-(--text-secondary) hover:gap-3 transition-all hover:text-(--main-blue)"
           >
             <span className="block -mt-2 rotate-180">➜</span>
             بازگشت به صفحه قبل
