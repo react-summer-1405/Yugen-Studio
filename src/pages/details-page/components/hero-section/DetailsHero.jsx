@@ -23,7 +23,6 @@ const DetailsHero = ({
       className="flex flex-col-reverse md:flex-col lg:flex-row gap-6"
     >
       {image}
-
       <div className="py-5 flex flex-1 flex-col justify-between gap-5">
         <HeroTitle title={contentDetails.title} />
         <InfoTable

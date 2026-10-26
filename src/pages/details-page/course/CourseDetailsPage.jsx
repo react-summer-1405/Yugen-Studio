@@ -30,6 +30,9 @@ import ContentImage from "../components/hero-section/ContentImage";
 import ReserveSuccessModal from "../components/hero-section/ReserveSuccessModal";
 import CourseReserveIcon from "../svg/courseReserveIcon.svg?react";
 import AddToFavIcon from "../svg/addToFavIcon.svg?react";
+import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkeleton";
+import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
+import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
 
 const CourseDetailsPage = () => {
   const { CourseId } = useParams();
@@ -109,7 +112,17 @@ const CourseDetailsPage = () => {
 
   return (
     <main className="p-5 lg:p-10">
-      {!isPending && !isError && (
+      {isPending ? (
+        <>
+          <DetailsPageSkeleton />
+          <DetailsDescriptionSkeleton />
+          <CommentsSectionSkeleton />
+        </>
+      ) : isError ? (
+        <p className="py-20 text-center text-(--main-red)">
+          مشکلی در دریافت اطلاعات پیش آمده!
+        </p>
+      ) : (
         <>
           <DetailsHero
             key={CourseId}
@@ -117,6 +130,8 @@ const CourseDetailsPage = () => {
             contentDetailsRateCount={course.studentCount}
             contentDetailsRate={course.currentRate}
             infoTableDetails={courseInfoTableDetails}
+            isPending={isPending}
+            isError={isError}
             image={<ContentImage imageAddress={course.imageAddress} />}
             heroActions={{
               reserve: {

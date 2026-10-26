@@ -104,7 +104,7 @@ const BlogsDetailsPage = () => {
             heroActions={{
               copyPageLink: (
                 <CopyPageLinkAction
-                  addClass="text-xl hidden md:flex md:flex-1"
+                  addClass="hidden md:flex md:flex-1"
                   addClassIcon="size-6"
                 />
               ),

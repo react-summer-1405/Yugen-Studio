@@ -4,7 +4,7 @@ const InfoTable = ({ infoTableDetails, badgeColors }) => {
       {infoTableDetails.map((row, rowIndex) => (
         <div
           key={rowIndex}
-          className={`grid grid-cols-2 gap-y-3 lg:gap-0 rounded-xl lg:border-2 lg:border-(--gray-400) lg:overflow-hidden ${row.length === 2 ? "lg:w-1/2 lg:grid-cols-2" : "lg:w-full lg:grid-cols-4"}`}
+          className={`grid grid-cols-2 gap-y-3 rounded-xl lg:border-2 lg:border-(--gray-400) lg:overflow-hidden ${row.length === 2 ? "lg:w-1/2" : "lg:grid-cols-4"}`}
         >
           {row.map((item) => (
             <div
