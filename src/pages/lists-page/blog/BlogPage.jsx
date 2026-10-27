@@ -23,8 +23,11 @@ const BlogPage = () => {
     resetPageScroll();
   }, []);
 
+  const view = get('view')
+  const rowsOfPage = (view=='list') ? 4 : 8
+
   const filter = {
-    rowsOfPage: 8,
+    rowsOfPage: rowsOfPage,
     pageNumber: Number(get("PageNumber") || 1),
     newsCategoryId: get("NewsCategoryId") || null,
     startDate: get("StartDate") || null,
@@ -78,7 +81,7 @@ const BlogPage = () => {
         filters={<BlogFilterSection />}
         sort={<BlogSortSection />}
         paginationContainer={
-          <Pagination totalCount={blogs?.totalCount} rowOfPage={8} />
+          <Pagination totalCount={blogs?.totalCount} rowOfPage={rowsOfPage} />
         }
         fetchLoading={(showFetching || showFiltering) && <FetchLoading />}
       >

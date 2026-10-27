@@ -51,9 +51,14 @@ const ProfileLocation = () => {
 
   return (
     <section className="w-full min-w-0 flex  flex-col gap-3">
-      <h2 className="bold text-(--main-blue)">
-        داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید
-      </h2>
+      <div className="flex items-center justify-between">
+        <h2 className="bold text-(--main-blue)">
+          داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید
+        </h2>
+        <button
+        onClick={()=>{}}
+        >لوکیشن من</button>
+      </div>
 
       <div className="aspect-2/1 min-h-64 w-full mx-auto overflow-hidden rounded-2xl">
         <MapContainer center={position} zoom={13} className="size-full">

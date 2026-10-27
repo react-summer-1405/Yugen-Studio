@@ -23,8 +23,11 @@ const CoursePage = () => {
     resetPageScroll();
   }, []);
 
+  const view = get('view')
+  const rowsOfPage = (view=='list') ? 4 : 9
+
   const filter = {
-    rowsOfPage: 9,
+    rowsOfPage: rowsOfPage,
     pageNumber: Number(get("PageNumber") || 1),
     courseLevelId: get("courseLevelId") || null,
     teacherId: get("TeacherId") || null,
@@ -83,7 +86,7 @@ const CoursePage = () => {
         filters={<CourseFilterSection />}
         sort={<CourseSortSection />}
         paginationContainer={
-          <Pagination totalCount={courses?.totalCount} rowOfPage={9} />
+          <Pagination totalCount={courses?.totalCount} rowOfPage={rowsOfPage} />
         }
         fetchLoading={(showFetching || showFiltering) && <FetchLoading />}
       >
