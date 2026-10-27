@@ -1,17 +1,23 @@
 import { Slider } from "radix-ui";
 import FiltersContainer from "./FiltersContainer";
 import MoneyIcon from "../../svg/moneyIcon.svg?react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFilterParams } from "../../../../hook/useFilterParams";
 import { useTranslation } from "react-i18next";
 
 const PriceFilter = () => {
   const { t, i18n } = useTranslation("common");
   const { setMany, get } = useFilterParams();
+  const costDown = Number(get("CostDown"));
+  const costUp = Number(get("CostUp"));
   const [priceRange, setPriceRange] = useState([
-    Number(get("CostDown")) || 0,
-    Number(get("CostUp")) || 10000000,
+    costDown || 0,
+    costUp || 100000,
   ]);
+
+  useEffect(() => {
+    setPriceRange([costDown || 0, costUp || 10000000]);
+  }, [costDown, costUp]);
 
   return (
     <FiltersContainer
@@ -41,10 +47,10 @@ const PriceFilter = () => {
         className=" w-full h-9 relative flex items-center select-none"
         value={priceRange}
         onValueChange={setPriceRange}
-        onValueCommit={() => {
+        onValueCommit={(value) => {
           setMany([
-            { key: "CostDown", value: priceRange[0] },
-            { key: "CostUp", value: priceRange[1] },
+            { key: "CostDown", value: value[0] },
+            { key: "CostUp", value: value[1] },
           ]);
         }}
         min={0}
@@ -53,8 +59,8 @@ const PriceFilter = () => {
         minStepsBetweenThumbs={10}
         preserveThumbOrder
       >
-        <Slider.Track className="relative grow h-1.5 rounded-full bg-(--filter-inputs)">
-          <Slider.Range className="absolute" />
+        <Slider.Track className="relative grow h-1 rounded-full bg-(--filter-inputs)">
+          <Slider.Range className="absolute bg-(--main-blue)/50 h-full rounded-full" />
         </Slider.Track>
 
         <Slider.Thumb className="block size-5 rounded-full bg-(--main-blue) cursor-grab active:cursor-grabbing outline-none focus-visible:ring-2 focus-visible:ring-(--main-blue)" />

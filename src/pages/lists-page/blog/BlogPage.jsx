@@ -48,7 +48,14 @@ const BlogPage = () => {
     placeholderData: keepPreviousData,
   });
 
+
   const news = blogs?.news ?? [];
+  console.table(
+    news?.map((blog) => ({
+      title: blog.title,
+      insertDate: blog.insertDate,
+    }))
+  );
   const hasData = news?.length > 0;
   const {
     showSkeleton,

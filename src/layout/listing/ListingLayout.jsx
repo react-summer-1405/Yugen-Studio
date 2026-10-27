@@ -3,6 +3,7 @@ import Container from "../../components/Container";
 import MobileModeBtns from "./components/MobileModeBtns";
 import FilterIcon from "./svg/filter.svg?react";
 import SortingIcon from "./svg/sorting.svg?react";
+import { useFilterParams } from "../../hook/useFilterParams";
 
 const ListingLayout = ({
   children,
@@ -12,6 +13,7 @@ const ListingLayout = ({
   fetchLoading,
 }) => {
   const { t } = useTranslation("common");
+  const {clearFilters} =  useFilterParams()
 
   return (
     <>
@@ -20,7 +22,16 @@ const ListingLayout = ({
         as="main"
       >
         <aside className="border-2 sticky top-23 rounded-4xl border-(--gray-400) w-75 h-fit mt-15 px-4 py-5 box-border hidden md:block">
-          <h2 className="text-2xl bold">{t("listing.filter")}</h2>
+          <div className="flex justify-between items-center">
+            <h2 className="text-2xl bold">{t("listing.filter")}</h2>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="px-3 py-2 rounded-xl text-sm font-medium text-(--badge-red) bg-(--badge-red)/10 hover:bg-(--badge-red)/15 transition-all active:scale-95 cursor-pointer"
+            >
+              {t("listing.clear")}
+            </button>
+          </div>
           {filters}
         </aside>
 

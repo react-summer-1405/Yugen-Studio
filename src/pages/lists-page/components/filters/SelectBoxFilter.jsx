@@ -1,6 +1,7 @@
 import { Select } from "radix-ui";
 import ArrowIcon from "../../../../common/svg/arrowDown.svg?react";
 import { useFilterParams } from "../../../../hook/useFilterParams";
+import { useTranslation } from "react-i18next";
 
 const SelectItems = ({ value, text }) => {
   return (
@@ -13,7 +14,13 @@ const SelectItems = ({ value, text }) => {
   );
 };
 
-const SelectBoxFilter = ({ id, placeholder, itemsList = [{value:'' , text:''}], urlKeyName }) => {
+const SelectBoxFilter = ({
+  id,
+  placeholder,
+  itemsList = [{ value: "", text: "" }],
+  urlKeyName,
+}) => {
+  const { t } = useTranslation("common");
   const { set, get } = useFilterParams();
   return (
     <Select.Root
@@ -40,7 +47,7 @@ const SelectBoxFilter = ({ id, placeholder, itemsList = [{value:'' , text:''}], 
           className="z-80 w-(--radix-select-trigger-width) max-h-100 overflow-y-auto bg-(--page-bg) rounded-2xl shadow-sm border border-(--gray-400) p-2"
         >
           <Select.Viewport>
-            <SelectItems value={"all"} text={"هیچکدام"} />
+            <SelectItems value={"all"} text={t('filters.select.none')} />
             {itemsList.map((el, index) => (
               <SelectItems key={index} value={el.value} text={el.text} />
             ))}

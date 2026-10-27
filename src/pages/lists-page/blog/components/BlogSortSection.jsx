@@ -5,29 +5,33 @@ import { useTranslation } from "react-i18next";
 
 const BlogSortSection = () => {
   const { t } = useTranslation("common");
-  const [sortSelect, setSortSelect] = useState({ value: "", type: "" });
+  const { setMany, get } = useFilterParams();
+  const selected = {
+    value: get("SortingCol"),
+    type: get("SortType"),
+  };
 
-  const { setMany } = useFilterParams();
-  useEffect(() => {
+  const handleSort = ({ value, type }) => {
     setMany([
-      { key: "SortingCol", value: sortSelect.value },
-      { key: "SortType", value: sortSelect.type },
+      { key: "SortingCol", value : value },
+      { key: "SortType", value: type },
     ]);
-  }, [sortSelect]);
+  };
 
   return (
     <>
       <SortingItems
         title={t("sort.newest")}
         value="insertDate"
-        setSort={setSortSelect}
-        selected={sortSelect}
+        setSort={handleSort}
+        selected={selected}
       />
+
       <SortingItems
         title={t("sort.mostPopular")}
         value="currentLikeCount"
-        setSort={setSortSelect}
-        selected={sortSelect}
+        setSort={handleSort}
+        selected={selected}
       />
     </>
   );

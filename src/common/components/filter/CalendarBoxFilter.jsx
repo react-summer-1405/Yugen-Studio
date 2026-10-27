@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Popover } from "radix-ui";
 import { DayPicker as PersianDayPicker, faIR } from "@daypicker/persian";
 import { DayPicker as EnglishDayPicker } from "@daypicker/react";
@@ -11,11 +11,30 @@ const CalendarBoxFilter = () => {
   const { t, i18n } = useTranslation("common");
 
   const isPersian = i18n.language === "fa";
-  const { setMany } = useFilterParams();
-  const [dateRange, setDateRange] = useState();
+  const lang = isPersian ? "fa-IR" : "en-US";
+  const { setMany, get } = useFilterParams();
+
+  const startDate = get("StartDate");
+  const endDate = get("EndDate");
+
+  const [dateRange, setDateRange] = useState(() =>
+    startDate && endDate
+      ? { from: new Date(startDate), to: new Date(endDate) }
+      : undefined
+  );
+
+  useEffect(() => {
+    setDateRange(
+      startDate && endDate
+        ? { from: new Date(startDate), to: new Date(endDate) }
+        : undefined
+    );
+  }, [startDate, endDate]);
+
   const selectedDate =
-    dateRange?.from && dateRange?.to
-      ? `${dateConversion(dateRange.from)} - ${dateConversion(dateRange.to)}`
+    startDate && endDate
+      ? `${dateConversion(new Date(startDate), "long", lang)} - 
+        ${dateConversion(new Date(endDate), "long", lang)}`
       : t("filters.calendar.selectRange");
 
   const [isOpen, setIsOpen] = useState(false);
@@ -67,6 +86,7 @@ const CalendarBoxFilter = () => {
               dir="rtl"
               selected={dateRange}
               onSelect={setDateRange}
+              defaultMonth={dateRange?.from}
               footer={
                 dateRange?.from && dateRange?.to
                   ? t("filters.calendar.rangeFrom", {
@@ -83,11 +103,12 @@ const CalendarBoxFilter = () => {
               dir="ltr"
               selected={dateRange}
               onSelect={setDateRange}
+              defaultMonth={dateRange?.from}
               footer={
                 dateRange?.from && dateRange?.to
                   ? t("filters.calendar.rangeFrom", {
-                      from: dateConversion(dateRange.from),
-                      to: dateConversion(dateRange.to),
+                      from: dateConversion(dateRange.from, "numeric", lang),
+                      to: dateConversion(dateRange.to, "numeric", lang),
                     })
                   : t("filters.calendar.selectDateRange")
               }

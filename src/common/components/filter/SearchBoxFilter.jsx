@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFilterParams } from "../../../hook/useFilterParams";
 import SearchIcon from "../../svg/searchIcon.svg?react";
 import FiltersContainer from "../../../pages/lists-page/components/filters/FiltersContainer";
@@ -7,7 +7,12 @@ import { useTranslation } from "react-i18next";
 const SearchBoxFilter = ({ inputPlaceholder }) => {
   const { t } = useTranslation("common");
   const { set, get } = useFilterParams();
-  const [inputValue, setInputValue] = useState(get("Query") || "");
+  const query = get("Query") || ''
+  const [inputValue, setInputValue] = useState(query);
+  useEffect(() => {
+    setInputValue(query)
+  }, [query])
+  
   return (
     <FiltersContainer
       label={t("filters.search.label")}

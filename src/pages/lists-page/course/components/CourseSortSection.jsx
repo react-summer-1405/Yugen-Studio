@@ -5,42 +5,47 @@ import { useTranslation } from "react-i18next";
 
 const CourseSortSection = () => {
   const { t } = useTranslation("courses");
-  const [sortSelect, setSortSelect] = useState({ value: "", type: "" });
 
-  const { setMany } = useFilterParams();
-  useEffect(() => {
+  const { setMany, get } = useFilterParams();
+
+  const selected = {
+    value: get("SortingCol"),
+    type: get("SortType"),
+  };
+
+  const handleSort = ({ value, type }) => {
     setMany([
-      { key: "SortingCol", value: sortSelect.value },
-      { key: "SortType", value: sortSelect.type },
-    ]);
-  }, [sortSelect]);
+      {key : 'SortingCol' , value : value},
+      {key : 'SortType' , value : type},
+    ])
+  }
 
   return (
     <>
       <SortingItems
         title={t("sort.newest")}
         value="startTime"
-        setSort={setSortSelect}
-        selected={sortSelect}
+        setSort={handleSort}
+        selected={selected}
       />
       <SortingItems
         title={t("sort.mostPopular")}
         value="likeCount"
-        setSort={setSortSelect}
-        selected={sortSelect}
+        setSort={handleSort}
+        selected={selected}
       />
       <SortingItems
         title={t("sort.mostExpensive")}
         value="cost"
-        setSort={setSortSelect}
-        selected={sortSelect}
-        direction="desc"
+        setSort={handleSort}
+        selected={selected}
       />
       <SortingItems
         title={t("sort.cheapest")}
         value="cost"
-        setSort={setSortSelect}
-        selected={sortSelect}
+        setSort={handleSort}
+        selected={selected}
+        direction="asc"
       />
     </>
   );

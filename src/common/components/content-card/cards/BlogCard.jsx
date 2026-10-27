@@ -6,7 +6,7 @@ import CardContainer from "../CardContainer";
 const BlogCard = ({
   title,
   addUserFullName,
-  updateDate,
+  insertDate,
   currentView,
   currentImageAddressTumb,
   addClassArticle,
@@ -25,7 +25,7 @@ const BlogCard = ({
 
         <div className="whitespace-nowrap flex gap-3 bold mt-1">
           <span className="flex items-center gap-1">
-            <span>{dateConversion(updateDate)}</span>
+            <span>{dateConversion(insertDate)}</span>
             <Calendar />
           </span>
 
