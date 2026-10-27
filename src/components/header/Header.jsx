@@ -68,7 +68,7 @@ const Header = () => {
       </ActionBtn>
 
       <MobileMenu
-        navItems={[...navItems, { title: t("nav.contact"), path: "/about" }]}
+        navItems={navItems}
         isOpen={menuIsOpen}
         closeMenu={() => {
           setMenuIsOpen(false);

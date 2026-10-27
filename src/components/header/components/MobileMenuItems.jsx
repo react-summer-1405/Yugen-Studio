@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const MobileMenuItems = ({ item , onClick}) => {
   return (
-    <li key={item.path} className="border-b border-(--white)/40 mt-3">
+    <li key={item.path} className="border-b border-(--white)/40 last:border-0 mt-3">
       <Link
         onClick={onClick}
         to={item.path}
