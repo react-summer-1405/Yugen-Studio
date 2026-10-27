@@ -11,7 +11,7 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useTranslation } from "react-i18next";
 
@@ -32,7 +32,7 @@ const CoursePage = () => {
     costDown: get("CostDown") || null,
     costUp: get("CostUp") || null,
     startDate: get("StartDate") || null,
-    endDate: get("endDate") || null,
+    endDate: get("EndDate") || null,
     sortingCol: get("SortingCol") || null,
     SortType: get("SortType") || null,
   };

@@ -10,7 +10,7 @@ import BlogSortSection from "./components/BlogSortSection";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useTranslation } from "react-i18next";
@@ -18,6 +18,7 @@ import { useTranslation } from "react-i18next";
 const BlogPage = () => {
   const { t } = useTranslation("blogs");
   const { get } = useFilterParams();
+
   useEffect(() => {
     resetPageScroll();
   }, []);
@@ -48,14 +49,7 @@ const BlogPage = () => {
     placeholderData: keepPreviousData,
   });
 
-
   const news = blogs?.news ?? [];
-  console.table(
-    news?.map((blog) => ({
-      title: blog.title,
-      insertDate: blog.insertDate,
-    }))
-  );
   const hasData = news?.length > 0;
   const {
     showSkeleton,
