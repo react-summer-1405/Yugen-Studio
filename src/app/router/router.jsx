@@ -52,7 +52,7 @@ const router = createBrowserRouter([
       { index: true, element: <Navigate to="login" replace /> },
       { path: "login", element: <LoginSection /> },
       { path: "register", element: <RegisterSection /> },
-      { path: "forgot-password", element: <ForgotPassSection /> },
+      { path: "resetpassword", element: <ForgotPassSection /> },
     ],
   },
   {

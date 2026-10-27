@@ -31,7 +31,7 @@ const Header = () => {
     { title: t("nav.about"), path: "/about" },
   ];
   return (
-    <header className="relative flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
+    <header className="sticky top-0 z-200 flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7 bg-(--page-bg)">
       <MainLogo addClass={"ml-auto md:m-0"} addClassText="hidden lg:block" />
 
       <div
@@ -85,6 +85,7 @@ const Header = () => {
         </button>
         <HeaderActions />
       </div>
+      <div className="pointer-events-none absolute top-full inset-x-0 h-5 bg-linear-to-b from-(--page-bg) to-transparent" />
     </header>
   );
 };

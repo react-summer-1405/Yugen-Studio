@@ -104,7 +104,7 @@ const EnterUserInfo = () => {
             </label>
 
             <Link
-              to="/auth/forgot-password"
+              to="/auth/resetpassword"
               className="flex w-fit items-center gap-2 rounded-full bg-(--surface-secondary) hover:bg-(--surface-secondary-hover) duration-200 px-5 py-2.5 text-[14px] lg:text-[16px] font-semibold text-(--main-blue) cursor-pointer"
             >
               رمزعبور را فراموش کردید؟

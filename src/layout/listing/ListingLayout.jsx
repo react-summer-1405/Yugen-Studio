@@ -19,7 +19,7 @@ const ListingLayout = ({
         addClass="min-h-200 flex gap-5 justify-between mt-10"
         as="main"
       >
-        <aside className="border-2 sticky top-5 rounded-4xl border-(--gray-400) w-75 h-fit mt-15 px-4 py-5 box-border hidden md:block">
+        <aside className="border-2 sticky top-23 rounded-4xl border-(--gray-400) w-75 h-fit mt-15 px-4 py-5 box-border hidden md:block">
           <h2 className="text-2xl bold">{t("listing.filter")}</h2>
           {filters}
         </aside>

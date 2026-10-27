@@ -15,3 +15,10 @@ export const verifyMessage = (verifyData) => {
 export const registerUser = (registerData) => {
   return apiClient.post("/Sign/Register", registerData);
 };
+
+export const forgotPassword = ({ email }) => {
+  return apiClient.post("/Sign/ForgetPassword", {
+    email,
+    baseUrl: `${window.location.origin}/resetpassword`,
+  });
+};

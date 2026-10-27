@@ -9,6 +9,9 @@ import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import { useContext } from "react";
 import { StepContext } from "../../context/StepContext";
 import { useNavigate } from "react-router-dom";
+import { useMutation } from "@tanstack/react-query";
+import { forgotPassword } from "../../../../core/services/auth/auth.service";
+import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -19,6 +22,19 @@ const validationSchema = Yup.object({
 const EnterEmail = () => {
   const navigateTo = useNavigate();
   const { nextStep } = useContext(StepContext);
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: forgotPassword,
+    onSuccess: (response) => {
+      nextStep();
+      toast.success(
+        response?.data?.message || "صفحه تغییر رمزعبور برای شما ارسال شد",
+      );
+    },
+    onError: (error) => {
+      toast.error(error?.data?.message);
+    },
+  });
 
   return (
     <section dir="rtl" className="w-full 2xl:w-3/4">
@@ -35,22 +51,17 @@ const EnterEmail = () => {
       <Formik
         initialValues={{ email: "" }}
         validationSchema={validationSchema}
-        onSubmit={() => nextStep()}
+        onSubmit={(values) => mutate(values)}
       >
-        {({ isSubmitting }) => (
-          <Form className="flex flex-col gap-4">
-            <FormField
-              name="email"
-              type="email"
-              placeholder="ایمیل خود را وارد کنید"
-              label="ایمیل"
-            />
-            <FormSumbitBtn
-              sumbitHandler={isSubmitting}
-              buttonText="ارسال لینک"
-            />
-          </Form>
-        )}
+        <Form className="flex flex-col gap-4">
+          <FormField
+            name="email"
+            type="email"
+            placeholder="ایمیل خود را وارد کنید"
+            label="ایمیل"
+          />
+          <FormSumbitBtn sumbitHandler={isPending} buttonText="ارسال لینک" />
+        </Form>
       </Formik>
       <AuthBackBtn
         text="بازگشت"
