@@ -1,0 +1,128 @@
+import { Popover } from "radix-ui";
+import SearchIcon from "../../../../common/svg/searchIcon.svg?react";
+import { useEffect, useRef, useState } from "react";
+import { useDebounce } from "../../../../hook/useDebounce";
+import { useFilterParams } from "../../../../hook/useFilterParams";
+import SearchResults from "./SearchResults";
+import SearchTypeTabs from "./SearchTypeTabs";
+
+const Recommendation = ({ text, setFn }) => {
+  return (
+    <span
+      onClick={() => setFn(text)}
+      className="px-3 rounded-2xl h-fit border border-(--gray-400) cursor-pointer hover:bg-(--gray-400)/30"
+    >
+      {text}
+    </span>
+  );
+};
+
+const SearchInput = () => {
+  const anchorRef = useRef(null);
+  const { set, get } = useFilterParams();
+  const variant = get("Variant") || "course";
+
+  const [open, setOpen] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const debouncedValue = useDebounce(inputValue);
+
+  useEffect(() => {
+    if (!open) {
+      set({ key: "Variant", value: null });
+      set({ key: "Query", value: null });
+      setInputValue("");
+    }
+  }, [debouncedValue, open]);
+
+  const isValueEmpthy = inputValue.trim();
+
+  useEffect(() => {
+    set({ key: "Query", value: debouncedValue });
+  }, [debouncedValue]);
+
+  return (
+    <Popover.Root open={open} onOpenChange={setOpen}>
+      <Popover.Anchor asChild>
+        <div
+          ref={anchorRef}
+          className="h-18 w-full flex items-center rounded-3xl border-2 border-(--gray-400) bg-(--page-bg) px-1 transition-all focus-within:border-(--main-blue) relative"
+        >
+          <div className="flex absolute bottom-20">
+            <SearchTypeTabs />
+          </div>
+          
+          <input
+            type="text"
+            value={inputValue}
+            onFocus={() => setOpen(true)}
+            onClick={() => setOpen(true)}
+            onChange={(e) => setInputValue(e.target.value)}
+            placeholder="چی دوست داری یاد بگیری؟"
+            className="h-full min-w-0 flex-1 bg-transparent px-4 text-lg text-(--text-primary) outline-none placeholder:text-(--text-secondary)"
+          />
+
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="نمایش نتایج جستجو"
+            className="flex size-15 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-(--main-blue)"
+          >
+            <SearchIcon className="size-1/2 text-(--white)" />
+          </button>
+        </div>
+      </Popover.Anchor>
+
+      <Popover.Portal>
+        <Popover.Content
+          align="center"
+          sideOffset={8}
+          onInteractOutside={(e) => {
+            if (anchorRef.current?.contains(e.target)) {
+              e.preventDefault();
+            }
+          }}
+          onOpenAutoFocus={(e) => e.preventDefault()}
+          onCloseAutoFocus={(e) => e.preventDefault()}
+          className="z-50 w-(--radix-popover-trigger-width) rounded-3xl border border-(--gray-400) bg-(--page-bg) p-5 shadow-xl outline-none"
+        >
+          {isValueEmpthy && (
+            <h3>
+              <span className="bold text-lg">نتایج برای : </span>
+              <span>«{inputValue}»</span>
+            </h3>
+          )}
+
+          {!isValueEmpthy && (
+            <div className="flex gap-2 items-center">
+              <h4 className="bold text-lg whitespace-nowrap">پیشنهاد ما : </h4>
+              <div className="flex gap-3 items-center flex-wrap">
+                {variant === "course" && (
+                  <>
+                    <Recommendation text={"React"} setFn={setInputValue} />
+                    <Recommendation text={"Tailwind"} setFn={setInputValue} />
+                    <Recommendation text={"Angular"} setFn={setInputValue} />
+                    <Recommendation text={"Next.js"} setFn={setInputValue} />
+                  </>
+                )}
+                {variant === "blog" && (
+                  <>
+                    <Recommendation text={"DevOps"} setFn={setInputValue} />
+                    <Recommendation text={"Grumman"} setFn={setInputValue} />
+                    <Recommendation
+                      text={"Programming"}
+                      setFn={setInputValue}
+                    />
+                    <Recommendation text={"هوش مصنوعی"} setFn={setInputValue} />
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+
+          {isValueEmpthy && <SearchResults />}
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+};
+export default SearchInput;
