@@ -7,6 +7,8 @@ import GoalCard from "./GoalCard";
 import GoalsLine from "../svg/goalsLine.svg?react";
 import SectionsTitle from "./SectionsTitle";
 import { useTranslation } from "react-i18next";
+import { scrollReveal } from "../../../utils/scrollReveal";
+import { motion } from "motion/react";
 
 const GoalsSection = () => {
   const { t } = useTranslation("landing");
@@ -35,7 +37,7 @@ const GoalsSection = () => {
   ];
 
   return (
-    <section className="relative mt-15 md:mt-20">
+    <motion.section {...scrollReveal} className="relative mt-15 md:mt-20">
       <GoalsLine className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-60 -z-10 hidden lg:block pointer-events-none" />
 
       <Container>
@@ -47,7 +49,7 @@ const GoalsSection = () => {
           ))}
         </div>
       </Container>
-    </section>
+    </motion.section>
   );
 };
 

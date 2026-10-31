@@ -25,7 +25,6 @@ const validationSchema = Yup.object({
 const VerifyOtp = () => {
   const { nextStep, prevStep } = useContext(StepContext);
   const { registerData } = useContext(RegisterContext);
-  console.log(registerData.gmail);
 
   const { isPending, mutate } = useMutation({
     mutationFn: verifyMessage,

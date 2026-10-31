@@ -3,8 +3,8 @@ import { StepContext } from "../context/StepContext";
 import AuthStepper from "./AuthStepper";
 import MobileHeader from "./MobileHeader";
 
-const AuthSection = ({ stepsList, children }) => {
-  const [activeStep, setActiveStep] = useState(1);
+const AuthSection = ({ stepsList, children, initialStep = 1 }) => {
+  const [activeStep, setActiveStep] = useState(initialStep);
 
   const nextStep = () => setActiveStep((prev) => prev + 1);
   const prevStep = () => setActiveStep((prev) => prev - 1);

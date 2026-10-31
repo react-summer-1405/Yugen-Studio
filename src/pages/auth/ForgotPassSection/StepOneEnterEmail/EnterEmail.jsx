@@ -6,11 +6,9 @@ import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthBackBtn from "../../components/AuthBackBtn";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
-import { useContext } from "react";
-import { StepContext } from "../../context/StepContext";
 import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
-import { forgotPassword } from "../../../../core/services/auth/auth.service";
+import { sendForgotPassMessage } from "../../../../core/services/auth/auth.service";
 import { toast } from "react-toastify";
 
 const validationSchema = Yup.object({
@@ -21,12 +19,12 @@ const validationSchema = Yup.object({
 
 const EnterEmail = () => {
   const navigateTo = useNavigate();
-  const { nextStep } = useContext(StepContext);
 
   const { mutate, isPending } = useMutation({
-    mutationFn: forgotPassword,
-    onSuccess: (response) => {
-      nextStep();
+    mutationFn: sendForgotPassMessage,
+
+    onSuccess: (response, formData) => {
+      localStorage.setItem("resetPasswordEmail", formData?.email);
       toast.success(
         response?.data?.message || "صفحه تغییر رمزعبور برای شما ارسال شد",
       );
@@ -60,7 +58,11 @@ const EnterEmail = () => {
             placeholder="ایمیل خود را وارد کنید"
             label="ایمیل"
           />
-          <FormSumbitBtn sumbitHandler={isPending} buttonText="ارسال لینک" />
+          <FormSumbitBtn
+            isPending={isPending}
+            buttonText="ارسال لینک"
+            loadingText="در حال ارسال..."
+          />
         </Form>
       </Formik>
       <AuthBackBtn

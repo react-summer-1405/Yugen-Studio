@@ -16,9 +16,17 @@ export const registerUser = (registerData) => {
   return apiClient.post("/Sign/Register", registerData);
 };
 
-export const forgotPassword = ({ email }) => {
+export const sendForgotPassMessage = ({ email }) => {
   return apiClient.post("/Sign/ForgetPassword", {
     email,
-    baseUrl: `${window.location.origin}/resetpassword`,
+    baseUrl: `${window.location.origin}/auth/reset-password`,
+  });
+};
+
+export const resetPassword = ({ gmail, newPassword, resetValue }) => {
+  return apiClient.post("/Sign/Reset", {
+    gmail,
+    newPassword,
+    resetValue,
   });
 };

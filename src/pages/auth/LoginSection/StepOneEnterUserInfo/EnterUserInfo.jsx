@@ -15,7 +15,7 @@ import { useMutation } from "@tanstack/react-query";
 import { loginUser } from "../../../../core/services/auth/auth.service";
 import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
-import { setToken, setUserId} from "../../../../core/store/slices/authSlice";
+import { setToken, setUserId } from "../../../../core/store/slices/authSlice";
 import { removeItemFromStorages } from "../../../../utils/removeItemFromStorages";
 
 const validationSchema = Yup.object({
@@ -41,15 +41,15 @@ const EnterUserInfo = () => {
       const token = response?.data?.token;
       const userId = response?.data?.id;
 
-      removeItemFromStorages("token")
-      removeItemFromStorages("userId")
+      removeItemFromStorages("token");
+      removeItemFromStorages("userId");
 
       const storage = formData.rememberMe ? localStorage : sessionStorage;
       storage.setItem("token", token);
       storage.setItem("userId", String(userId));
 
       dispatch(setToken(token));
-      dispatch(setUserId(userId))
+      dispatch(setUserId(userId));
 
       // nextStep(); will add after knowing how the 2fa api check works
       navigateToPath("/");
@@ -104,7 +104,7 @@ const EnterUserInfo = () => {
             </label>
 
             <Link
-              to="/auth/resetpassword"
+              to="/auth/forgot-password"
               className="flex w-fit items-center gap-2 rounded-full bg-(--surface-secondary) hover:bg-(--surface-secondary-hover) duration-200 px-5 py-2.5 text-[14px] lg:text-[16px] font-semibold text-(--main-blue) cursor-pointer"
             >
               رمزعبور را فراموش کردید؟

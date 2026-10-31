@@ -5,7 +5,6 @@ import CoursePage from "../../pages/lists-page/course/CoursePage";
 import Landing from "../../pages/landing/Landing";
 import LoginSection from "../../pages/auth/LoginSection/LoginSection";
 import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
-import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import BlogPage from "../../pages/lists-page/blog/BlogPage";
 import StudentLayout from "../../layout/student/StudentLayout";
 import StudentDashboard from "../../pages/student/dashboard/StudentDashboard";
@@ -21,6 +20,8 @@ import ProfileLocation from "../../pages/student/profile/sections/profile-locati
 import ProfileLinks from "../../pages/student/profile/sections/profile-links/ProfileLinks";
 import NotFoundPage from "../../pages/not-found-page/NotFoundPage";
 import BlogsDetailsPage from "../../pages/details-page/blog/BlogDetailsPage";
+import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
+import AboutUs from "../../pages/about-page/AboutUs";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
           { path: "details/:BlogId", element: <BlogsDetailsPage /> },
         ],
       },
+      {
+        path: "about",
+        element: <AboutUs />,
+      },
     ],
   },
   {
@@ -52,7 +57,8 @@ const router = createBrowserRouter([
       { index: true, element: <Navigate to="login" replace /> },
       { path: "login", element: <LoginSection /> },
       { path: "register", element: <RegisterSection /> },
-      { path: "resetpassword", element: <ForgotPassSection /> },
+      { path: "forgot-password", element: <ForgotPassSection /> },
+      { path: "reset-password/:VerifyId", element: <ForgotPassSection /> },
     ],
   },
   {
