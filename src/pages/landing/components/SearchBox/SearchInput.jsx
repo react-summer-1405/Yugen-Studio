@@ -65,7 +65,7 @@ const SearchInput = () => {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="نمایش نتایج جستجو"
-            className="flex size-15 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-(--main-blue)"
+            className="flex size-15 shrink-0 cursor-pointer items-center justify-center rounded-3xl bg-(--main-blue)"
           >
             <SearchIcon className="size-1/2 text-(--white)" />
           </button>

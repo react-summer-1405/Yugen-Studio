@@ -6,7 +6,7 @@ const CourseGridCard = ({
   title,
   teacherName,
   cost,
-  imageAddress,
+  // imageAddress,
   courseId,
   addClassArticle,
   statusName,
