@@ -2,6 +2,16 @@ import { useSearchParams } from "react-router-dom";
 
 export const useFilterParams = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const filter_keys = [
+    "Query",
+    "courseLevelId",
+    "CostDown",
+    "CostUp",
+    "StartDate",
+    "EndDate",
+    "TeacherId",
+    'NewsCategoryId',
+  ];
 
   const get = (key) => searchParams.get(key) ?? "";
 
@@ -13,10 +23,10 @@ export const useFilterParams = () => {
           urlFilter.delete(key);
         else urlFilter.set(key, value);
 
-        urlFilter.set("PageNumber", "1");
+        urlFilter.delete("PageNumber");
         return urlFilter;
       },
-      { replace: true },
+      { replace: true }
     );
   };
 
@@ -29,10 +39,10 @@ export const useFilterParams = () => {
             urlFilter.delete(key);
           else urlFilter.set(key, value);
         });
-        urlFilter.set("PageNumber", "1");
+        urlFilter.delete("PageNumber");
         return urlFilter;
       },
-      { replace: true },
+      { replace: true }
     );
   };
 
@@ -45,5 +55,17 @@ export const useFilterParams = () => {
     });
   };
 
-  return { searchParams, set, get, setMany, setPagination };
+  const clearFilters = () => {
+    setSearchParams(
+      (prev) => {
+        const urlFilter = new URLSearchParams(prev);
+        filter_keys.forEach((key) => urlFilter.delete(key));
+        urlFilter.delete("PageNumber");
+        return urlFilter;
+      },
+      { replace: true }
+    );
+  };
+
+  return { searchParams, set, get, setMany, setPagination, clearFilters };
 };

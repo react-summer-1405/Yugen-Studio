@@ -1,5 +1,23 @@
 import apiClient from "../../api/apiClient";
 
+export const getCourseOrBlogInLandingSearch = ({ variant, query }) => {
+  if (variant == "course") {
+    return apiClient.get("/Home/GetCoursesWithPagination", {
+      params: {
+        RowsOfPage: 4,
+        Query: query,
+      },
+    });
+  } else {
+    return apiClient.get("/News", {
+      params: {
+        RowsOfPage: 4,
+        Query: query,
+      },
+    });
+  }
+};
+
 export const getCoursesTop = (count) => {
   return apiClient.get("Home/GetCoursesTop/", {
     params: {
@@ -9,17 +27,17 @@ export const getCoursesTop = (count) => {
 };
 
 export const getCoursesWithPagination = ({
-  rowsOfPage,
-  pageNumber,
-  courseLevelId,
-  teacherId,
-  query,
-  costDown,
-  costUp,
-  startDate,
-  endDate,
-  sortingCol,
-  sortType,
+  rowsOfPage = null,
+  pageNumber = null,
+  courseLevelId = null,
+  teacherId = null,
+  query = null,
+  costDown = null,
+  costUp = null,
+  startDate = null,
+  endDate = null,
+  sortingCol = null,
+  sortType = null,
 }) => {
   return apiClient.get("/Home/GetCoursesWithPagination", {
     params: {

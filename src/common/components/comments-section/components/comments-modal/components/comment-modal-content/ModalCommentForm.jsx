@@ -55,7 +55,9 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       }
 
       toast.success(
-        `${isReply ? "جواب" : "نظر"} شما ثبت شد و پس از تایید نمایش داده می‌شود.`,
+        `${
+          isReply ? "جواب" : "نظر"
+        } شما ثبت شد و پس از تایید نمایش داده می‌شود.`
       );
 
       onOpenChange(false);
@@ -77,7 +79,9 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className={`${!isReply ? "sm:hidden" : "hidden sm:block"} absolute top-0 right-3.5 self-start mt-2 rounded-full p-1.5 shrink-0 border-2 border-(--gray-400) text-(--text-muted) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer`}
+            className={`${
+              !isReply ? "sm:hidden" : "hidden sm:block"
+            } absolute top-0 right-3.5 self-start mt-2 rounded-full p-1.5 shrink-0 border-2 border-(--gray-400) text-(--text-muted) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer`}
           >
             <CloseIcon className="size-3" />
           </button>
@@ -109,8 +113,17 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
                 e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
               }}
             />
+            <ErrorMessage
+              name="commentTitle"
+              component="p"
+              className="text-(--main-red) text-sm px-2"
+            />
             <span
-              className={`${values.commentTitle.length < 100 ? `text-(--text-muted)` : "text-(--main-red)"} text-xs self-end ml-2 leading-4`}
+              className={`${
+                values.commentTitle.length < 100
+                  ? `text-(--text-muted)`
+                  : "text-(--main-red)"
+              } text-xs self-end ml-2 leading-4`}
             >
               {values.commentTitle.length}/100
             </span>
@@ -127,23 +140,20 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
                 e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
               }}
             />
+            <ErrorMessage
+              name="commentContent"
+              component="p"
+              className="text-(--main-red) text-sm px-2"
+            />
             <span
-              className={`${values.commentContent.length < 500 ? `text-(--text-muted)` : "text-(--main-red)"} text-xs self-end ml-2 leading-4`}
+              className={`${
+                values.commentContent.length < 500
+                  ? `text-(--text-muted)`
+                  : "text-(--main-red)"
+              } text-xs self-end ml-2 leading-4`}
             >
               {values.commentContent.length}/500
             </span>
-            <div className="flex flex-col gap-1">
-              <ErrorMessage
-                name="commentTitle"
-                component="p"
-                className="text-(--main-red)"
-              />
-              <ErrorMessage
-                name="commentContent"
-                component="p"
-                className="text-(--main-red)"
-              />
-            </div>
           </div>
         </Form>
       )}

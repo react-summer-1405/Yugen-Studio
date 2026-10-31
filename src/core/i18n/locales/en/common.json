@@ -30,10 +30,15 @@
 
   "listing": {
     "filter": "Filter",
+    "clear": "Clear Filters",
     "sort": "Sort By"
   },
 
   "filters": {
+    "select": {
+      "none": "None"
+    },
+    
     "search": {
       "label": "Search"
     },

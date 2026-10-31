@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import MainLogo from "../../common/components/MainLogo";
 import Dashboard from "./svg/dashboard.svg?react";
 import Course from "./svg/course.svg?react";
@@ -14,6 +14,7 @@ import { useDispatch } from "react-redux";
 import { logout } from "../../core/store/slices/authSlice";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
+import HomeIcon from "../../pages/auth/svg/HomeBtn.svg?react";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -53,7 +54,7 @@ const StudentSidebar = ({ onClick }) => {
     removeItemFromStorages("userId");
     dispatch(logout());
     queryClient.clear();
-    
+
     toast.success(t("sidebar.logoutSuccess"));
     navigate("/", { replace: true });
   };
@@ -63,8 +64,16 @@ const StudentSidebar = ({ onClick }) => {
       <div className="flex justify-start lg:justify-center ">
         <MainLogo addClass="h-8!" />
       </div>
-
       <nav className="flex flex-col gap-2 mt-10">
+        <Link
+          to={"/"}
+          onClick={onClick}
+          className={`px-3 py-3 rounded-xl lg:hidden flex items-center gap-3 text-lg transition-colors hover:bg-(--white)/5 hover:text-(--main-blue`}
+        >
+          <HomeIcon className="size-5" />
+
+          <span>{t("header.home")}</span>
+        </Link>
         {sidebarItems.map(({ text, path, Icon }) => (
           <NavLink
             key={path}
@@ -79,6 +88,7 @@ const StudentSidebar = ({ onClick }) => {
             }
           >
             <Icon className="size-5" />
+
             <span>{text}</span>
           </NavLink>
         ))}

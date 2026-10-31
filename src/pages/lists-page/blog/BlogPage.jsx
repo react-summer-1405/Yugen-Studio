@@ -10,7 +10,7 @@ import BlogSortSection from "./components/BlogSortSection";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useTranslation } from "react-i18next";
@@ -18,12 +18,16 @@ import { useTranslation } from "react-i18next";
 const BlogPage = () => {
   const { t } = useTranslation("blogs");
   const { get } = useFilterParams();
+
   useEffect(() => {
     resetPageScroll();
   }, []);
 
+  const view = get('view')
+  const rowsOfPage = (view=='list') ? 4 : 8
+
   const filter = {
-    rowsOfPage: 8,
+    rowsOfPage: rowsOfPage,
     pageNumber: Number(get("PageNumber") || 1),
     newsCategoryId: get("NewsCategoryId") || null,
     startDate: get("StartDate") || null,
@@ -77,7 +81,7 @@ const BlogPage = () => {
         filters={<BlogFilterSection />}
         sort={<BlogSortSection />}
         paginationContainer={
-          <Pagination totalCount={blogs?.totalCount} rowOfPage={8} />
+          <Pagination totalCount={blogs?.totalCount} rowOfPage={rowsOfPage} />
         }
         fetchLoading={(showFetching || showFiltering) && <FetchLoading />}
       >

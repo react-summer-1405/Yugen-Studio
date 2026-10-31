@@ -6,7 +6,7 @@ import SocialGroupLinks from "../../../common/components/SocialGroupLinks";
 const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
   return (
     <aside
-      className={`w-screen h-screen bg-(--mobile-menu-bg) text-(--white) md:hidden top-0 p-3 box-border transition-all fixed z-20 duration-700
+      className={`w-full h-full bg-(--mobile-menu-bg) text-(--white) md:hidden top-0 p-3 box-border transition-all fixed z-20 duration-700 flex flex-col gap-10
     ${isOpen ? "left-0 visible" : "invisible -left-200"}`}
     >
       <div className="flex justify-between h-15">
@@ -18,13 +18,13 @@ const MobileMenu = ({ navItems, isOpen, closeMenu }) => {
         </ActionBtn>
       </div>
 
-      <ul className="mt-30 px-2">
+      <ul className="mt-30 px-2 flex-1">
         {navItems.map((el, index) => (
           <MobileMenuItems key={index} item={el} onClick={closeMenu}/>
         ))}
       </ul>
 
-      <footer className="border-t border-(--white) h-20 mt-35 block pt-4">
+      <footer className="border-t border-(--white) w-[95%] mx-auto h-20 block pt-4  pb-10">
         <SocialGroupLinks/>
       </footer>
     </aside>

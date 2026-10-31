@@ -72,13 +72,13 @@ const Header = () => {
           <MenuIcon />
         </ActionBtn>
 
-        <MobileMenu
-          navItems={[...navItems, { title: t("nav.contact"), path: "/about" }]}
-          isOpen={menuIsOpen}
-          closeMenu={() => {
-            setMenuIsOpen(false);
-          }}
-        />
+      <MobileMenu
+        navItems={navItems}
+        isOpen={menuIsOpen}
+        closeMenu={() => {
+          setMenuIsOpen(false);
+        }}
+      />
 
         <div className="flex gap-2">
           <button

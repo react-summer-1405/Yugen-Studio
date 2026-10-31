@@ -11,7 +11,7 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useTranslation } from "react-i18next";
 
@@ -23,8 +23,11 @@ const CoursePage = () => {
     resetPageScroll();
   }, []);
 
+  const view = get('view')
+  const rowsOfPage = (view=='list') ? 4 : 9
+
   const filter = {
-    rowsOfPage: 9,
+    rowsOfPage: rowsOfPage,
     pageNumber: Number(get("PageNumber") || 1),
     courseLevelId: get("courseLevelId") || null,
     teacherId: get("TeacherId") || null,
@@ -32,7 +35,7 @@ const CoursePage = () => {
     costDown: get("CostDown") || null,
     costUp: get("CostUp") || null,
     startDate: get("StartDate") || null,
-    endDate: get("endDate") || null,
+    endDate: get("EndDate") || null,
     sortingCol: get("SortingCol") || null,
     SortType: get("SortType") || null,
   };
@@ -83,7 +86,7 @@ const CoursePage = () => {
         filters={<CourseFilterSection />}
         sort={<CourseSortSection />}
         paginationContainer={
-          <Pagination totalCount={courses?.totalCount} rowOfPage={9} />
+          <Pagination totalCount={courses?.totalCount} rowOfPage={rowsOfPage} />
         }
         fetchLoading={(showFetching || showFiltering) && <FetchLoading />}
       >
