@@ -60,3 +60,11 @@ export const deleteProfileImage = (value) => {
     data: formData,
   });
 };
+
+export const getNotificationAlerts = () => {
+  return apiClient.get("/v2/notification/alert/mineAll");
+};
+
+export const seeNotificationAlert = (id) => {
+  return apiClient.patch(`/v2/notification/alert/see/${id}`);
+};
