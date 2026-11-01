@@ -34,7 +34,7 @@ const SearchInput = () => {
     }
   }, [debouncedValue, open]);
 
-  const isValueEmpthy = inputValue.trim();
+  const isValueEmpty = inputValue.trim();
 
   useEffect(() => {
     set({ key: "Query", value: debouncedValue });
@@ -85,14 +85,14 @@ const SearchInput = () => {
           onCloseAutoFocus={(e) => e.preventDefault()}
           className="z-50 w-(--radix-popover-trigger-width) rounded-3xl border border-(--gray-400) bg-(--page-bg) p-5 shadow-xl outline-none"
         >
-          {isValueEmpthy && (
+          {isValueEmpty && (
             <h3>
               <span className="bold text-lg">نتایج برای : </span>
               <span>«{inputValue}»</span>
             </h3>
           )}
 
-          {!isValueEmpthy && (
+          {!isValueEmpty && (
             <div className="flex gap-2 items-center">
               <h4 className="bold text-lg whitespace-nowrap">پیشنهاد ما : </h4>
               <div className="flex gap-3 items-center flex-wrap">
@@ -119,7 +119,7 @@ const SearchInput = () => {
             </div>
           )}
 
-          {isValueEmpthy && <SearchResults />}
+          {isValueEmpty && <SearchResults />}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
