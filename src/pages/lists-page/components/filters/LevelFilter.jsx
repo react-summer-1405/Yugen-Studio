@@ -6,7 +6,7 @@ import { getAllCourseLevel } from "../../../../core/services/courses/course.serv
 import { createSelectOptions } from "../../../../utils/createSelectOptions";
 import { useTranslation } from "react-i18next";
 
-const LevelFiter = () => {
+const LevelFilter = () => {
   const { t } = useTranslation("common");
 
   const { data: level = [] } = useQuery({
@@ -37,4 +37,4 @@ const LevelFiter = () => {
     </FiltersContainer>
   );
 };
-export default LevelFiter;
+export default LevelFilter;

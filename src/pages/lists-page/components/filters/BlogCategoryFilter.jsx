@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createSelectOptions } from "../../../../utils/createSelectOptions";
 import { useTranslation } from "react-i18next";
 
-const CategoryFilter = () => {
+const BlogCategoryFilter = () => {
   const { t } = useTranslation("common");
   const { data: category = [] } = useQuery({
     queryKey: ["category", "blogs", "all"],
@@ -36,4 +36,4 @@ const CategoryFilter = () => {
     </FiltersContainer>
   );
 };
-export default CategoryFilter;
+export default BlogCategoryFilter;

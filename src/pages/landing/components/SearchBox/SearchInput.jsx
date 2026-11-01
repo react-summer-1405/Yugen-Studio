@@ -19,7 +19,7 @@ const Recommendation = ({ text, setFn }) => {
 
 const SearchInput = () => {
   const anchorRef = useRef(null);
-  const { set, get } = useFilterParams();
+  const { set, get, setMany } = useFilterParams();
   const variant = get("Variant") || "course";
 
   const [open, setOpen] = useState(false);
@@ -28,8 +28,10 @@ const SearchInput = () => {
 
   useEffect(() => {
     if (!open) {
-      set({ key: "Variant", value: null });
-      set({ key: "Query", value: null });
+      setMany([
+        { key: "Variant", value: null },
+        { key: "Query", value: null },
+      ]);
       setInputValue("");
     }
   }, [debouncedValue, open]);
@@ -47,10 +49,16 @@ const SearchInput = () => {
           ref={anchorRef}
           className="h-18 w-full flex items-center rounded-3xl border-2 border-(--gray-400) bg-(--page-bg) px-1 transition-all focus-within:border-(--main-blue) relative"
         >
-          <div className="flex absolute bottom-20">
+          <div
+            className={`absolute bottom-20 flex transition-all ${
+              open
+                ? "pointer-events-auto invisible-y-0 opacity-100"
+                : "pointer-events-none translate-y-2 opacity-0"
+            }`}
+          >
             <SearchTypeTabs />
           </div>
-          
+
           <input
             type="text"
             value={inputValue}

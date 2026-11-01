@@ -11,6 +11,10 @@ export const useFilterParams = () => {
     "EndDate",
     "TeacherId",
     'NewsCategoryId',
+    'ListTech',
+    'CourseTypeId',
+    'TechCount',
+    
   ];
 
   const get = (key) => searchParams.get(key) ?? "";

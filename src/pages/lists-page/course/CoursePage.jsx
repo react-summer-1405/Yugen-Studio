@@ -11,7 +11,7 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import Pagination from "../../../common/components/pagination/Pagination";
 import { resetPageScroll } from "../../../utils/resetPageScroll";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useTranslation } from "react-i18next";
 
@@ -30,6 +30,7 @@ const CoursePage = () => {
     rowsOfPage: rowsOfPage,
     pageNumber: Number(get("PageNumber") || 1),
     courseLevelId: get("courseLevelId") || null,
+    listTech: get("ListTech") || null,
     teacherId: get("TeacherId") || null,
     query: get("Query") || null,
     costDown: get("CostDown") || null,

@@ -30,6 +30,7 @@ export const getCoursesWithPagination = ({
   rowsOfPage = null,
   pageNumber = null,
   courseLevelId = null,
+  listTech = null,
   teacherId = null,
   query = null,
   costDown = null,
@@ -44,6 +45,7 @@ export const getCoursesWithPagination = ({
       RowsOfPage: rowsOfPage,
       PageNumber: pageNumber,
       courseLevelId: courseLevelId,
+      ListTech: listTech,
       TeacherId: teacherId,
       Query: query,
       CostDown: costDown,
@@ -152,4 +154,8 @@ export const getMyCoursesReserve = () => {
 
 export const getMyFavoriteCourses = () => {
   return apiClient.get("/SharePanel/GetMyFavoriteCourses");
+};
+
+export const getTechnologies = () => {
+  return apiClient.get("/Home/GetTechnologies");
 };
