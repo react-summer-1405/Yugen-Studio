@@ -10,7 +10,7 @@ const CourseListCard = ({
   title,
   teacherName,
   cost,
-  imageAddress,
+  // imageAddress,
   courseId,
   addClassArticle = "",
   statusName,

@@ -1,23 +1,26 @@
 import ActionBtn from "./ActionBtn";
 import Moon from "../../common/svg/moon.svg?react";
 import Sun from "../../common/svg/sun.svg?react";
-import { useState } from "react";
-// import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const DarkModeBtn = () => {
   const [isDarkMode, setIsDarkMode] = useState(
-    document.documentElement.classList.contains("dark"),
+    () => localStorage.getItem("mode") === "dark",
   );
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+    localStorage.setItem("mode", isDarkMode ? "dark" : "light");
+  }, [isDarkMode]);
+
   const toggleDarkMode = () => {
-    document.documentElement.classList.toggle("dark");
-    setIsDarkMode(!isDarkMode);
+    setIsDarkMode((prev) => !prev);
   };
 
   return (
     <ActionBtn
       onClick={toggleDarkMode}
-      addClass={"bg-(--action-bg) flex items-center justify-center"}
+      addClass="bg-(--action-bg) flex items-center justify-center"
     >
       {isDarkMode ? (
         <Sun className="size-8 text-(--action-icon)" />
@@ -27,4 +30,5 @@ const DarkModeBtn = () => {
     </ActionBtn>
   );
 };
+
 export default DarkModeBtn;

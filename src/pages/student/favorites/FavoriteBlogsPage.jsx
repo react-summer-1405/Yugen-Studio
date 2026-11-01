@@ -6,12 +6,18 @@ import ViewIcon from "../svg/viewIcon.svg?react";
 import FavoriteToolBar from "./components/FavoriteToolBar";
 import ActionBtn from "../../../common/components/ActionBtn";
 import { useFilterParams } from "../../../hook/useFilterParams";
-import { useQuery } from "@tanstack/react-query";
-import { getMyFavoriteNews } from "../../../core/services/blogs/blogs.service";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  deleteBlogFavorite,
+  getMyFavoriteNews,
+} from "../../../core/services/blogs/blogs.service";
 import { getListViewState } from "../../../utils/getListViewState";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { useTranslation } from "react-i18next";
+import { toast } from "@/components/ui/toast";
+import DangerAlert from "@/common/components/DangerAlert";
+import TrashIcon from "./svg/trashIcon.svg?react";
 
 const FavoriteBlogsPage = () => {
   const { t } = useTranslation("student");
@@ -36,6 +42,27 @@ const FavoriteBlogsPage = () => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
+  });
+
+  const queryClient = useQueryClient();
+  const { mutate, isPending } = useMutation({
+    mutationFn: deleteBlogFavorite,
+
+    onSuccess: (response) => {
+      toast.success(
+        response?.data?.message || t("dashboard.favorites.success"),
+      );
+
+      return queryClient.invalidateQueries({
+        queryKey: ["myFavoriteNews", "table", "favorite", "news"],
+      });
+    },
+
+    onError: (error) => {
+      toast.error(
+        error?.response?.data?.message || t("dashboard.favorites.error"),
+      );
+    },
   });
 
   const newsList = news?.myFavoriteNews;
@@ -101,11 +128,22 @@ const FavoriteBlogsPage = () => {
     },
     {
       id: "close",
+      accessorKey: "favoriteId",
       header: "",
-      cell: () => (
-        <ActionBtn addClass={"cursor-pointer text-center text-(--logout-red)"}>
-          ✖
-        </ActionBtn>
+      cell: (data) => (
+        <DangerAlert
+          onConfirm={() => mutate(data.getValue())}
+          title="آیا از حذف بلاگ مطمئن هستید؟"
+          desc="در صورت تایید این بلاگ از لیست علاقه‌مندی بلاگ شما حذف خواهد شد"
+          confirmText="حذف بلاگ"
+          icon={<TrashIcon />}
+        >
+          <ActionBtn
+            addClass={"cursor-pointer text-center text-(--logout-red)"}
+          >
+            ✖
+          </ActionBtn>
+        </DangerAlert>
       ),
     },
   ];
@@ -124,7 +162,13 @@ const FavoriteBlogsPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList && <StudentTable data={newsList} columns={columns} />}
+      {showList && (
+        <StudentTable
+          data={newsList}
+          columns={columns}
+          isPlaceholderData={isPending}
+        />
+      )}
       {showEmpty && !newsList?.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );

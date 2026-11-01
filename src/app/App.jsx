@@ -1,12 +1,12 @@
 import { RouterProvider } from "react-router-dom";
 import router from "./router/router";
-import { ToastContainer } from "react-toastify";
+import Toaster from "@/components/ui/toast";
 
 const App = () => {
   return (
     <>
       <RouterProvider router={router} />
-      <ToastContainer />
+      <Toaster position="top-right" />
     </>
   );
 };

@@ -15,10 +15,12 @@ import { getListViewState } from "../../../utils/getListViewState";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { dateConversion } from "../../../utils/dateConversion";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
 import { useTranslation } from "react-i18next";
+import DangerAlert from "@/common/components/DangerAlert";
+import TrashIcon from "./svg/trashIcon.svg?react";
 
 const FavoriteCoursesPage = () => {
   const { t, i18n } = useTranslation("student");
@@ -62,7 +64,7 @@ const FavoriteCoursesPage = () => {
 
     onSuccess: (response) => {
       toast.success(
-        response?.data?.message || t("dashboard.favorites.success")
+        response?.data?.message || t("dashboard.favorites.success"),
       );
 
       return queryClient.invalidateQueries({
@@ -72,7 +74,7 @@ const FavoriteCoursesPage = () => {
 
     onError: (error) => {
       toast.error(
-        error?.response?.data?.message || t("dashboard.favorites.error")
+        error?.response?.data?.message || t("dashboard.favorites.error"),
       );
     },
   });
@@ -87,7 +89,7 @@ const FavoriteCoursesPage = () => {
       endDateUrl: filter.endDate,
       startObject: el.course.startTime,
       endObject: el.course.endTime,
-    })
+    }),
   );
 
   const paginationItemsList = getPageItems({
@@ -164,12 +166,20 @@ const FavoriteCoursesPage = () => {
       accessorKey: "favoriteId",
       header: "",
       cell: (data) => (
-        <ActionBtn
-          onClick={() => mutate(data.getValue())}
-          addClass={"cursor-pointer text-center text-(--logout-red)"}
+        <DangerAlert
+          onConfirm={() => mutate(data.getValue())}
+          title="آیا از حذف دوره مطمئن هستید؟"
+          desc="در صورت تایید این دوره از لیست علاقه‌مندی دوره شما حذف خواهد شد"
+          confirmText="حذف دوره"
+          icon={<TrashIcon />}
         >
-          ✖
-        </ActionBtn>
+          <ActionBtn
+            addClass={"cursor-pointer text-center text-(--logout-red)"}
+            onClick={()=> console.log(data.getValue())}
+          >
+            ✖
+          </ActionBtn>
+        </DangerAlert>
       ),
     },
   ];

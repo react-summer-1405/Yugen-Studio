@@ -7,7 +7,7 @@ import {
   getUserDetails,
   updateUserLinks,
 } from "../../../../../core/services/user/user.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
 
 const validationSchema = Yup.object({

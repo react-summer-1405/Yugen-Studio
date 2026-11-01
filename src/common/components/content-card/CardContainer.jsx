@@ -11,7 +11,7 @@ const CardContainer = ({
   return (
     <article
       dir="rtl"
-      className={`relative transition-all ${articleWidth}`}
+      className={`relative transition-all cursor-pointer ${articleWidth}`}
       onClick={() => navigateToPath(`/${path}/details/${pathId}`)}
     >
       {children}

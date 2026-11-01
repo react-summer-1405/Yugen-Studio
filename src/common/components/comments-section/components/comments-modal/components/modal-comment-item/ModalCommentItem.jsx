@@ -58,7 +58,7 @@ const ModalCommentItem = ({
         )}
         {!isReply &&
           (isRepliesPending ? (
-            <div className="mt-3 h-10 w-36 animate-pulse rounded-full bg-(--skeleton-bg)" />
+            <div className="mx-3 h-6 w-40 animate-pulse rounded-3xl self-center bg-(--skeleton-bg)" />
           ) : isRepliesError ? (
             <button
               type="button"
@@ -72,7 +72,7 @@ const ModalCommentItem = ({
             <button
               type="button"
               onClick={() => setShowReplies((prev) => !prev)}
-              className="flex w-fit items-center gap-2 underline underline-offset-6 px-4 truncate py-2 text-(--text-primary) hover:text-(--main-blue) transition-colors cursor-pointer"
+              className="flex w-fit items-center gap-2 underline underline-offset-6 px-3 truncate py-2 text-(--text-primary) hover:text-(--main-blue) transition-colors cursor-pointer"
             >
               {showReplies
                 ? "مخفی کردن جواب‌ها"

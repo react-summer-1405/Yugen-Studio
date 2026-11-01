@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { dateConversion } from "../../../../utils/dateConversion";
 import Peppe from "../../../svg/peppe.svg?react";
 import CommentReactions from "./CommentReactions";
 
 const CommentCard = ({ comment, addClass }) => {
   const commentUserName = comment.author ?? comment.userFullName;
+  const [imageStatus, setImageStatus] = useState("loading");
 
   return (
     <article
@@ -18,7 +20,22 @@ const CommentCard = ({ comment, addClass }) => {
       </div>
       <div className="flex justify-between">
         <div className="flex items-center gap-2 w-3/4">
-          <Peppe className="overflow-hidden rounded-full size-10 shrink-0" />
+          {!comment.pictureAddress || imageStatus === "error" ? (
+            <Peppe className="overflow-hidden rounded-full size-10 shrink-0" />
+          ) : (
+            imageStatus === "loading" && (
+              <div className="size-10 rounded-full animate-pulse bg-(--skeleton-bg)"></div>
+            )
+          )}
+          {comment.pictureAddress && (
+            <img
+              src={comment.pictureAddress}
+              onError={() => setImageStatus("error")}
+              onLoad={() => setImageStatus("success")}
+              alt="تصویر کاربر"
+              className={`size-10 rounded-full object-cover ${imageStatus !== "success" ? "hidden" : ""}`}
+            />
+          )}
           <div className="flex flex-col gap-1">
             <span className="text-sm bold truncate">
               {commentUserName == "null null"

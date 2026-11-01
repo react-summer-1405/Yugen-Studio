@@ -1,3 +1,6 @@
+import { motion } from "motion/react";
+import { scrollReveal } from "../utils/scrollReveal";
+
 const Container = ({
   children,
   addClass = "",
@@ -5,7 +8,11 @@ const Container = ({
   as: Tag = "div",
 }) => {
   return (
-    <Tag className={`w-[95%] mx-auto ${maxWidth} ${addClass}`}>{children}</Tag>
+    <motion.div {...scrollReveal}>
+      <Tag className={`w-[95%] mx-auto ${maxWidth} ${addClass}`}>
+        {children}
+      </Tag>
+    </motion.div>
   );
 };
 

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import HeaderActions from "../../common/components/header-actions/HeaderActions";
-import Pepe from "../../common/svg/peppe.svg?react";
+import Peppe from "../../common/svg/peppe.svg?react";
 import MobileModeSideNav from "./components/MobileModeSideNav";
 import { useQuery } from "@tanstack/react-query";
 import { getUserDetails } from "../../core/services/user/user.service";
@@ -35,12 +35,13 @@ const StudentHeader = () => {
         <div className="size-10 rounded-full bg-(--action-bg) overflow-hidden">
           <img
             src={
-              // data?.currentPictureAddress ||
+              data?.currentPictureAddress ||
               "http://fe-api.hexorix.net/files/formFile-1786226394728.jpg"
             }
             alt="profile"
             className="w-full h-full object-cover"
           />
+          {/* <Peppe /> */}
         </div>
         <div className="flex flex-col">
           <span className="truncate max-w-40 xl:max-w-60">

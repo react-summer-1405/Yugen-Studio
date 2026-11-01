@@ -5,7 +5,7 @@ import Smeed from "../../../../../assets/image/profile/Smeed.jpg";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addProfileImage } from "../../../../../core/services/user/user.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { getListViewState } from "../../../../../utils/getListViewState";
 import FetchLoading from "../../../../../common/components/FetchLoading";
 import ProfileItems from "./ProfileItems";
@@ -52,7 +52,7 @@ const ProfilePhotos = () => {
 
   console.log(
     "Images:",
-    data?.userImage?.map((image) => image.puctureAddress)
+    data?.userImage?.map((image) => image.puctureAddress),
   );
 
   return (

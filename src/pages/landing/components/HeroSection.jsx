@@ -1,4 +1,3 @@
-import React from "react";
 import Container from "../../../components/Container";
 import { Link } from "react-router-dom";
 import HeroSectionsMainText from "../../../common/components/HeroSectionsMainText";

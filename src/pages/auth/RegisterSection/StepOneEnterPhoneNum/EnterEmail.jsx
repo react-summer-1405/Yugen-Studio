@@ -13,7 +13,7 @@ import { StepContext } from "../../context/StepContext";
 import { RegisterContext } from "../context/RegisterContext";
 import { useMutation } from "@tanstack/react-query";
 import { sendVerifyMessage } from "../../../../core/services/auth/auth.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 
 const validationSchema = Yup.object({
   gmail: Yup.string()
