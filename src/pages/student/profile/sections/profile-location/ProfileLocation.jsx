@@ -6,7 +6,7 @@ import {
   getUserDetails,
   updateUserLocation,
 } from "../../../../../core/services/user/user.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { data } from "react-router-dom";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
 
@@ -55,9 +55,7 @@ const ProfileLocation = () => {
         <h2 className="bold text-(--main-blue)">
           داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید
         </h2>
-        <button
-        onClick={()=>{}}
-        >لوکیشن من</button>
+        <button onClick={() => {}}>لوکیشن من</button>
       </div>
 
       <div className="aspect-2/1 min-h-64 w-full mx-auto overflow-hidden rounded-2xl">

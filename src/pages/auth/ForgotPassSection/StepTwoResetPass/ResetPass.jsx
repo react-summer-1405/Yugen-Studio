@@ -7,7 +7,7 @@ import PasswordFormField from "../../../../common/components/form-fields/Passwor
 import { useNavigate, useParams } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { resetPassword } from "../../../../core/services/auth/auth.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { useContext } from "react";
 import { ForgotPassContext } from "../context/ForgotPassContext";
 

@@ -15,7 +15,7 @@ import { getListViewState } from "../../../utils/getListViewState";
 import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { dateConversion } from "../../../utils/dateConversion";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
 import { useTranslation } from "react-i18next";
@@ -62,7 +62,7 @@ const FavoriteCoursesPage = () => {
 
     onSuccess: (response) => {
       toast.success(
-        response?.data?.message || t("dashboard.favorites.success")
+        response?.data?.message || t("dashboard.favorites.success"),
       );
 
       return queryClient.invalidateQueries({
@@ -72,7 +72,7 @@ const FavoriteCoursesPage = () => {
 
     onError: (error) => {
       toast.error(
-        error?.response?.data?.message || t("dashboard.favorites.error")
+        error?.response?.data?.message || t("dashboard.favorites.error"),
       );
     },
   });
@@ -87,7 +87,7 @@ const FavoriteCoursesPage = () => {
       endDateUrl: filter.endDate,
       startObject: el.course.startTime,
       endObject: el.course.endTime,
-    })
+    }),
   );
 
   const paginationItemsList = getPageItems({

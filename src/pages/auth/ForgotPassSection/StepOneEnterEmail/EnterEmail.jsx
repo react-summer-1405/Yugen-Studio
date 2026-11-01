@@ -9,7 +9,7 @@ import ArrowLeft from "../../svg/arrowLeft.svg?react";
 import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { sendForgotPassMessage } from "../../../../core/services/auth/auth.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 
 const validationSchema = Yup.object({
   email: Yup.string()

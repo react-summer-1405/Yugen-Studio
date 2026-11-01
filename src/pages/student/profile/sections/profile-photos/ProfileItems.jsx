@@ -5,7 +5,7 @@ import {
   deleteProfileImage,
   selectProfileImage,
 } from "../../../../../core/services/user/user.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import Select from "../../../svg/select-img.svg?react";
 
 const ProfileItems = ({ src, isSelect = false, imageId }) => {

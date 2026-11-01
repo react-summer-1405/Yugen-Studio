@@ -13,7 +13,7 @@ import { useContext, useEffect } from "react";
 import { StepContext } from "../../context/StepContext";
 import { useMutation } from "@tanstack/react-query";
 import { loginUser } from "../../../../core/services/auth/auth.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { useDispatch } from "react-redux";
 import { setToken, setUserId } from "../../../../core/store/slices/authSlice";
 import { removeItemFromStorages } from "../../../../utils/removeItemFromStorages";

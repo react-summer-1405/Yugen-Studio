@@ -5,7 +5,7 @@ import CloseIcon from "../../../../../../svg/cross.svg?react";
 import * as Yup from "yup";
 import { useContext } from "react";
 import { CommentsContext } from "../../../../context/CommentsContext";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 
 const commentValidationSchema = Yup.object({
   commentTitle: Yup.string()
@@ -57,7 +57,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       toast.success(
         `${
           isReply ? "جواب" : "نظر"
-        } شما ثبت شد و پس از تایید نمایش داده می‌شود.`
+        } شما ثبت شد و پس از تایید نمایش داده می‌شود.`,
       );
 
       onOpenChange(false);

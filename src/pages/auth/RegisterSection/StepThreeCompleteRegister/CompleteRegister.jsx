@@ -10,7 +10,7 @@ import { useContext } from "react";
 import { RegisterContext } from "../context/RegisterContext";
 import { useMutation } from "@tanstack/react-query";
 import { registerUser } from "../../../../core/services/auth/auth.service";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 
 const validationSchema = Yup.object({
   phoneNumber: Yup.string().required("وارد کردن شماره همراه الزامی است"),

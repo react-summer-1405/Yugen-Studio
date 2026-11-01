@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import AddCommentBtn from "./components/AddCommentBtn";
 import CommentCard from "./components/CommentCard";
 import NoCommentsFoundCard from "./components/NoCommentsFoundCard";
@@ -37,7 +37,7 @@ const CommentsSection = ({
     gcTime: 1000 * 60 * 10,
   });
 
-console.log(comments)
+  console.log(comments);
 
   const { mutateAsync: submitComment, isPending: isSubmittingComment } =
     useMutation({

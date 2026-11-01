@@ -8,7 +8,7 @@ import Library from "./svg/library.svg?react";
 import UserSquare from "./svg/user-square.svg?react";
 import MoneySend from "./svg/money-send.svg?react";
 import Logout from "./svg/logout.svg?react";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { removeItemFromStorages } from "../../utils/removeItemFromStorages";
 import { useDispatch } from "react-redux";
 import { logout } from "../../core/store/slices/authSlice";

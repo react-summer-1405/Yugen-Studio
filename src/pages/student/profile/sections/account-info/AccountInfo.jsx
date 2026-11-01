@@ -5,7 +5,7 @@ import * as Yup from "yup";
 import BirthDateField from "../../../../../common/components/BirthDateField";
 import { useSelector } from "react-redux";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { toast } from "react-toastify";
+import { toast } from "@/components/ui/toast";
 import { updateUser } from "../../../../../core/services/user/user.service";
 
 const validationSchema = Yup.object({
