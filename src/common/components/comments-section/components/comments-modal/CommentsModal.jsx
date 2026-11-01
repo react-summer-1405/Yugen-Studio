@@ -36,6 +36,7 @@ const CommentsModal = () => {
       staleTime: 5 * 60 * 1000,
     })),
   });
+console.log(replyQueries)
 
   return (
     <Modal.Root

@@ -49,7 +49,7 @@ export const addProfileImage = (value) => {
 export const selectProfileImage = (value) => {
   const formData = new FormData();
   formData.append("ImageId", value);
-  return apiClient.post("/SharePanel/SelectProfileImage");
+  return apiClient.post("/SharePanel/SelectProfileImage", formData);
 };
 
 export const deleteProfileImage = (value) => {

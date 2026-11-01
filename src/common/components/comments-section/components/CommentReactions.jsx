@@ -14,7 +14,7 @@ const CommentReactions = ({ commentInfo }) => {
   } = useContext(CommentsContext);
 
   const reactionButtonBaseStyle =
-    "flex items-center gap-1 size-fit group duration-100 cursor-pointer p-1.5 rounded-full";
+    "flex items-center gap-1 size-fit group duration-100 cursor-pointer p-1.5 rounded-full hover:scale-110";
   const reactionIconBaseStyle = "size-6 duration-100";
 
   const [isLiked, setIsLiked] = useState(

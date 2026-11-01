@@ -33,15 +33,15 @@ const StudentHeader = () => {
     <header className="px-6 py-2 text-(--white) grid-cols-2 grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
       <div className="flex items-center gap-3">
         <div className="size-10 rounded-full bg-(--action-bg) overflow-hidden">
-          {/* <img
+          <img
             src={
-              // data?.currentPictureAddress ||
+              data?.currentPictureAddress ||
               "http://fe-api.hexorix.net/files/formFile-1786226394728.jpg"
             }
             alt="profile"
             className="w-full h-full object-cover"
-          /> */}
-          <Peppe />
+          />
+          {/* <Peppe /> */}
         </div>
         <div className="flex flex-col">
           <span className="truncate max-w-40 xl:max-w-60">
