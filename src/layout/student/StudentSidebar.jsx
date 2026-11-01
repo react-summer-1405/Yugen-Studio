@@ -15,6 +15,8 @@ import { logout } from "../../core/store/slices/authSlice";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import HomeIcon from "../../pages/auth/svg/HomeBtn.svg?react";
+import DangerAlert from "@/common/components/DangerAlert";
+import LogoutConfirmIcon from "./svg/LogoutConfirmIcon.svg?react";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -93,14 +95,18 @@ const StudentSidebar = ({ onClick }) => {
           </NavLink>
         ))}
       </nav>
-
-      <button
-        onClick={handleLogout}
-        className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]"
+      <DangerAlert
+        onConfirm={handleLogout}
+        title="آیا از خروج خود مطمئن هستید؟"
+        desc="در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمی‌شود."
+        confirmText="خروج از سایت"
+        icon={<LogoutConfirmIcon />}
       >
-        <Logout className="size-5" />
-        <span>{t("sidebar.logout")}</span>
-      </button>
+        <button className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]">
+          <Logout className="size-5" />
+          <span>{t("sidebar.logout")}</span>
+        </button>
+      </DangerAlert>
     </div>
   );
 };

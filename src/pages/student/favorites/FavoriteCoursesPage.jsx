@@ -19,6 +19,8 @@ import { toast } from "@/components/ui/toast";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
 import { useTranslation } from "react-i18next";
+import DangerAlert from "@/common/components/DangerAlert";
+import TrashIcon from "./svg/trashIcon.svg?react";
 
 const FavoriteCoursesPage = () => {
   const { t, i18n } = useTranslation("student");
@@ -164,12 +166,20 @@ const FavoriteCoursesPage = () => {
       accessorKey: "favoriteId",
       header: "",
       cell: (data) => (
-        <ActionBtn
-          onClick={() => mutate(data.getValue())}
-          addClass={"cursor-pointer text-center text-(--logout-red)"}
+        <DangerAlert
+          onConfirm={() => mutate(data.getValue())}
+          title="آیا از حذف دوره مطمئن هستید؟"
+          desc="در صورت تایید این دوره از لیست علاقه‌مندی دوره شما حذف خواهد شد"
+          confirmText="حذف دوره"
+          icon={<TrashIcon />}
         >
-          ✖
-        </ActionBtn>
+          <ActionBtn
+            addClass={"cursor-pointer text-center text-(--logout-red)"}
+            onClick={()=> console.log(data.getValue())}
+          >
+            ✖
+          </ActionBtn>
+        </DangerAlert>
       ),
     },
   ];
