@@ -3,16 +3,20 @@ import { useFilterParams } from "../../../hook/useFilterParams";
 import SearchIcon from "../../svg/searchIcon.svg?react";
 import FiltersContainer from "../../../pages/lists-page/components/filters/FiltersContainer";
 import { useTranslation } from "react-i18next";
+import { useDebounce } from "@/hook/useDebounce";
 
 const SearchBoxFilter = ({ inputPlaceholder }) => {
   const { t } = useTranslation("common");
   const { set, get } = useFilterParams();
   const query = get("Query") || ''
   const [inputValue, setInputValue] = useState(query);
+  const debounceValue = useDebounce(inputValue)
   useEffect(() => {
-    setInputValue(query)
-  }, [query])
+    set({ key: "Query", value: debounceValue })
+  }, [debounceValue])
   
+
+  // useDebounce
   return (
     <FiltersContainer
       label={t("filters.search.label")}
@@ -27,10 +31,6 @@ const SearchBoxFilter = ({ inputPlaceholder }) => {
           value={inputValue}
           onChange={(e) => {
             setInputValue(e.target.value);
-          }}
-          onKeyUp={(e) => {
-            if (e.key === "Enter" || inputValue == "")
-              set({ key: "Query", value: inputValue });
           }}
           className="flex-1 h-full px-3 text-xs bg-transparent outline-none"
         />

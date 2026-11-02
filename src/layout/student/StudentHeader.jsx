@@ -67,13 +67,13 @@ const StudentHeader = () => {
       </nav>
 
       <div className="justify-self-end flex gap-2">
-        <button
+        {/* <button
           type="button"
           onClick={handleChangeLanguage}
           className="cursor-pointer bg-(--action-bg) px-4 py-2 rounded-xl"
         >
           {i18n.language === "fa" ? "EN" : "FA"}
-        </button>
+        </button> */}
         <HeaderActions addClass="flex" bellAddClass="bg-(--action-bg)" />
         <MobileModeSideNav />
       </div>

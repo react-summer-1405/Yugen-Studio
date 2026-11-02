@@ -18,9 +18,21 @@ import { useTranslation } from "react-i18next";
 import { toast } from "@/components/ui/toast";
 import DangerAlert from "@/common/components/DangerAlert";
 import TrashIcon from "./svg/trashIcon.svg?react";
+import { dateConversion } from "@/utils/dateConversion";
 
 const FavoriteBlogsPage = () => {
-  const { t } = useTranslation("student");
+  const { t, i18n } = useTranslation("student");
+  const formatDate = (value) => {
+    if (!value) return "";
+
+    return i18n.language === "fa"
+      ? dateConversion(value, "long")
+      : new Intl.DateTimeFormat("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        }).format(new Date(value));
+  };
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -77,12 +89,13 @@ const FavoriteBlogsPage = () => {
 
   const columns = [
     {
-      accessorKey: "image",
+      accessorKey: "currentImageAddressTumb",
       header: "#",
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
           <img
-            src={info.getValue()}
+            // src={info.getValue()}
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10"
             alt={info.row.original.name}
             className="size-full object-cover"
           />
@@ -90,41 +103,45 @@ const FavoriteBlogsPage = () => {
       ),
     },
     {
-      accessorKey: "name",
+      accessorKey: "title",
       header: t("dashboard.favorites.blogs.blogName"),
+      cell: (title) => <div className="max-w-70 truncate">{title.getValue()}</div>
     },
     {
-      accessorKey: "teacher",
+      accessorKey: "auther",
       header: t("dashboard.favorites.blogs.author"),
     },
     {
-      accessorKey: "startDate",
-      header: t("dashboard.courses.table.date"),
+      accessorKey: "news.insertDate",
+      header: "تاریخ انتشار",
+      cell: (date) => formatDate(date.getValue()),
     },
     {
-      accessorKey: "endDate",
-      header: t("dashboard.courses.table.endDate"),
-    },
-    {
-      accessorKey: "level",
-      header: t("dashboard.courses.table.level"),
-      cell: (info) => (
-        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
-          {info.getValue()}
-        </span>
-      ),
-    },
-    {
-      id: "actions",
-      header: "",
-      cell: ({ row }) => (
-        <Link
-          to={`/blogs/details/${row.original.id}`}
-          className="text-(--main-blue) hover:opacity-70"
+      accessorKey: "news.keyword",
+      header: "راهنما",
+      cell: (value) => (
+        <div
+          title={value.getValue()}
+          className="max-w-70 px-3 py-1 text-sm truncate h-6"
         >
-          <ViewIcon className="size-5" />
-        </Link>
+          {value.getValue()}
+        </div>
       ),
+    },
+    {
+      accessorKey: "news.id",
+      header: "",
+      cell: (id) => {
+        console.log(id.getValue());
+        return (
+          <Link
+            to={`/blogs/details/${id.getValue()}`}
+            className="text-(--main-blue) hover:opacity-70"
+          >
+            <ViewIcon className="size-5" />
+          </Link>
+        );
+      },
     },
     {
       id: "close",

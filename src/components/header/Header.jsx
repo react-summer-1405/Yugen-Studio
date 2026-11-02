@@ -81,13 +81,13 @@ const Header = () => {
       />
 
         <div className="flex gap-2">
-          <button
+          {/* <button
             type="button"
             onClick={handleChangeLanguage}
             className="cursor-pointer rounded-xl border border-(--gray-400) px-4 py-2 text-(--text-primary)"
           >
             {i18n.language === "fa" ? "EN" : "FA"}
-          </button>
+          </button> */}
           <HeaderActions />
         </div>
         <div className="pointer-events-none absolute top-full inset-x-0 h-5 bg-linear-to-b from-(--page-bg) to-transparent" />

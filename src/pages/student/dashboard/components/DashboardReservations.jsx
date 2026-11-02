@@ -20,7 +20,8 @@ const DashboardReservations = ({ percentage }) => {
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
           <img
-            src={info.getValue()}
+            // src={info.getValue()}
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10"
             alt={info.row.original.name}
             className="size-full object-cover"
           />
@@ -28,8 +29,9 @@ const DashboardReservations = ({ percentage }) => {
       ),
     },
     {
-      accessorKey: "name",
+      accessorKey: "courseName",
       header: t("dashboard.reservations.table.courseName"),
+      cell: (title) => <div className="max-w-70 truncate">{title.getValue()}</div>
     },
     {
       accessorKey: "teacher",
