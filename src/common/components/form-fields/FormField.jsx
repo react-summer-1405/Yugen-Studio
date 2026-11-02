@@ -6,7 +6,7 @@ const FormField = ({
   placeholder,
   label,
   children,
-  addClass,
+  addClass = "",
   as = "input",
   maxLength,
 }) => {
@@ -15,7 +15,7 @@ const FormField = ({
       {label && (
         <label
           htmlFor={name}
-          className="w-fit font-semibold block mb-3 text-(--text-primary)"
+          className="w-fit bold block mb-3 text-(--text-primary)"
         >
           {label}
         </label>

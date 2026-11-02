@@ -1,6 +1,8 @@
 import { Outlet } from "react-router-dom";
 import StudentHeader from "./StudentHeader";
 import StudentSidebar from "./StudentSidebar";
+import { motion } from "motion/react";
+import { scrollReveal } from "@/utils/scrollReveal";
 
 const StudentLayout = () => {
   return (
@@ -13,9 +15,9 @@ const StudentLayout = () => {
         <StudentHeader />
 
         <main className="mx-4 mb-4 flex min-h-0 min-w-0 flex-1 flex-col rounded-3xl bg-(--page-bg) p-1">
-          <div className="student-scroll flex flex-col h-full w-full min-w-0 overflow-y-auto p-4">
+          <motion.div {...scrollReveal} className="student-scroll flex flex-col h-full w-full min-w-0 overflow-y-auto p-4">
             <Outlet />
-          </div>
+          </motion.div>
         </main>
       </div>
     </div>

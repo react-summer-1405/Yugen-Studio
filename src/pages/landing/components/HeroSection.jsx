@@ -2,14 +2,20 @@ import Container from "../../../components/Container";
 import { Link } from "react-router-dom";
 import HeroSectionsMainText from "../../../common/components/HeroSectionsMainText";
 import { useTranslation } from "react-i18next";
+import StudentOne from "../svg/people/studentOne.svg?react";
+import StudentTwo from "../svg/people/studentTwo.svg?react";
+import StudentThree from "../svg/people/studentThree.svg?react";
+import TeacherOne from "../svg/people/teacherOne.svg?react";
+import TeacherTwo from "../svg/people/teacherTwo.svg?react";
+import TeacherThree from "../svg/people/teacherThree.svg?react";
 
-const HeroState = ({ number, text, addClass }) => {
+const HeroState = ({ number, text, addClass, IconOne, IconTwo, IconThree }) => {
   return (
     <div className={`flex items-center gap-1 ${addClass}`}>
-      <div className="flex -space-x-2">
-        <span className="size-8 border-2 border-(--page-bg) rounded-full bg-(--gray-400)" />
-        <span className="size-8 border-2 border-(--page-bg) rounded-full bg-(--gray-400)" />
-        <span className="size-8 border-2 border-(--page-bg) rounded-full bg-(--gray-400)" />
+      <div className="flex -space-x-2.75">
+        <IconOne className="size-8 border-2 border-(--page-bg) rounded-full" />
+        <IconTwo className="size-8 border-2 border-(--page-bg) rounded-full" />
+        <IconThree className="size-8 border-2 border-(--page-bg) rounded-full" />
       </div>
 
       <p className="text-sm whitespace-nowrap text-(--text-primary)">
@@ -38,11 +44,17 @@ const HeroSection = () => {
             number="+100"
             text={t("hero.activeStudents")}
             addClass={"ml-5 lg:ml-0"}
+            IconOne={StudentOne}
+            IconTwo={StudentTwo}
+            IconThree={StudentThree}
           />
           <HeroState
             number="+50"
             text={t("hero.topTeachers")}
             addClass={"mr-15 lg:mr-0"}
+            IconOne={TeacherOne}
+            IconTwo={TeacherTwo}
+            IconThree={TeacherThree}
           />
         </div>
 

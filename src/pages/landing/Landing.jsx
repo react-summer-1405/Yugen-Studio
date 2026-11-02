@@ -5,13 +5,13 @@ import ServicesSection from "./components/ServicesSection";
 import PopularCourses from "./components/PopularCourses";
 import PopularBlogs from "./components/PopularBlogs";
 import TeachersSection from "./components/TeachersSection";
-import SearchBox from "./components/SearchBox/SearchBox";
+// import SearchBox from "./components/SearchBox/SearchBox";
 
 const Landing = () => {
   return (
     <main>
       <HeroSection />
-      <SearchBox/>
+      {/* <SearchBox/> */}
       <LearningPathSection />
       <GoalsSection />
       <ServicesSection />

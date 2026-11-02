@@ -4,9 +4,13 @@ import NotificationContainer from "./NotificationContainer";
 import NotificationSkeleton from "./NotificationSkeleton";
 import FetchLoading from "../FetchLoading";
 
-const NotificationContent = ({ newNotifications, setOpen, itemsStatus }) => {
+const NotificationContent = ({
+  newNotifications,
+  unSeenNotifications,
+  setOpen,
+  itemsStatus,
+}) => {
   const { set, get } = useFilterParams();
-  const unSeenNotifications = newNotifications?.filter((el) => !el.seen);
   const show = get("NotificationFilter") || "all";
   const dateList = createNotifListByDate(newNotifications).sort(
     (a, b) => new Date(b) - new Date(a),
@@ -39,13 +43,13 @@ const NotificationContent = ({ newNotifications, setOpen, itemsStatus }) => {
         <div className="w-fit mt-7 flex items-center gap-1 rounded-full bg-(--filter-inputs) p-1">
           <button
             onClick={() => set({ key: "NotificationFilter", value: "all" })}
-            className={`rounded-full px-4 py-2 text-xs ${show === "all" && "bg-(--main-blue) text-(--white)"}`}
+            className={`rounded-full px-4 py-2 text-xs cursor-pointer ${show === "all" && "bg-(--main-blue) text-(--white)"}`}
           >
             همه ({newNotifications?.length})
           </button>
           <button
             onClick={() => set({ key: "NotificationFilter", value: "unread" })}
-            className={`rounded-full px-3 py-2 text-xs ${show === "unread" && "bg-(--main-blue) text-(--white)"}`}
+            className={`rounded-full px-3 py-2 text-xs cursor-pointer ${show === "unread" && "bg-(--main-blue) text-(--white)"}`}
           >
             خوانده‌نشده ({unSeenNotifications?.length})
           </button>

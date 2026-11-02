@@ -50,7 +50,7 @@ const SearchInput = () => {
           className="h-18 w-full flex items-center rounded-3xl border-2 border-(--gray-400) bg-(--page-bg) px-1 transition-all focus-within:border-(--main-blue) relative"
         >
           <div
-            className={`absolute bottom-20 flex transition-all ${
+            className={`absolute bottom-20 flex transition-all duration-200 ${
               open
                 ? "pointer-events-auto invisible-y-0 opacity-100"
                 : "pointer-events-none translate-y-2 opacity-0"
@@ -72,7 +72,6 @@ const SearchInput = () => {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="نمایش نتایج جستجو"
             className="flex size-15 shrink-0 cursor-pointer items-center justify-center rounded-3xl bg-(--main-blue)"
           >
             <SearchIcon className="size-1/2 text-(--white)" />
@@ -84,6 +83,7 @@ const SearchInput = () => {
         <Popover.Content
           align="center"
           sideOffset={8}
+          avoidCollisions={false}
           onInteractOutside={(e) => {
             if (anchorRef.current?.contains(e.target)) {
               e.preventDefault();
@@ -91,7 +91,7 @@ const SearchInput = () => {
           }}
           onOpenAutoFocus={(e) => e.preventDefault()}
           onCloseAutoFocus={(e) => e.preventDefault()}
-          className="z-50 w-(--radix-popover-trigger-width) rounded-3xl border border-(--gray-400) bg-(--page-bg) p-5 shadow-xl outline-none"
+          className={`z-50 w-(--radix-popover-trigger-width) rounded-3xl border border-(--gray-400) bg-(--page-bg) p-5 shadow-xl outline-none search-box`}
         >
           {isValueEmpty && (
             <h3>

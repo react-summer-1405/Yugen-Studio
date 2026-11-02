@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -23,6 +23,8 @@ const MapClickHandler = ({ setPosition }) => {
 const ProfileLocation = () => {
   const [position, setPosition] = useState([36.5633, 53.0601]);
   const [hasSelectedLocation, setHasSelectedLocation] = useState(false);
+  const mapRef = useRef(null);
+  const [isLocating, setIsLocating] = useState(false);
 
   const { data } = useUserDetails();
 
@@ -49,17 +51,61 @@ const ProfileLocation = () => {
     setHasSelectedLocation(true);
   };
 
+  const handleGetMyLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error("خطا در دریافت موقعیت مکانی");
+      return;
+    }
+    setIsLocating(true);
+
+    navigator.geolocation.getCurrentPosition(
+      (location) => {
+        const { latitude, longitude } = location.coords;
+        const newPosition = [latitude, longitude];
+        handleLocationChange(newPosition);
+        mapRef.current?.flyTo(newPosition, 16);
+        setIsLocating(false);
+      },
+
+      (error) => {
+        setIsLocating(false);
+        if (error.code === 1) {
+          toast.error("لطفاً دسترسی به موقعیت مکانی را فعال کنید");
+        } else {
+          toast.error("خطا در دریافت موقعیت مکانی");
+        }
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0,
+      },
+    );
+  };
+
   return (
-    <section className="w-full min-w-0 flex  flex-col gap-3">
+    <section className="w-full min-w-0 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <h2 className="bold text-(--main-blue)">
           داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید
         </h2>
-        <button onClick={() => {}}>لوکیشن من</button>
+        <button
+          type="button"
+          onClick={handleGetMyLocation}
+          disabled={isLocating}
+          className="rounded-xl bg-(--main-blue) px-4 py-2 text-sm text-white cursor-pointer disabled:opacity-50"
+        >
+          {isLocating ? "در حال پیدا کردن..." : "لوکیشن من"}
+        </button>
       </div>
 
       <div className="aspect-2/1 min-h-64 w-full mx-auto overflow-hidden rounded-2xl">
-        <MapContainer center={position} zoom={13} className="size-full">
+        <MapContainer
+          ref={mapRef}
+          center={position}
+          zoom={13}
+          className="size-full"
+        >
           <TileLayer
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

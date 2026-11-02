@@ -11,8 +11,8 @@ const MobileHeader = () => {
         <BahrLogo className="h-12" />
       </Link>
       <div className="flex gap-2">
-        <DarkModeBtn />
         <AuthNavLink text="صفحه اصلی" path="/" icon={HomeBtn} />
+        <DarkModeBtn />
       </div>
     </div>
   );
