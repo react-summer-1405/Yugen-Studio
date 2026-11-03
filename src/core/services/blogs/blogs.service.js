@@ -53,6 +53,12 @@ export const deleteBlogFavorite = (deleteEntityId) => {
   });
 };
 
+export const setBlogRating = ({ ContentId, RateNumber }) => {
+  return apiClient.post("/News/NewsRate", null, {
+    params: { NewsId: ContentId, RateNumber },
+  });
+};
+
 export const getNewsWithPagination = ({
   pageNumber,
   rowsOfPage,

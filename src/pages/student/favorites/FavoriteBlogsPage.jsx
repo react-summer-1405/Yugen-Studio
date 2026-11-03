@@ -105,7 +105,9 @@ const FavoriteBlogsPage = () => {
     {
       accessorKey: "title",
       header: t("dashboard.favorites.blogs.blogName"),
-      cell: (title) => <div className="max-w-70 truncate">{title.getValue()}</div>
+      cell: (title) => (
+        <div className="max-w-70 truncate">{title.getValue()}</div>
+      ),
     },
     {
       accessorKey: "auther",
@@ -131,17 +133,14 @@ const FavoriteBlogsPage = () => {
     {
       accessorKey: "news.id",
       header: "",
-      cell: (id) => {
-        console.log(id.getValue());
-        return (
-          <Link
-            to={`/blogs/details/${id.getValue()}`}
-            className="text-(--main-blue) hover:opacity-70"
-          >
-            <ViewIcon className="size-5" />
-          </Link>
-        );
-      },
+      cell: (id) => (
+        <Link
+          to={`/blogs/details/${id.getValue()}`}
+          className="text-(--main-blue) hover:opacity-70"
+        >
+          <ViewIcon className="size-5" />
+        </Link>
+      ),
     },
     {
       id: "close",

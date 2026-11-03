@@ -20,14 +20,14 @@ const CalendarBoxFilter = () => {
   const [dateRange, setDateRange] = useState(() =>
     startDate && endDate
       ? { from: new Date(startDate), to: new Date(endDate) }
-      : undefined
+      : undefined,
   );
 
   useEffect(() => {
     setDateRange(
       startDate && endDate
         ? { from: new Date(startDate), to: new Date(endDate) }
-        : undefined
+        : undefined,
     );
   }, [startDate, endDate]);
 
@@ -68,10 +68,9 @@ const CalendarBoxFilter = () => {
         setIsOpen((prev) => !prev);
       }}
     >
-      <Popover.Trigger className="w-full px-3 py-4 text-xs rounded-2xl bg-(--filter-inputs) cursor-pointer">
+      <Popover.Trigger className="w-full px-3 py-4 text-sm rounded-2xl bg-(--filter-inputs) cursor-pointer">
         {selectedDate}
       </Popover.Trigger>
-
       <Popover.Portal>
         <Popover.Content
           sideOffset={5}
@@ -80,7 +79,7 @@ const CalendarBoxFilter = () => {
         >
           {isPersian ? (
             <PersianDayPicker
-              className="calendar-picker"
+              className="calendar-picker flex flex-col justify-between min-h-93"
               mode="range"
               locale={faIR}
               dir="rtl"
@@ -115,12 +114,12 @@ const CalendarBoxFilter = () => {
             />
           )}
 
-          <div className="flex items-center  gap-2 mt-4">
+          <div className="flex items-center gap-2 mt-4">
             <button
               type="button"
               onClick={handleApply}
               disabled={!dateRange?.from || !dateRange?.to}
-              className="flex-1 py-3 rounded-xl bg-(--main-blue) text-xs text-(--white) cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="flex-1 py-3 rounded-xl bg-(--main-blue) text-sm sm:text-xs text-(--white) cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {t("filters.calendar.apply")}
             </button>
@@ -128,7 +127,7 @@ const CalendarBoxFilter = () => {
             <button
               type="button"
               onClick={handleClear}
-              className="flex-1 py-3 rounded-xl border text-xs border-(--gray-400) text-(--text-primary) cursor-pointer"
+              className="flex-1 py-3 rounded-xl border text-sm sm:text-xs border-(--gray-400) text-(--text-primary) cursor-pointer"
             >
               {t("filters.calendar.clear")}
             </button>

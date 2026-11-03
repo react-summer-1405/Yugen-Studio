@@ -3,8 +3,7 @@ import CardImage from "../../CardImage";
 import CardTitle from "../../CardTitle";
 import { useTranslation } from "react-i18next";
 import LikeIcon from "../../../../../common/svg/thumbsUp.svg?react";
-import StarIcon from '../../../../../pages/details-page/svg/star.svg?react'
-
+import StarIcon from "../../../../../pages/details-page/svg/star.svg?react";
 
 const CourseListCard = ({
   title,
@@ -49,8 +48,11 @@ const CourseListCard = ({
           <div className="flex items-center justify-between gap-3">
             <CardTitle title={title} />
 
-            <span className={`shrink-0 text-sm flex gap-2 ${i18n.language == "fa" ? '' : 'items-center'}`}>
-              <StarIcon className='size-4 text-yellow-500'/> {courseRate.avg.toFixed(1)}
+            <span
+              className={`shrink-0 text-sm flex gap-2 ${i18n.language == "fa" ? "" : "items-center"}`}
+            >
+              <StarIcon className="size-4 text-yellow-500" />{" "}
+              {courseRate.avg.toFixed(1)}
             </span>
           </div>
 
@@ -60,17 +62,17 @@ const CourseListCard = ({
 
           <div className="flex flex-col gap-2 text-sm text-(--text-secondary)">
             <div>
-              <span className="bold text-(--text-primary)">مدرس:</span>
+              <span className="bold text-(--text-primary)">مدرس: </span>
               {teacherName}
             </div>
 
             <div>
-              <span className="bold text-(--text-primary)">تعداد دانشجو :</span>
+              <span className="bold text-(--text-primary)">تعداد دانشجو: </span>
               {currentRegistrants ?? 0}
             </div>
 
             <div>
-              <span className="bold text-(--text-primary)"> تاریخ شروع:</span>
+              <span className="bold text-(--text-primary)"> تاریخ شروع: </span>
               {new Date(startTime).toLocaleDateString(lang)}
             </div>
           </div>
@@ -98,4 +100,3 @@ const CourseListCard = ({
 };
 
 export default CourseListCard;
-

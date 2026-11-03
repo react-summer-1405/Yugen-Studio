@@ -27,7 +27,7 @@ const ModalCommentItem = ({
       <CommentUserDetails userInfo={comment} />
       <h3 className="mt-4 text-lg font-bold ">{comment.title}</h3>
       <p className="mt-2 leading text-(--text-primary)">{comment.describe}</p>
-      <div className="flex flex-wrap items-start gap-2 mt-2">
+      <div className="flex flex-wrap items-start gap-2 mt-2 mx-1">
         <CommentReactions commentInfo={comment} />
         {!isReply && (
           <>

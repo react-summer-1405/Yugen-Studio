@@ -22,7 +22,6 @@ const ResetPass = () => {
   const navigateTo = useNavigate();
   const { VerifyId } = useParams();
   const { userData } = useContext(ForgotPassContext);
-  console.log(VerifyId);
   const { mutate, isPending } = useMutation({
     mutationFn: resetPassword,
     onSuccess: (response) => {

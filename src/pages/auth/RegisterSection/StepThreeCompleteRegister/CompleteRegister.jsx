@@ -13,7 +13,9 @@ import { registerUser } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
 
 const validationSchema = Yup.object({
-  phoneNumber: Yup.string().required("وارد کردن شماره همراه الزامی است"),
+  phoneNumber: Yup.string()
+    .required("شماره همراه خود را وارد کنید")
+    .matches(/^09\d{9}$/, "شماره همراه معتبر نیست"),
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
 
@@ -24,14 +26,12 @@ const CompleteRegister = () => {
 
   const { mutate, isPending } = useMutation({
     mutationFn: registerUser,
-    onSuccess: (response) => {
+    onSuccess: () => {
       navigateTo("/auth/login");
-      toast.success(response.data?.message ?? "اکانت شما با موفقیت ساخته شد");
+      toast.success("اکانت شما با موفقیت ساخته شد");
     },
-    onError: (error) => {
-      toast.error(
-        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
-      );
+    onError: () => {
+      toast.error("خطایی رخ داد، لطفا دوباره تلاش کنید");
     },
   });
 

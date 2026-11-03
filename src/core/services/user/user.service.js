@@ -16,7 +16,6 @@ export const updateUser = (values) => {
   formData.append("PhoneNumber", values.phoneNumber);
 
   formData.append("BirthDay", new Date(values.birthDay).toISOString());
-  console.log(formData);
   return apiClient.put(`/SharePanel/UpdateProfileInfo`, formData);
 };
 

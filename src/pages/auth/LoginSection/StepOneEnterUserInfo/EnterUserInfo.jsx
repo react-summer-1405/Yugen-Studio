@@ -20,7 +20,7 @@ import { removeItemFromStorages } from "../../../../utils/removeItemFromStorages
 
 const validationSchema = Yup.object({
   phoneOrGmail: Yup.string().required(
-    "وارد کردن شماره همراه یا ایمیل الزامی است",
+    "وارد کردن ایمیل الزامی است",
   ),
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
@@ -69,8 +69,7 @@ const EnterUserInfo = () => {
         <AuthTitle text="خوش برگشتی!" />
         <AuthTitleDesc>
           <p>
-            لطفا شماره همراه یا ایمیل و رمزعبور خود را برای ورود به حساب کاربری
-            را وارد کنید
+            لطفا ایمیل و رمزعبور خود را برای ورود به حساب کاربری را وارد کنید
           </p>
         </AuthTitleDesc>
       </div>
@@ -84,8 +83,8 @@ const EnterUserInfo = () => {
           <FormField
             name="phoneOrGmail"
             type="text"
-            placeholder="شماره همراه یا ایمیل خود را وارد کنید"
-            label="شماره همراه یا ایمیل"
+            placeholder="ایمیل خود را وارد کنید"
+            label="ایمیل"
           />
           <PasswordFormField />
           <div className="flex items-center justify-between mt-2 text-center">

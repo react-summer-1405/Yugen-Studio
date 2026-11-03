@@ -37,8 +37,6 @@ const CommentsSection = ({
     gcTime: 1000 * 60 * 10,
   });
 
-  console.log(comments);
-
   const { mutateAsync: submitComment, isPending: isSubmittingComment } =
     useMutation({
       mutationFn: addCommentFn,
@@ -120,7 +118,7 @@ const CommentsSection = ({
         {isCommentsPending ? (
           <div className="mx-auto h-10 w-32 animate-pulse rounded-full bg-(--skeleton-bg)" />
         ) : (
-          !isCommentsError && comments.length > 0 && <CommentsModal />
+          !isCommentsError && <CommentsModal />
         )}
       </CommentsContext.Provider>
     </section>

@@ -36,7 +36,6 @@ const CommentsModal = () => {
       staleTime: 5 * 60 * 1000,
     })),
   });
-console.log(replyQueries)
 
   return (
     <Modal.Root
@@ -48,12 +47,14 @@ console.log(replyQueries)
         fadeFromIndex: 0,
       })}
     >
-      <OpenCommentsModalBtn
-        onClick={() => {
-          setIsNewCommentFormOpen(false);
-          handleModalChange(true);
-        }}
-      />
+      {comments.length > 0 && (
+        <OpenCommentsModalBtn
+          onClick={() => {
+            setIsNewCommentFormOpen(false);
+            handleModalChange(true);
+          }}
+        />
+      )}
       <Modal.Portal>
         <Modal.Overlay className="fixed inset-0 z-200 bg-black/60" />
         <Modal.Content

@@ -14,6 +14,7 @@ import {
   deleteBlogFavorite,
   deleteBlogLike,
   getBlogDetails,
+  setBlogRating,
 } from "../../../core/services/blogs/blogs.service";
 import ContentImage from "../components/hero-section/ContentImage";
 import AddToFavIcon from "../svg/addToFavIcon.svg?react";
@@ -21,6 +22,7 @@ import CopyPageLinkAction from "../components/description-section/components/Cop
 import {
   addBlogComment,
   addBlogCommentLike,
+  addBlogCommentReply,
   getBlogComments,
   getBlogCommentsReplies,
   removeBlogCommentLike,
@@ -36,7 +38,7 @@ const BlogsDetailsPage = () => {
     resetPageScroll();
   }, []);
 
-  const blogQueryKey = ["blogDetails", BlogId];
+  const blogQueryKey = ["contentDetails", "blogDetails", BlogId];
 
   const {
     data: blogData,
@@ -62,13 +64,20 @@ const BlogsDetailsPage = () => {
   const { mutate: likeBlog, isPending: isLikePending } = useHeroAction(
     addBlogLike,
     blogQueryKey,
+    true,
   );
 
   const { mutate: removeLikeBlog, isPending: isRemoveLikePending } =
-    useHeroAction(deleteBlogLike, blogQueryKey);
+    useHeroAction(deleteBlogLike, blogQueryKey, true);
 
   const { mutate: dislikeBlog, isPending: isDislikePending } = useHeroAction(
     addBlogDislike,
+    blogQueryKey,
+    true,
+  );
+
+  const rateMutation = useHeroAction(
+    ({ id, rating }) => setBlogRating({ ContentId: id, RateNumber: rating }),
     blogQueryKey,
   );
 
@@ -144,7 +153,12 @@ const BlogsDetailsPage = () => {
               },
             }}
           />
-          <DetailsDescription description={blog.describe} />
+          <DetailsDescription
+            description={blog.describe}
+            userRateNumber={blog.currentUserRateNumber}
+            contentId={BlogId}
+            rateMutation={rateMutation}
+          />
           <CommentsSection
             getRemoveLikeId={(comment) => comment.currentUserLikeId}
             contentData={blog}
@@ -155,18 +169,18 @@ const BlogsDetailsPage = () => {
             getRepliesFn={getBlogCommentsReplies}
             addCommentFn={({ title, describe }) =>
               addBlogComment({
-                BlogId,
+                newsId: BlogId,
                 userId: blog.id,
-                commentTitle: title,
-                commentDesc: describe,
+                title: title,
+                describe: describe,
               })
             }
             addCommentReplyFn={({ replyToId, title, describe }) =>
-              getBlogCommentsReplies({
-                BlogId,
-                CommentId: replyToId,
-                commentTitle: title,
-                commentDesc: describe,
+              addBlogCommentReply({
+                newsId: BlogId,
+                parentId: replyToId,
+                title: title,
+                describe: describe,
               })
             }
             addCommentLikeFn={addBlogCommentLike}

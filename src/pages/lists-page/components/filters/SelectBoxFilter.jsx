@@ -32,7 +32,7 @@ const SelectBoxFilter = ({
     >
       <Select.Trigger
         id={id}
-        className="h-11 w-full flex items-center justify-between bg-(--filter-inputs) rounded-2xl px-4 text-xs text-(--text-primary) outline-none cursor-pointer"
+        className="h-11 w-full flex items-center justify-between bg-(--filter-inputs) rounded-2xl px-4 text-sm sm:text-xs text-(--text-primary) outline-none cursor-pointer"
       >
         <Select.Value placeholder={placeholder} />
         <Select.Icon>
@@ -47,7 +47,7 @@ const SelectBoxFilter = ({
           className="z-80 w-(--radix-select-trigger-width) max-h-100 overflow-y-auto bg-(--page-bg) rounded-2xl shadow-sm border border-(--gray-400) p-2"
         >
           <Select.Viewport>
-            <SelectItems value={"all"} text={t('filters.select.none')} />
+            <SelectItems value={"all"} text={t("filters.select.none")} />
             {itemsList.map((el, index) => (
               <SelectItems key={index} value={el.value} text={el.text} />
             ))}
