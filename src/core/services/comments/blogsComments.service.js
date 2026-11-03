@@ -33,11 +33,16 @@ export const removeBlogCommentLike = (deleteEntityId) => {
   });
 };
 
-//  ================================= FIX (doesnt work) ====================================
-
-export const addBlogComment = ({ newsId, title, describe, userId }) => {
-  return apiClient.post("/News/CreateNewsComment", null, {
+export const addBlogComment = ({
+  newsId,
+  userIpAddress,
+  title,
+  describe,
+  userId,
+}) => {
+  return apiClient.post("/News/CreateNewsComment", {
     newsId,
+    userIpAddress,
     title,
     describe,
     userId,
@@ -46,16 +51,18 @@ export const addBlogComment = ({ newsId, title, describe, userId }) => {
 
 export const addBlogCommentReply = ({
   newsId,
+  userIpAddress,
   parentId,
   title,
   describe,
   userId,
 }) => {
-  return apiClient.post("/News/CreateNewsReplyComment", null, {
+  return apiClient.post("/News/CreateNewsReplyComment", {
     newsId,
-    parentId,
+    userIpAddress,
     title,
     describe,
     userId,
+    parentId,
   });
 };

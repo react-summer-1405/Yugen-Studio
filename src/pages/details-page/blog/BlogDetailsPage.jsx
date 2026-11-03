@@ -30,9 +30,11 @@ import {
 import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkeleton";
 import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
 import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
+import { useUserDetails } from "@/hook/useUserDetails";
 
 const BlogsDetailsPage = () => {
   const { BlogId } = useParams();
+  const { data: user } = useUserDetails();
 
   useEffect(() => {
     resetPageScroll();
@@ -164,13 +166,13 @@ const BlogsDetailsPage = () => {
             contentData={blog}
             contentId={BlogId}
             contentTitle={blog.title}
-            commentsQueryKey={["courseComments", BlogId]}
+            commentsQueryKey={["blogsComments", BlogId]}
             getCommentsFn={() => getBlogComments(BlogId)}
             getRepliesFn={getBlogCommentsReplies}
             addCommentFn={({ title, describe }) =>
               addBlogComment({
                 newsId: BlogId,
-                userId: blog.id,
+                userId: user?.id,
                 title: title,
                 describe: describe,
               })

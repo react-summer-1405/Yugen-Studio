@@ -30,7 +30,7 @@ export const addBlogDislike = (NewsId) => {
 
 export const addBlogRate = ({ NewsId, RateNumber }) => {
   return apiClient.post("/News/NewsRate", null, {
-    params: {
+    params: { 
       NewsId,
       RateNumber,
     },
