@@ -1,3 +1,4 @@
+import { setCardImageUrl } from "@/utils/setCardImageUrl";
 import RatingStar from "../../../svg/star.svg?react";
 
 const ReserveCard = ({ reserveInfo }) => {
@@ -6,7 +7,7 @@ const ReserveCard = ({ reserveInfo }) => {
     teacherName,
     currentRate,
     cost,
-    // imageAddress,
+    imageAddress,
     courseStatusName,
     courseLevelName,
   } = reserveInfo;
@@ -18,10 +19,7 @@ const ReserveCard = ({ reserveInfo }) => {
     >
       <div className="relative aspect-[1.1/1] w-full overflow-hidden rounded-3xl bg-(--service-bg)">
         <img
-          src={
-            // imageAddress ||
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10"
-          }
+          src={setCardImageUrl(imageAddress)}
           alt="card photo"
           className="h-full w-full object-cover"
         />
@@ -45,7 +43,9 @@ const ReserveCard = ({ reserveInfo }) => {
           </span>
 
           <span className="items-center flex flex-row-reverse mb-1">
-            <span className="mr-1.5 text-sm translate-y-0.75">( {currentRate} )</span>
+            <span className="mr-1.5 text-sm translate-y-0.75">
+              ( {currentRate} )
+            </span>
             {[...Array(5)].map((_, index) => (
               <RatingStar
                 key={index}

@@ -34,8 +34,7 @@ const BlogListCard = ({
   newsRate,
   currentLikeCount,
   currentDissLikeCount,
-  addUserProfileImage,
-  updateDate,
+  currentImageAddressTumb,
   keyword,
 }) => {
   const { i18n } = useTranslation();
@@ -51,7 +50,7 @@ const BlogListCard = ({
       <div className="flex flex-row gap-5 p-3 rounded-3xl bg-(--service-bg)">
         <div className="relative w-[40%] shrink-0">
           <CardImage
-            image={currentImageAddressThumb}
+            image={currentImageAddressTumb}
             className="w-full h-60 md:h-full"
           />
 

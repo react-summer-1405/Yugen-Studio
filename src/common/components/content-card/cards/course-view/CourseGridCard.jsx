@@ -6,7 +6,7 @@ const CourseGridCard = ({
   title,
   teacherName,
   cost,
-  // imageAddress,
+  imageAddress,
   courseId,
   addClassArticle,
   statusName,
@@ -18,7 +18,7 @@ const CourseGridCard = ({
       pathId={courseId}
       path="courses"
     >
-      <CardImage />
+      <CardImage image={imageAddress} />
       <div className="mt-3">
         <CardTitle title={title} />
 

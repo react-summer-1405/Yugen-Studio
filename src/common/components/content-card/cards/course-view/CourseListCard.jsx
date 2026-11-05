@@ -9,7 +9,7 @@ const CourseListCard = ({
   title,
   teacherName,
   cost,
-  // imageAddress,
+  imageAddress,
   courseId,
   addClassArticle = "",
   statusName,
@@ -32,7 +32,7 @@ const CourseListCard = ({
     >
       <div className="flex flex-row gap-5 p-3 rounded-3xl bg-(--service-bg)">
         <div className="relative w-[40%] shrink-0">
-          <CardImage className="w-full h-60 md:h-full" />
+          <CardImage image={imageAddress} className="w-full h-60 md:h-full" />
 
           <div className="absolute top-3 right-3 flex items-center gap-1">
             <span className="rounded-full bg-(--badge-pink) px-3 py-1 text-sm text-white">

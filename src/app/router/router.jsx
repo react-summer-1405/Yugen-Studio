@@ -22,6 +22,7 @@ import NotFoundPage from "../../pages/not-found-page/NotFoundPage";
 import BlogsDetailsPage from "../../pages/details-page/blog/BlogDetailsPage";
 import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import AboutUs from "../../pages/about-page/AboutUs";
+import TeachersPage from "@/pages/teachers-page/TeachersPage";
 
 const router = createBrowserRouter([
   {
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
       {
         path: "about",
         element: <AboutUs />,
+      },
+      {
+        path: "teachers",
+        element: <TeachersPage />,
       },
     ],
   },
