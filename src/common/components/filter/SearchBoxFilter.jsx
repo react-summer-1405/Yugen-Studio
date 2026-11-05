@@ -8,13 +8,12 @@ import { useDebounce } from "@/hook/useDebounce";
 const SearchBoxFilter = ({ inputPlaceholder }) => {
   const { t } = useTranslation("common");
   const { set, get } = useFilterParams();
-  const query = get("Query") || ''
+  const query = get("Query") || "";
   const [inputValue, setInputValue] = useState(query);
-  const debounceValue = useDebounce(inputValue)
+  const debounceValue = useDebounce(inputValue);
   useEffect(() => {
-    set({ key: "Query", value: debounceValue })
-  }, [debounceValue])
-  
+    set({ key: "Query", value: debounceValue });
+  }, [debounceValue]);
 
   // useDebounce
   return (
@@ -34,15 +33,9 @@ const SearchBoxFilter = ({ inputPlaceholder }) => {
           }}
           className="flex-1 h-full px-3 text-xs bg-transparent outline-none"
         />
-        <button
-          type="button"
-          className="size-11 shrink-0 rounded-2xl flex items-center justify-center text-(--white) bg-(--main-blue) cursor-pointer"
-          onClick={() => {
-            set({ key: "Query", value: inputValue });
-          }}
-        >
+        <div className="size-11 shrink-0 rounded-2xl flex items-center justify-center text-(--white) bg-(--main-blue) cursor-pointer">
           <SearchIcon className="size-5" />
-        </button>
+        </div>
       </div>
     </FiltersContainer>
   );
