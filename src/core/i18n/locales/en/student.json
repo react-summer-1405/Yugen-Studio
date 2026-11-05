@@ -64,8 +64,8 @@
 
     "favorites": {
       "unknown": "Unknown",
-      "success": "Success",
-      "error": "Failed",
+      "success": "Successfully removed from favorites.",
+      "error": "Failed to remove from favorites. Please try again.",
       "blogs": {
         "blogName": "Blog Name",
         "author": "Author"

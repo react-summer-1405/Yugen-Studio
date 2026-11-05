@@ -25,11 +25,11 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
       })}
     >
       <Modal.Portal>
-        <Modal.Overlay className="fixed inset-0 z-100 bg-black/60" />
+        <Modal.Overlay className="fixed inset-0 z-200 bg-black/60" />
 
         <Modal.Content
           dir="rtl"
-          className={`${isDesktop && "reserve-sheet"} fixed bottom-0 left-0 z-200 h-dvh w-full rounded-t-4xl bg-(--page-bg) text-(--text-primary) shadow-2xl outline-none sm:bottom-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:w-108 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-4xl`}
+          className={`${isDesktop && "reserve-sheet"} fixed bottom-0 left-0 z-201 h-dvh w-full rounded-t-4xl bg-(--page-bg) text-(--text-primary) shadow-2xl outline-none sm:bottom-auto sm:top-1/2 sm:left-1/2 sm:h-auto sm:w-108 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-4xl`}
         >
           <div className="flex h-[calc(100dvh-var(--snap-point-height))] flex-col overflow-y-auto p-6 pt-3 transition-[height] duration-500 ease-out sm:h-auto sm:p-6">
             {!isDesktop && (

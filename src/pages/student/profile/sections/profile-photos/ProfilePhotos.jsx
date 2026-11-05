@@ -1,7 +1,7 @@
-import Peppe from "../../../../../assets/image/profile/Peppe.jpg";
-import Froge from "../../../../../assets/image/profile/Froge.jpg";
-import Lady from "../../../../../assets/image/profile/Lady.jpg";
-import Smeed from "../../../../../assets/image/profile/Smeed.jpg";
+// import Peppe from "../../../../../assets/image/profile/Peppe.jpg";
+// import Froge from "../../../../../assets/image/profile/Froge.jpg";
+// import Lady from "../../../../../assets/image/profile/Lady.jpg";
+// import Smeed from "../../../../../assets/image/profile/Smeed.jpg";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { addProfileImage } from "../../../../../core/services/user/user.service";
@@ -39,7 +39,7 @@ const ProfilePhotos = () => {
     showEmpty,
     showList,
     showFetching,
-    showFiltering,
+    // showFiltering,
   } = getListViewState({
     isLoading,
     isError,
@@ -47,13 +47,6 @@ const ProfilePhotos = () => {
     isPlaceholderData: false,
     hasData,
   });
-
-  console.log("Selected:", data?.currentPictureAddress);
-
-  console.log(
-    "Images:",
-    data?.userImage?.map((image) => image.puctureAddress),
-  );
 
   return (
     <section className="flex min-w-0 flex-col gap-4">

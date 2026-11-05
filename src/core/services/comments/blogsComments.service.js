@@ -16,7 +16,7 @@ export const getBlogCommentsReplies = (CommentId) => {
   });
 };
 
-export const addBlogCommentLike = ( CommentId ) => {
+export const addBlogCommentLike = (CommentId) => {
   return apiClient.post(`/News/CommentLike/${CommentId}`, null, {
     params: {
       LikeType: true, // test to see what this means
@@ -33,13 +33,36 @@ export const removeBlogCommentLike = (deleteEntityId) => {
   });
 };
 
-export const addBlogComment = ({ newsId, title, describe, userId }) => {
-  return apiClient.post("/News/CreateNewsComment", null, {
-    params: {
-      newsId,
-      title,
-      describe,
-      userId,
-    },
+export const addBlogComment = ({
+  newsId,
+  userIpAddress,
+  title,
+  describe,
+  userId,
+}) => {
+  return apiClient.post("/News/CreateNewsComment", {
+    newsId,
+    userIpAddress,
+    title,
+    describe,
+    userId,
+  });
+};
+
+export const addBlogCommentReply = ({
+  newsId,
+  userIpAddress,
+  parentId,
+  title,
+  describe,
+  userId,
+}) => {
+  return apiClient.post("/News/CreateNewsReplyComment", {
+    newsId,
+    userIpAddress,
+    title,
+    describe,
+    userId,
+    parentId,
   });
 };

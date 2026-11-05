@@ -10,6 +10,7 @@ import {
   deleteCourseFavorite,
   deleteCourseLike,
   getCourseDetails,
+  setCourseRating,
   // deleteCourseReserve,
 } from "../../../core/services/courses/course.service";
 import {
@@ -41,7 +42,7 @@ const CourseDetailsPage = () => {
     resetPageScroll();
   }, []);
 
-  const courseQueryKey = ["courseDetails", CourseId];
+  const courseQueryKey = ["contentDetails", "courseDetails", CourseId];
 
   const {
     data: course,
@@ -75,18 +76,25 @@ const CourseDetailsPage = () => {
   const { mutate: likeCourse, isPending: isLikePending } = useHeroAction(
     addCourseLike,
     courseQueryKey,
+    true,
   );
 
   const { mutate: removeLikeCourse, isPending: isRemoveLikePending } =
-    useHeroAction(deleteCourseLike, courseQueryKey);
+    useHeroAction(deleteCourseLike, courseQueryKey, true);
 
   const { mutate: dislikeCourse, isPending: isDislikePending } = useHeroAction(
     addCourseDislike,
     courseQueryKey,
+    true,
   );
 
   const { mutate: removeDislikeCourse, isPending: isRemoveDisikePending } =
-    useHeroAction(deleteCourseDislike, courseQueryKey);
+    useHeroAction(deleteCourseDislike, courseQueryKey, true);
+
+  const rateMutation = useHeroAction(
+    ({ id, rating }) => setCourseRating({ ContentId: id, RateNumber: rating }),
+    courseQueryKey,
+  );
 
   const courseInfoTableDetails = [
     [
@@ -179,7 +187,13 @@ const CourseDetailsPage = () => {
             setIsOpen={setIsReserveModalOpen}
             reserveInfo={course}
           />
-          <DetailsDescription description={course.describe} isCourse={true} />
+          <DetailsDescription
+            description={course.describe}
+            userRateNumber={course.currentUserRateNumber}
+            contentId={CourseId}
+            isCourse={true}
+            rateMutation={rateMutation}
+          />
           <CommentsSection
             getRemoveLikeId={(comment) => comment.id}
             contentId={CourseId}

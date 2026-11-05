@@ -15,7 +15,6 @@ const ProfileSideNav = () => {
   const { i18n } = useTranslation();
 
   const isPersian = (i18n.language == "fa");
-  console.log(isPersian)
 
   return (
     <div className="flex flex-row xl:flex-col items-center xl:items-stretch min-w-0 xl:w-55 xl:shrink-0 gap-2">

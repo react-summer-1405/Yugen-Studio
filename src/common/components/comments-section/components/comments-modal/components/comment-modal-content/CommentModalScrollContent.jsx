@@ -4,9 +4,10 @@ import ModalCommentForm from "./ModalCommentForm";
 import AddCommentIcon from "../../../../svg/addCommentIcon.svg?react";
 import { useContext, useState } from "react";
 import { CommentsContext } from "../../../../context/CommentsContext";
+import OptimisticCommentItem from "../modal-comment-item/OptimisticCommentItem";
 
 const CommentModalScrollContent = ({ comments, replyQueries }) => {
-  const { isNewCommentFormOpen, setIsNewCommentFormOpen } =
+  const { isNewCommentFormOpen, setIsNewCommentFormOpen, optimisticComments } =
     useContext(CommentsContext);
 
   const [mobileReplyComment, setMobileReplyComment] = useState(null);
@@ -58,6 +59,10 @@ const CommentModalScrollContent = ({ comments, replyQueries }) => {
       </div>
 
       <div className="flex flex-col gap-6">
+        {optimisticComments.map((comment) => (
+          <OptimisticCommentItem key={comment.id} comment={comment} />
+        ))}
+
         {comments?.map((comment, index) => (
           <ModalCommentItem
             key={comment.id}

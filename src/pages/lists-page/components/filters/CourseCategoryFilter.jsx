@@ -7,7 +7,7 @@ import CategoriesIcon from "../../svg/categorysIcon.svg?react";
 import { useTranslation } from "react-i18next";
 
 const CourseCategoryFilter = () => {
-      const { t } = useTranslation("common");
+  const { t } = useTranslation("common");
   const { data: category = [] } = useQuery({
     queryKey: ["category", "Courses", "all"],
     queryFn: () => getTechnologies(),
@@ -20,7 +20,6 @@ const CourseCategoryFilter = () => {
     value: "id",
     text: "techName",
   });
-  console.log(categoryList);
   return (
     <FiltersContainer
       htmlFor={"courseCategories"}

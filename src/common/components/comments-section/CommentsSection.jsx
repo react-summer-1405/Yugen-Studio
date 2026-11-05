@@ -22,6 +22,7 @@ const CommentsSection = ({
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNewCommentFormOpen, setIsNewCommentFormOpen] = useState(false);
+  const [optimisticComments, setOptimisticComments] = useState([]);
 
   const {
     data: comments = [],
@@ -37,12 +38,38 @@ const CommentsSection = ({
     gcTime: 1000 * 60 * 10,
   });
 
-  console.log(comments);
-
   const { mutateAsync: submitComment, isPending: isSubmittingComment } =
     useMutation({
       mutationFn: addCommentFn,
-      onError: (error) => {
+      onMutate: ({ title, describe }) => {
+        const id = crypto.randomUUID();
+        setOptimisticComments((prev) => [
+          {
+            id,
+            title,
+            describe,
+            status: "pending",
+            author: "شما",
+            insertDate: new Date().toISOString(),
+          },
+          ...prev,
+        ]);
+
+        return { id };
+      },
+
+      onSuccess: (_, __, { id }) => {
+        setOptimisticComments((prev) =>
+          prev.map((comment) =>
+            comment.id === id ? { ...comment, status: "submitted" } : comment,
+          ),
+        );
+      },
+      onError: (error, _, context) => {
+        setOptimisticComments((prev) =>
+          prev.filter((comment) => comment.id !== context?.id),
+        );
+
         toast.error(error?.response?.data?.message || "خطا در ثبت کامنت");
       },
     });
@@ -81,6 +108,7 @@ const CommentsSection = ({
           addCommentLikeFn,
           removeCommentLikeFn,
           getRemoveLikeId,
+          optimisticComments,
         }}
       >
         <div className="flex flex-col lg:flex-row gap-4">
@@ -120,7 +148,7 @@ const CommentsSection = ({
         {isCommentsPending ? (
           <div className="mx-auto h-10 w-32 animate-pulse rounded-full bg-(--skeleton-bg)" />
         ) : (
-          !isCommentsError && comments.length > 0 && <CommentsModal />
+          !isCommentsError && <CommentsModal />
         )}
       </CommentsContext.Provider>
     </section>

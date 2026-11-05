@@ -1,14 +1,14 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/components/ui/toast";
 
-export const useHeroAction = (mutationFn, queryKey) => {
+export const useHeroAction = (mutationFn, queryKey, isReaction = false) => {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn,
     onSuccess: (response) => {
-      toast.success(response?.data?.message);
-      console.log(queryKey);
+      !isReaction && toast.success(response?.data?.message);
+      console.log(response);
+
       return queryClient.invalidateQueries({
         queryKey,
       });

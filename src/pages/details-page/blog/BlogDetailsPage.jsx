@@ -14,6 +14,7 @@ import {
   deleteBlogFavorite,
   deleteBlogLike,
   getBlogDetails,
+  setBlogRating,
 } from "../../../core/services/blogs/blogs.service";
 import ContentImage from "../components/hero-section/ContentImage";
 import AddToFavIcon from "../svg/addToFavIcon.svg?react";
@@ -21,6 +22,7 @@ import CopyPageLinkAction from "../components/description-section/components/Cop
 import {
   addBlogComment,
   addBlogCommentLike,
+  addBlogCommentReply,
   getBlogComments,
   getBlogCommentsReplies,
   removeBlogCommentLike,
@@ -28,15 +30,17 @@ import {
 import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkeleton";
 import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
 import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
+import { useUserDetails } from "@/hook/useUserDetails";
 
 const BlogsDetailsPage = () => {
   const { BlogId } = useParams();
+  const { data: user } = useUserDetails();
 
   useEffect(() => {
     resetPageScroll();
   }, []);
 
-  const blogQueryKey = ["blogDetails", BlogId];
+  const blogQueryKey = ["contentDetails", "blogDetails", BlogId];
 
   const {
     data: blogData,
@@ -62,13 +66,20 @@ const BlogsDetailsPage = () => {
   const { mutate: likeBlog, isPending: isLikePending } = useHeroAction(
     addBlogLike,
     blogQueryKey,
+    true,
   );
 
   const { mutate: removeLikeBlog, isPending: isRemoveLikePending } =
-    useHeroAction(deleteBlogLike, blogQueryKey);
+    useHeroAction(deleteBlogLike, blogQueryKey, true);
 
   const { mutate: dislikeBlog, isPending: isDislikePending } = useHeroAction(
     addBlogDislike,
+    blogQueryKey,
+    true,
+  );
+
+  const rateMutation = useHeroAction(
+    ({ id, rating }) => setBlogRating({ ContentId: id, RateNumber: rating }),
     blogQueryKey,
   );
 
@@ -144,29 +155,34 @@ const BlogsDetailsPage = () => {
               },
             }}
           />
-          <DetailsDescription description={blog.describe} />
+          <DetailsDescription
+            description={blog.describe}
+            userRateNumber={blog.currentUserRateNumber}
+            contentId={BlogId}
+            rateMutation={rateMutation}
+          />
           <CommentsSection
             getRemoveLikeId={(comment) => comment.currentUserLikeId}
             contentData={blog}
             contentId={BlogId}
             contentTitle={blog.title}
-            commentsQueryKey={["courseComments", BlogId]}
+            commentsQueryKey={["blogsComments", BlogId]}
             getCommentsFn={() => getBlogComments(BlogId)}
             getRepliesFn={getBlogCommentsReplies}
             addCommentFn={({ title, describe }) =>
               addBlogComment({
-                BlogId,
-                userId: blog.id,
-                commentTitle: title,
-                commentDesc: describe,
+                newsId: BlogId,
+                userId: user?.id,
+                title: title,
+                describe: describe,
               })
             }
             addCommentReplyFn={({ replyToId, title, describe }) =>
-              getBlogCommentsReplies({
-                BlogId,
-                CommentId: replyToId,
-                commentTitle: title,
-                commentDesc: describe,
+              addBlogCommentReply({
+                newsId: BlogId,
+                parentId: replyToId,
+                title: title,
+                describe: describe,
               })
             }
             addCommentLikeFn={addBlogCommentLike}

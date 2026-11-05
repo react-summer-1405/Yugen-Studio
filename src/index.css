@@ -45,20 +45,20 @@ html[lang="en"] body .bold {
   font-weight: bold;
 }
 
-.student-scroll {
+* {
   scrollbar-width: thin;
   scrollbar-color: var(--student-scroll-thumb) transparent;
 }
 
-.student-scroll::-webkit-scrollbar {
+*::-webkit-scrollbar {
   width: 8px;
 }
 
-.student-scroll::-webkit-scrollbar-track {
+*::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.student-scroll::-webkit-scrollbar-thumb {
+*::-webkit-scrollbar-thumb {
   background: var(--student-scroll-thumb);
   border-radius: 999px;
 }

@@ -31,7 +31,7 @@ const SearchBoxFilter = ({ inputPlaceholder }) => {
           onChange={(e) => {
             setInputValue(e.target.value);
           }}
-          className="flex-1 h-full px-3 text-xs bg-transparent outline-none"
+          className="flex-1 h-full px-3 text-sm sm:text-xs bg-transparent outline-none"
         />
         <div className="size-11 shrink-0 rounded-2xl flex items-center justify-center text-(--white) bg-(--main-blue) cursor-pointer">
           <SearchIcon className="size-5" />

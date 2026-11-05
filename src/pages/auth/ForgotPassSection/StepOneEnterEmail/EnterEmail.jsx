@@ -30,7 +30,9 @@ const EnterEmail = () => {
       );
     },
     onError: (error) => {
-      toast.error(error?.data?.message);
+      toast.error(
+        error?.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+      );
     },
   });
 

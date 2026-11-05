@@ -8,7 +8,6 @@ const apiClient = axios.create({
 });
 
 apiClient.interceptors.request.use((config) => {
-  console.log("درخواست شما ارسال شد");
   const token =
     localStorage.getItem("token") ?? sessionStorage.getItem("token");
 

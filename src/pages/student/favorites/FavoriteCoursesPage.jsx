@@ -177,7 +177,6 @@ const FavoriteCoursesPage = () => {
         >
           <ActionBtn
             addClass={"cursor-pointer text-center text-(--logout-red)"}
-            onClick={()=> console.log(data.getValue())}
           >
             ✖
           </ActionBtn>

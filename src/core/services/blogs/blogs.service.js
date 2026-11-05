@@ -30,7 +30,7 @@ export const addBlogDislike = (NewsId) => {
 
 export const addBlogRate = ({ NewsId, RateNumber }) => {
   return apiClient.post("/News/NewsRate", null, {
-    params: {
+    params: { 
       NewsId,
       RateNumber,
     },
@@ -50,6 +50,12 @@ export const deleteBlogFavorite = (deleteEntityId) => {
     data: {
       deleteEntityId,
     },
+  });
+};
+
+export const setBlogRating = ({ ContentId, RateNumber }) => {
+  return apiClient.post("/News/NewsRate", null, {
+    params: { NewsId: ContentId, RateNumber },
   });
 };
 

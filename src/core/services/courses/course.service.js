@@ -130,6 +130,12 @@ export const deleteCourseDislike = (userDissLikeId) => {
   });
 };
 
+export const setCourseRating = ({ ContentId, RateNumber }) => {
+  return apiClient.post("/Course/SetCourseRating", null, {
+    params: { CourseId: ContentId, RateNumber },
+  });
+};
+
 export const getMyCourses = ({
   pageNumber,
   rowsOfPage,
