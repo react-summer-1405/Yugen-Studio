@@ -23,6 +23,7 @@ import BlogsDetailsPage from "../../pages/details-page/blog/BlogDetailsPage";
 import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
 import AboutUs from "../../pages/about-page/AboutUs";
 import TeachersPage from "@/pages/teachers-page/TeachersPage";
+import TeacherDetailsPage from "@/pages/details-page/teacher/TeacherDetailsPage";
 
 const router = createBrowserRouter([
   {
@@ -51,7 +52,10 @@ const router = createBrowserRouter([
       },
       {
         path: "teachers",
-        element: <TeachersPage />,
+        children: [
+          { index: true, element: <TeachersPage /> },
+          { path: "details/:TeacherId", element: <TeacherDetailsPage /> },
+        ],
       },
     ],
   },

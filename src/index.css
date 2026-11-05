@@ -15,6 +15,14 @@
   src: url("./font/dana-fanum\ regular.ttf");
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
