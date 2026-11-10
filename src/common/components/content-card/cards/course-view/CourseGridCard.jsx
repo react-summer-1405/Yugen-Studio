@@ -6,7 +6,7 @@ const CourseGridCard = ({
   title,
   teacherName,
   cost,
-  // imageAddress,
+  imageAddress,
   courseId,
   addClassArticle,
   statusName,
@@ -18,26 +18,30 @@ const CourseGridCard = ({
       pathId={courseId}
       path="courses"
     >
-      <CardImage />
+      <CardImage image={imageAddress} />
       <div className="mt-3">
         <CardTitle title={title} />
 
-        <div className="absolute top-3 right-3 flex items-center gap-1">
-          <span className="rounded-full bg-(--badge-pink) px-3 py-1 text-sm text-white">
-            {statusName}
-          </span>
-          <span className="rounded-full bg-(--badge-blue) px-3 py-1 text-sm text-white">
-            {levelName}
-          </span>
-        </div>
+        {statusName && levelName && (
+          <div className="absolute top-3 right-3 flex items-center gap-1">
+            <span className="rounded-full bg-(--badge-pink) px-3 py-1 text-sm text-white">
+              {statusName}
+            </span>
+            <span className="rounded-full bg-(--badge-blue) px-3 py-1 text-sm text-white">
+              {levelName}
+            </span>
+          </div>
+        )}
 
         <div className="flex items-center justify-between gap-3 text-sm text-(--text-primary)/60 mt-1 ">
           <span>{teacherName}</span>
 
-          <div className="whitespace-nowrap flex gap-1 bold text-(--text-primary) mt-1">
-            <span>{cost?.toLocaleString()}</span>
-            <span className="text-(--text-primary)/80">تومان</span>
-          </div>
+          {cost !== undefined && (
+            <div className="whitespace-nowrap flex gap-1 bold text-(--text-primary) mt-1">
+              <span>{cost?.toLocaleString()}</span>
+              <span className="text-(--text-primary)/80">تومان</span>
+            </div>
+          )}
         </div>
       </div>
     </CardContainer>

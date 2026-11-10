@@ -1,12 +1,12 @@
-const ActionBtn = ({ children, addClass, onClick }) => {
+const ActionBtn = ({ children, addClass, onClick , as : Tag = 'button'}) => {
   return (
-    <button
-      type="button"
+    <Tag
+      // type="button"
       onClick={onClick}
       className={`size-12 rounded-full cursor-pointer ${addClass}`}
     >
       {children}
-    </button>
+    </Tag>
   );
 };
 

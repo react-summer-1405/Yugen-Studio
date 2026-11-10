@@ -9,6 +9,7 @@ import { getListViewState } from "../../../../utils/getListViewState";
 import FetchLoading from "../../../../common/components/FetchLoading";
 import RefetchButton from "../../../../common/components/RefetchButton";
 import { useTranslation } from "react-i18next";
+import { setCardImageUrl } from "@/utils/setCardImageUrl";
 
 const DashboardReservations = ({ percentage }) => {
   const { t } = useTranslation("student");
@@ -20,8 +21,7 @@ const DashboardReservations = ({ percentage }) => {
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
           <img
-            // src={info.getValue()}
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10"
+            src={setCardImageUrl(info.getValue())}
             alt={info.row.original.name}
             className="size-full object-cover"
           />

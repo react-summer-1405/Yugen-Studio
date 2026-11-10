@@ -20,7 +20,7 @@ const BlogGridCard = ({
       pathId={blogId}
       path="blogs"
     >
-      <CardImage />
+      <CardImage image={currentImageAddressTumb} />
 
       <div className="mt-3">
         <CardTitle title={title} />

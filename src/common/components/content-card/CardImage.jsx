@@ -1,11 +1,12 @@
+import { setCardImageUrl } from "@/utils/setCardImageUrl";
+
 const CardImage = ({ image }) => {
+  const imageUrl = setCardImageUrl(image);
+
   return (
     <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden shadow-sm cursor-pointer">
       <img
-        src={
-          // image ||
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5vGFU8ixjTgI56u9iTWw6BGlVje8rnj15_Nj4DML7Sg&s=10"
-        }
+        src={imageUrl}
         alt="card photo"
         className="w-full h-full object-cover"
       />
