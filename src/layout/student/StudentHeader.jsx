@@ -41,22 +41,14 @@ const StudentHeader = () => {
               className="flex size-full items-center justify-center bg-(--main-blue)/10 text-md font-bold text-(--main-blue)"
             >
               {`${data?.fName?.[0] ?? ""}${data?.lName?.[0] ?? ""}`.toUpperCase() ||
-                "؟"}
+                "?"}
             </Avatar.Fallback>
           </Avatar.Root>
-          {/* <img
-            src={
-              data?.currentPictureAddress ||
-              "http://fe-api.hexorix.net/files/formFile-1786226394728.jpg"
-            }
-            alt="profile"
-            className="w-full h-full object-cover"
-          /> */}
         </div>
         <div className="flex flex-col">
           <span className="truncate max-w-40 xl:max-w-60">
             {isLoading && (
-              <div className="w-35 md:w-40 h-5 rounded-md bg-(--action-bg) brightness-120 animate-pulse" />
+              <div className="w-20 md:w-35 h-5 rounded-md bg-(--action-bg) brightness-120 animate-pulse" />
             )}
             {!isLoading && `${data?.fName || ""} ${data?.lName || ""}`}
           </span>
@@ -84,7 +76,7 @@ const StudentHeader = () => {
         >
           {i18n.language === "fa" ? "EN" : "FA"}
         </button> */}
-        <HeaderActions addClass="flex" bellAddClass="bg-(--action-bg)" />
+        <HeaderActions addClass="flex" bellAddClass="bg-(--action-bg) hidden!" />
         <MobileModeSideNav />
       </div>
     </header>
