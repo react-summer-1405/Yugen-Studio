@@ -2,24 +2,36 @@ import ActionBtn from "./ActionBtn";
 import Moon from "../../common/svg/moon.svg?react";
 import Sun from "../../common/svg/sun.svg?react";
 import { useEffect, useState } from "react";
+import {
+  ThemeAnimationType,
+  useModeAnimation,
+} from "react-theme-switch-animation";
 
 const DarkModeBtn = () => {
-  const [isDarkMode, setIsDarkMode] = useState(
+  const [darkMode, setDarkMode] = useState(
     () => localStorage.getItem("mode") === "dark",
   );
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDarkMode);
-    localStorage.setItem("mode", isDarkMode ? "dark" : "light");
-  }, [isDarkMode]);
+  const { ref, toggleSwitchTheme, isDarkMode } = useModeAnimation({
+    animationType: ThemeAnimationType.CIRCLE,
+    duration: 700,
+    easing: "ease-in-out",
+    globalClassName: "dark",
+    isDarkMode: darkMode,
+    onDarkModeChange: (isDark) => {
+      setDarkMode(isDark);
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    },
+  });
 
-  const toggleDarkMode = () => {
-    setIsDarkMode((prev) => !prev);
-  };
+  useEffect(() => {
+    console.log(isDarkMode);
+  }, [isDarkMode]);
 
   return (
     <ActionBtn
-      onClick={toggleDarkMode}
+      ref={ref}
+      onClick={toggleSwitchTheme}
       addClass="bg-(--action-bg) flex items-center justify-center"
     >
       {isDarkMode ? (
