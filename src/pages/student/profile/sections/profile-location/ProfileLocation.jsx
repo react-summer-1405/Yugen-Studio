@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -21,12 +21,27 @@ const MapClickHandler = ({ setPosition }) => {
 };
 
 const ProfileLocation = () => {
-  const [position, setPosition] = useState([36.5633, 53.0601]);
+  const { data: user } = useUserDetails();
+  // console.log(user?.latitude, user?.longitude);
+  const userInitialPosition = [
+    user?.latitude ?? 36.5633,
+    user?.longitude ?? 53.0601,
+  ];
+
+  const [position, setPosition] = useState(userInitialPosition);
   const [hasSelectedLocation, setHasSelectedLocation] = useState(false);
   const mapRef = useRef(null);
   const [isLocating, setIsLocating] = useState(false);
 
-  const { data } = useUserDetails();
+  const handleLocationChange = (newPosition) => {
+    setPosition(newPosition);
+    setHasSelectedLocation(true);
+  };
+
+  useEffect(() => {
+    setPosition(userInitialPosition);
+    mapRef.current?.flyTo(userInitialPosition, 14);
+  }, [user]);
 
   const queryClient = useQueryClient();
 
@@ -45,11 +60,6 @@ const ProfileLocation = () => {
       toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد");
     },
   });
-
-  const handleLocationChange = (newPosition) => {
-    setPosition(newPosition);
-    setHasSelectedLocation(true);
-  };
 
   const handleGetMyLocation = () => {
     if (!navigator.geolocation) {
@@ -130,8 +140,8 @@ const ProfileLocation = () => {
           className="flex flex-wrap gap-4 text-sm text-(--text-secondary)"
           dir="ltr"
         >
-          <span>Latitude: {position[0].toFixed(4)}</span>
-          <span>Longitude: {position[1].toFixed(4)}</span>
+          {/* <span>Latitude: {position[0].toFixed(4)}</span>
+          <span>Longitude: {position[1].toFixed(4)}</span> */}
         </div>
 
         <button

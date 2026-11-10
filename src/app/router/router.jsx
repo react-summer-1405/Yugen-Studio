@@ -24,6 +24,7 @@ import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSect
 import AboutUs from "../../pages/about-page/AboutUs";
 import TeachersPage from "@/pages/teachers-page/TeachersPage";
 import TeacherDetailsPage from "@/pages/details-page/teacher/TeacherDetailsPage";
+import SecuritySettings from "@/pages/student/security/SecuritySettings";
 
 const router = createBrowserRouter([
   {
@@ -78,6 +79,7 @@ const router = createBrowserRouter([
       { path: "dashboard", element: <StudentDashboard /> },
       { path: "my-courses", element: <MyCoursesPage /> },
       { path: "reservations", element: <MyReservationsPage /> },
+      { path: "security", element: <SecuritySettings /> },
       {
         path: "favorites",
         children: [
