@@ -20,7 +20,7 @@ const PasswordFormField = ({
       >
         <span
           onClick={() => setShowPassword((prev) => !prev)}
-          className="material-symbols-rounded text-(--input-placeholder) hover:text-(--main-blue) text-3xl! absolute left-4 top-1/2 -translate-y-1/2 p-1 rounded-full cursor-pointer select-none hover:bg-(--main-blue)/10 transition-all"
+          className="text-(--input-placeholder) hover:text-(--main-blue) text-3xl! absolute left-4 top-1/2 -translate-y-1/2 p-1 rounded-full cursor-pointer select-none hover:bg-(--main-blue)/10 transition-all"
         >
           {showPassword ? (
             <EyeOff className="size-6" />

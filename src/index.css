@@ -23,6 +23,11 @@ html {
   scroll-behavior: smooth;
 }
 
+::selection {
+  background-color: color-mix(in srgb, var(--main-blue) 15%, transparent);
+  color: var(--main-blue);
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -36,51 +41,8 @@ body {
   margin-inline: auto; */
 }
 
-html[lang="fa"] body {
-  font-family: danaReg, sans-serif;
-}
-
-html[lang="en"] body {
-  font-family: "Inter Variable", danaReg, sans-serif;
-}
-
-html[lang="fa"] body .bold {
-  font-family: danaBold;
-}
-
-html[lang="en"] body .bold {
-  font-family: "Inter Variable", danaBold, sans-serif;
-  font-weight: bold;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--student-scroll-thumb) transparent;
-}
-
-*::-webkit-scrollbar {
-  width: 8px;
-}
-
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-*::-webkit-scrollbar-thumb {
-  background: var(--student-scroll-thumb);
-  border-radius: 999px;
-}
-
-.profile-tabs-scroll {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.profile-tabs-scroll::-webkit-scrollbar {
-  display: none;
-}
-
 :root {
+  color-scheme: light;
   --page-bg: #fcfcfc;
   --action-bg: #2f2f2f;
   --action-icon: #ffffff;
@@ -171,6 +133,7 @@ html[lang="en"] body .bold {
 }
 
 .dark {
+  color-scheme: dark;
   --page-bg: #171a1f;
   --action-bg: #2a2f36;
   --action-icon: #f5f6f8;
@@ -277,6 +240,50 @@ html[lang="en"] body .bold {
     "wght" 300,
     "GRAD" 0,
     "opsz" 24;
+}
+
+html[lang="fa"] body {
+  font-family: danaReg, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: "Inter Variable", danaReg, sans-serif;
+}
+
+html[lang="fa"] body .bold {
+  font-family: danaBold;
+}
+
+html[lang="en"] body .bold {
+  font-family: "Inter Variable", danaBold, sans-serif;
+  font-weight: bold;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--student-scroll-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--student-scroll-thumb);
+  border-radius: 999px;
+}
+
+.profile-tabs-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.profile-tabs-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .rdp-root.calendar-picker {
