@@ -5,11 +5,12 @@ import { CommentsContext } from "../context/CommentsContext";
 
 const CommentReactions = ({ commentInfo }) => {
   const {
+    isCourse,
     commentsQueryKey,
     addCommentLikeFn,
     removeCommentLikeFn,
     getRemoveLikeId,
-    // addCommentDislikeFn,
+    addCommentDislikeFn,
     // removeCommentDislikeFn,
   } = useContext(CommentsContext);
 
@@ -33,8 +34,8 @@ const CommentReactions = ({ commentInfo }) => {
 
   const { mutate: addLike, isPending: isLikePending } = useMutation({
     mutationFn: addCommentLikeFn,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
         queryKey: commentsQueryKey,
       });
     },
@@ -56,13 +57,18 @@ const CommentReactions = ({ commentInfo }) => {
     },
   });
 
-  // const { mutate: addDislike, isPending: isDislikePending } = useMutation({
-  //   mutationFn: addCommentDislikeFn,
-  //   onError: () => {
-  //     setIsDisliked(false);
-  //     setDislikeCount((prev) => prev - 1);
-  //   },
-  // });
+  const { mutate: addDislike, isPending: isDislikePending } = useMutation({
+    mutationFn: addCommentDislikeFn,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: commentsQueryKey,
+      });
+    },
+    onError: () => {
+      setIsDisliked(false);
+      setDislikeCount((prev) => prev - 1);
+    },
+  });
 
   // const { mutate: removeDislike, isPending: isRemoveDislikePending } =
   //   useMutation({
@@ -73,9 +79,9 @@ const CommentReactions = ({ commentInfo }) => {
   //     },
   //   });
 
-  const isReactionPending = isLikePending || isRemoveLikePending;
-  // isDislikePending ||
-  // isRemoveDislikePending;
+  const isReactionPending =
+    isLikePending || isRemoveLikePending || isDislikePending;
+  // || isRemoveDislikePending;
 
   const likeId = getRemoveLikeId(commentInfo);
 
@@ -108,18 +114,20 @@ const CommentReactions = ({ commentInfo }) => {
       setIsLiked(false);
       setLikeCount((prev) => prev - 1);
 
-      removeLike(likeId);
+      // removeLike(likeId);
     }
 
     if (isDisliked) {
       setIsDisliked(false);
       setDislikeCount((prev) => prev - 1);
       // removeDislike(commentInfo.id);
+      console.log("removed dislike");
     } else {
       setIsDisliked(true);
       setDislikeCount((prev) => prev + 1);
 
-      // addDislike(commentInfo.id);
+      isCourse && addDislike(commentInfo.id);
+      console.log("disliked");
     }
   };
 

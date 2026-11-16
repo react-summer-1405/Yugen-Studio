@@ -28,7 +28,7 @@ const SecurityField = ({
           addClass="placeholder:text-(--input-placeholder)/70 bg-(--gray-400)/20 indent-8 pt-4.25"
         >
           <span className="text-(--main-blue) absolute left-4 top-1/2 -translate-y-1/2 ">
-            {Icon && <Icon className='size-6'/>}
+            {Icon && <Icon className="size-6" />}
           </span>
         </FormField>
       </div>

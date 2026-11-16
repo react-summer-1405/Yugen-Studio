@@ -38,7 +38,6 @@ const Header = () => {
       <HeaderProgressBar />
       <div className="flex items-center gap-1 justify-end md:justify-between h-18 w-full px-7">
         <MainLogo addClass={"ml-auto md:m-0"} addClassText="hidden lg:block" />
-
         <div
           onClick={() => navigateToPath(isLoggedIn ? "/student" : "/auth")}
           className="flex md:hidden items-center gap-3 border border-(--gray-400) rounded-full pr-4 py-0.75 cursor-pointer"
@@ -64,7 +63,6 @@ const Header = () => {
             </div>
           </ActionBtn>
         </div>
-
         <div className="hidden md:flex gap-5 absolute left-1/2 -translate-x-1/2">
           <HeaderNav
             navItems={[
@@ -76,7 +74,6 @@ const Header = () => {
             ]}
           />
         </div>
-
         <ActionBtn
           onClick={() => {
             setMenuIsOpen((prev) => !prev);
@@ -95,7 +92,6 @@ const Header = () => {
             setMenuIsOpen(false);
           }}
         />
-
         <div className="flex gap-2">
           <button
             type="button"

@@ -13,11 +13,14 @@ import { removeItemFromStorages } from "../../utils/removeItemFromStorages";
 import { useDispatch } from "react-redux";
 import { logout } from "../../core/store/slices/authSlice";
 import { useTranslation } from "react-i18next";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import HomeIcon from "../../pages/auth/svg/HomeBtn.svg?react";
 import DangerAlert from "@/common/components/DangerAlert";
 import LogoutConfirmIcon from "./svg/LogoutConfirmIcon.svg?react";
 import SecurityIcon from "./svg/security-settings.svg?react";
+import AccountsModal from "./components/AccountsModal/AccountsModal";
+import { getUserAccounts } from "@/core/services/user/user.service";
+import MultiAccountIcon from "./svg/multiAccount.svg?react";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -62,66 +65,86 @@ const StudentSidebar = ({ onClick }) => {
     navigate("/", { replace: true });
   };
 
-  return (
-    <div className="h-full px-4 py-6 flex flex-col text-(--white)">
-      <div className="flex justify-start lg:justify-center ">
-        <MainLogo addClass="h-8!" />
-      </div>
-      <nav className="flex flex-col gap-2 mt-10">
-        <Link
-          to={"/"}
-          onClick={onClick}
-          className={`px-3 py-3 rounded-xl lg:hidden flex items-center gap-3 text-lg transition-colors hover:bg-(--white)/5 hover:text-(--main-blue`}
-        >
-          <HomeIcon className="size-5" />
+  const { data: accounts } = useQuery({
+    queryKey: ["user", "accounts"],
+    queryFn: getUserAccounts,
+    select: (response) => response.data.accounts,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 10,
+  });
 
-          <span>{t("header.home")}</span>
-        </Link>
-        {sidebarItems.map(({ text, path, Icon }) => (
-          <NavLink
-            key={path}
-            to={path}
+  console.log(accounts);
+
+  return (
+    <div className="h-full px-4 py-6 flex flex-col justify-between text-(--white)">
+      <div>
+        <div className="flex justify-start lg:justify-center">
+          <MainLogo addClass="h-8!" />
+        </div>
+        <nav className="flex flex-col gap-2 mt-10">
+          <Link
+            to={"/"}
             onClick={onClick}
+            className={`px-3 py-3 rounded-xl lg:hidden flex items-center gap-3 text-lg transition-colors hover:bg-(--white)/5 hover:text-(--main-blue`}
+          >
+            <HomeIcon className="size-5" />
+
+            <span>{t("header.home")}</span>
+          </Link>
+          {sidebarItems.map(({ text, path, Icon }) => (
+            <NavLink
+              key={path}
+              to={path}
+              onClick={onClick}
+              className={({ isActive }) =>
+                `px-3 py-3 rounded-xl flex items-center gap-3 text-lg transition-colors ${
+                  isActive
+                    ? "bg-(--white)/10 text-(--main-blue)"
+                    : "hover:bg-(--white)/5 hover:text-(--main-blue)"
+                }`
+              }
+            >
+              <Icon className="size-5" />
+
+              <span>{text}</span>
+            </NavLink>
+          ))}
+          <hr className="border border-(--gray-400)/30 rounded-full w-full" />
+          <NavLink
+            to="/student/security"
             className={({ isActive }) =>
-              `px-3 py-3 rounded-xl flex items-center gap-3 text-lg transition-colors ${
+              `px-3 py-3 rounded-xl flex gap-3 text-lg transition-colors ${
                 isActive
                   ? "bg-(--white)/10 text-(--main-blue)"
                   : "hover:bg-(--white)/5 hover:text-(--main-blue)"
               }`
             }
           >
-            <Icon className="size-5" />
-
-            <span>{text}</span>
+            <SecurityIcon className="size-4.5 mt-0.5" />
+            <span>تنظیمات امنیتی</span>
           </NavLink>
-        ))}
-        <hr className="border border-(--gray-400)/30 rounded-full w-full" />
-        <NavLink
-          to="/student/security"
-          className={({ isActive }) =>
-            `px-3 py-3 rounded-xl flex gap-3 text-lg transition-colors ${
-              isActive
-                ? "bg-(--white)/10 text-(--main-blue)"
-                : "hover:bg-(--white)/5 hover:text-(--main-blue)"
-            }`
-          }
+        </nav>
+      </div>
+      <div className="flex flex-col gap-4 mb-2">
+        <AccountsModal accounts={accounts} handleLogout={handleLogout}>
+          <button className="px-5 py-3 mt-auto flex items-center justify-start gap-4 rounded-full border border-(--white) text-(--white) transition-all hover:bg-(--white)/5 cursor-pointer active:scale-[0.95]">
+            <MultiAccountIcon className="size-5" />
+            <span>حساب‌های کابری</span>
+          </button>
+        </AccountsModal>
+        <DangerAlert
+          onConfirm={handleLogout}
+          title="آیا از خروج خود مطمئن هستید؟"
+          desc="در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمی‌شود."
+          confirmText="خروج از سایت"
+          icon={<LogoutConfirmIcon />}
         >
-          <SecurityIcon className="size-4.5 mt-0.5" />
-          <span>تنظیمات امنیتی</span>
-        </NavLink>
-      </nav>
-      <DangerAlert
-        onConfirm={handleLogout}
-        title="آیا از خروج خود مطمئن هستید؟"
-        desc="در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمی‌شود."
-        confirmText="خروج از سایت"
-        icon={<LogoutConfirmIcon />}
-      >
-        <button className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]">
-          <Logout className="size-5" />
-          <span>{t("sidebar.logout")}</span>
-        </button>
-      </DangerAlert>
+          <button className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]">
+            <Logout className="size-5" />
+            <span>{t("sidebar.logout")}</span>
+          </button>
+        </DangerAlert>
+      </div>
     </div>
   );
 };

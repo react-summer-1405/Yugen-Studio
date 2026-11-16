@@ -67,3 +67,7 @@ export const getNotificationAlerts = () => {
 export const seeNotificationAlert = (id) => {
   return apiClient.patch(`/v2/notification/alert/see/${id}`);
 };
+
+export const getUserAccounts = () => {
+  return apiClient.get("/v2/multiAccount/myAccounts");
+};

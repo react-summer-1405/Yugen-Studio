@@ -3,7 +3,7 @@ import HomeBtn from "../../svg/HomeBtn.svg?react";
 import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
 import AuthNavLink from "../../components/AuthNavLink";
@@ -11,17 +11,10 @@ import AuthBottomContent from "../../components/AuthBottomContent";
 import PasswordFormField from "../../../../common/components/form-fields/PasswordFormField";
 import { useContext, useEffect } from "react";
 import { StepContext } from "../../context/StepContext";
-import { useMutation } from "@tanstack/react-query";
-import { loginUser } from "../../../../core/services/auth/auth.service";
-import { toast } from "@/components/ui/toast";
-import { useDispatch } from "react-redux";
-import { setToken, setUserId } from "../../../../core/store/slices/authSlice";
-import { removeItemFromStorages } from "../../../../utils/removeItemFromStorages";
+import { useLogin } from "@/hook/useLogin";
 
 const validationSchema = Yup.object({
-  phoneOrGmail: Yup.string().required(
-    "وارد کردن ایمیل الزامی است",
-  ),
+  phoneOrGmail: Yup.string().required("وارد کردن ایمیل الزامی است"),
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
 });
 
@@ -31,37 +24,7 @@ const EnterUserInfo = () => {
     setActiveStep(1);
   }, [setActiveStep]);
 
-  const dispatch = useDispatch();
-
-  const navigateToPath = useNavigate();
-
-  const { mutate, isPending } = useMutation({
-    mutationFn: loginUser,
-    onSuccess: (response, formData) => {
-      const token = response?.data?.token;
-      const userId = response?.data?.id;
-
-      removeItemFromStorages("token");
-      removeItemFromStorages("userId");
-
-      const storage = formData.rememberMe ? localStorage : sessionStorage;
-      storage.setItem("token", token);
-      storage.setItem("userId", String(userId));
-
-      dispatch(setToken(token));
-      dispatch(setUserId(userId));
-
-      // nextStep(); will add after knowing how the 2fa api check works
-      navigateToPath("/");
-      toast.success(response?.data?.message);
-    },
-
-    onError: (error) => {
-      toast.error(
-        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
-      );
-    },
-  });
+  const { mutate, isPending } = useLogin();
 
   return (
     <section dir="rtl" className="w-full 2xl:w-3/4">
