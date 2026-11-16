@@ -1,10 +1,7 @@
-import { Link, data } from "react-router-dom";
 import Pagination from "../../../common/components/pagination/Pagination";
 import StudentListLayout from "../components/StudentListLayout";
 import StudentTable from "../components/table/StudentTable";
 import ReservationsTollbar from "./components/ReservationsTollbar";
-import ActionBtn from "../../../common/components/ActionBtn";
-import ViewIcon from "../svg/viewIcon.svg?react";
 import { useQuery } from "@tanstack/react-query";
 import { getMyCoursesReserve } from "../../../core/services/courses/course.service";
 import FetchLoading from "../../../common/components/FetchLoading";
@@ -16,21 +13,10 @@ import { useFilterParams } from "../../../hook/useFilterParams";
 import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
 import { useTranslation } from "react-i18next";
+import { setCardImageUrl } from "@/utils/setCardImageUrl";
 
 const MyReservationsPage = () => {
-  const { t, i18n } = useTranslation("student");
-  const formatDate = (value) => {
-    if (!value) return "";
-
-    return i18n.language === "fa"
-      ? dateConversion(value, "long")
-      : new Intl.DateTimeFormat("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        }).format(new Date(value));
-  };
-
+  const { t } = useTranslation("student");
   const { data } = useUserDetails();
 
   const { get } = useFilterParams();
@@ -66,7 +52,7 @@ const MyReservationsPage = () => {
       endDateUrl: filter.endDate,
       startObject: el.startDate,
       endObject: el.endDate,
-    })
+    }),
   );
 
   if (filter.courseStatus == "true") {
@@ -97,8 +83,8 @@ const MyReservationsPage = () => {
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
           <img
-            src={info.getValue()}
-            alt={info.row.original.name}
+            src={setCardImageUrl(info.getValue())}
+            alt={info.row.original.courseName}
             className="size-full object-cover"
           />
         </div>
@@ -115,12 +101,12 @@ const MyReservationsPage = () => {
     {
       accessorKey: "startDate",
       header: t("dashboard.courses.table.date"),
-      cell: (date) => formatDate(date.getValue()),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
       accessorKey: "endDate",
       header: t("dashboard.courses.table.endDate"),
-      cell: (date) => formatDate(date.getValue()),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
       accessorKey: "accept",
