@@ -9,6 +9,7 @@ const FormField = ({
   addClass = "",
   as = "input",
   maxLength,
+  dir = "rtl",
 }) => {
   return (
     <div className="text-[16px]">
@@ -22,7 +23,7 @@ const FormField = ({
       )}
       <div className="flex gap-2 text-(--text-primary) relative">
         <Field
-          dir="rtl"
+          dir={dir}
           as={as}
           id={name}
           name={name}
@@ -30,7 +31,7 @@ const FormField = ({
           placeholder={placeholder}
           maxLength={maxLength}
           className={`size-full rounded-full px-5 py-3.5 outline-none border border-(--input-border) 
-          bg-transparent focus:border-(--main-blue) placeholder:text-(--input-placeholder) transition-colors ${addClass}`}
+           focus:border-(--main-blue) placeholder:text-(--input-placeholder) transition-colors ${addClass}`}
         />
         {children}
       </div>

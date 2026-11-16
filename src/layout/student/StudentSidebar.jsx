@@ -17,6 +17,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import HomeIcon from "../../pages/auth/svg/HomeBtn.svg?react";
 import DangerAlert from "@/common/components/DangerAlert";
 import LogoutConfirmIcon from "./svg/LogoutConfirmIcon.svg?react";
+import SecurityIcon from "./svg/security-settings.svg?react";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -94,6 +95,20 @@ const StudentSidebar = ({ onClick }) => {
             <span>{text}</span>
           </NavLink>
         ))}
+        <hr className="border border-(--gray-400)/30 rounded-full w-full" />
+        <NavLink
+          to="/student/security"
+          className={({ isActive }) =>
+            `px-3 py-3 rounded-xl flex gap-3 text-lg transition-colors ${
+              isActive
+                ? "bg-(--white)/10 text-(--main-blue)"
+                : "hover:bg-(--white)/5 hover:text-(--main-blue)"
+            }`
+          }
+        >
+          <SecurityIcon className="size-4.5 mt-0.5" />
+          <span>تنظیمات امنیتی</span>
+        </NavLink>
       </nav>
       <DangerAlert
         onConfirm={handleLogout}

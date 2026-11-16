@@ -5,12 +5,13 @@ import ActionBtn from "../../common/components/ActionBtn";
 import MobileMenu from "./components/MobileMenu ";
 import MainLogo from "../../common/components/MainLogo";
 import MenuIcon from "./svg/menu.svg?react";
-import Peppe from "../../common/svg/peppe.svg?react";
 import BottomArrow from "../../common/svg/bottomArrow.svg?react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import HeaderProgressBar from "./components/HeaderProgressBar";
+import { useUserDetails } from "@/hook/useUserDetails";
+import { Avatar } from "radix-ui";
 
 const Header = () => {
   const [menuIsOpen, setMenuIsOpen] = useState(false);
@@ -24,6 +25,7 @@ const Header = () => {
   };
 
   const isLoggedIn = useSelector((state) => !!state.auth.token);
+  const { data: user } = useUserDetails();
 
   const navItems = [
     { title: t("nav.home"), path: "/" },
@@ -39,13 +41,27 @@ const Header = () => {
 
         <div
           onClick={() => navigateToPath(isLoggedIn ? "/student" : "/auth")}
-          className="flex md:hidden items-center gap-2 border border-(--gray-400) rounded-full pr-5 cursor-pointer"
+          className="flex md:hidden items-center gap-3 border border-(--gray-400) rounded-full pr-4 py-0.75 cursor-pointer"
         >
-          <div className="w-5 h-5 flex items-center justify-center">
-            <BottomArrow />
+          <div className="flex items-center justify-center">
+            <BottomArrow className='shrink-0'/>
           </div>
           <ActionBtn>
-            <Peppe />
+            <div className="size-10 rounded-full bg-(--action-bg) overflow-hidden">
+              <Avatar.Root className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--service-bg)">
+                <Avatar.Image
+                  src={user?.currentPictureAddress}
+                  className="size-full object-cover"
+                />
+                <Avatar.Fallback
+                  delayMs={150}
+                  className="flex size-full items-center justify-center bg-(--main-blue)/10 text-md font-bold text-(--main-blue)"
+                >
+                  {`${user?.fName?.[0] ?? ""}${user?.lName?.[0] ?? ""}`.toUpperCase() ||
+                    "?"}
+                </Avatar.Fallback>
+              </Avatar.Root>
+            </div>
           </ActionBtn>
         </div>
 
@@ -66,7 +82,7 @@ const Header = () => {
             setMenuIsOpen((prev) => !prev);
           }}
           addClass={
-            "bg-(--action-bg) md:hidden flex items-center justify-center"
+            "bg-(--action-bg) md:hidden flex items-center justify-center size-14"
           }
         >
           <MenuIcon />
@@ -81,13 +97,13 @@ const Header = () => {
         />
 
         <div className="flex gap-2">
-          {/* <button
+          <button
             type="button"
             onClick={handleChangeLanguage}
             className="cursor-pointer rounded-xl border border-(--gray-400) px-4 py-2 text-(--text-primary)"
           >
             {i18n.language === "fa" ? "EN" : "FA"}
-          </button> */}
+          </button>
           <HeaderActions />
         </div>
         <div className="pointer-events-none absolute top-full inset-x-0 h-5 bg-linear-to-b from-(--page-bg) to-transparent" />

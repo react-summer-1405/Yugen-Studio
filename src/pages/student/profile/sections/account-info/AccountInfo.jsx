@@ -78,8 +78,6 @@ const AccountInfo = () => {
 
   const { data } = useUserDetails();
 
-console.log(data)
-
   return (
     <Formik
       enableReinitialize
@@ -87,7 +85,7 @@ console.log(data)
         id: userId,
         fName: data?.fName ?? "",
         lName: data?.lName ?? "",
-        userAbout: data?.userAbout ?? "", 
+        userAbout: data?.userAbout ?? "",
         homeAdderess: data?.homeAdderess ?? "",
         nationalCode: data?.nationalCode ?? "",
         birthDay: data?.birthDay ? new Date(data.birthDay) : null,

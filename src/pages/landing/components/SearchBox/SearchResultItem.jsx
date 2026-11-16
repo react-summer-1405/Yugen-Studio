@@ -24,12 +24,12 @@ const SearchResultItem = ({ title, Image, describe, cost, id }) => {
           {describe}
         </p>
         <span className="mt-1 block text-sm text-(--text-secondary) md:hidden">
-          {cost}
+          {cost.toLocaleString("fa-IR")}
         </span>
       </div>
 
       <span className="hidden shrink-0 text-sm text-(--text-secondary) md:block">
-        {cost}
+        {cost.toLocaleString("fa-IR")}
       </span>
 
       <span className="size-9 shrink-0 flex items-center justify-center rounded-full bg-(--gray-400)/30 transition-colors group-hover:bg-(--main-blue) group-hover:text-(white)">

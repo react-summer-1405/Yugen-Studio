@@ -11,10 +11,10 @@ import { toast } from "@/components/ui/toast";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
 
 const validationSchema = Yup.object({
-  telegramLink: Yup.string()
+  telegramLink: Yup.string().url('لینک وارد شده معبتر نیست')
     .required("وارد کردن لینک تلگرام الزامی است")
     .trim(),
-  linkdinProfile: Yup.string()
+  linkdinProfile: Yup.string().url('لینک وارد شده معبتر نیست')
     .required("وارد کردن لینک لیندکدین الزامی است")
     .trim(),
 });
@@ -40,11 +40,14 @@ const ProfileLinks = () => {
     },
   });
 
+  console.log(data);
+
   return (
     <Formik
+      enableReinitialize
       initialValues={{
-        telegramLink: "",
-        linkdinProfile: "",
+        telegramLink: data?.telegramLink ?? "",
+        linkdinProfile: data?.linkdinProfile ?? "",
       }}
       validationSchema={validationSchema}
       onSubmit={(value) => {
