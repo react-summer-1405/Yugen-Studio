@@ -24,18 +24,7 @@ import TrashIcon from "./svg/trashIcon.svg?react";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
 
 const FavoriteCoursesPage = () => {
-  const { t, i18n } = useTranslation("student");
-  const formatDate = (value) => {
-    if (!value) return "";
-
-    return i18n.language === "fa"
-      ? dateConversion(value, "long")
-      : new Intl.DateTimeFormat("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        }).format(new Date(value));
-  };
+  const { t, } = useTranslation("student");
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -134,24 +123,23 @@ const FavoriteCoursesPage = () => {
     {
       accessorKey: "course.startTime",
       header: t("dashboard.courses.table.date"),
-      cell: (date) => formatDate(date.getValue()),
+      cell: (date) => dateConversion(date.getValue() , 'long'),
     },
     {
       accessorKey: "course.endTime",
       header: t("dashboard.courses.table.endDate"),
-      cell: (date) => formatDate(date.getValue()),
+      cell: (date) => dateConversion(date.getValue() , 'long'),
     },
     {
       accessorKey: "level",
       header: t("dashboard.courses.table.level"),
-      cell: (info) => (
+      cell: () => (
         <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
           {t("dashboard.favorites.unknown")}
         </span>
       ),
     },
     {
-      id: "actions",
       accessorKey: "courseId",
       header: "",
       cell: (data) => (

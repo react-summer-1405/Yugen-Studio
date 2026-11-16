@@ -22,18 +22,7 @@ import { dateConversion } from "@/utils/dateConversion";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
 
 const FavoriteBlogsPage = () => {
-  const { t, i18n } = useTranslation("student");
-  const formatDate = (value) => {
-    if (!value) return "";
-
-    return i18n.language === "fa"
-      ? dateConversion(value, "long")
-      : new Intl.DateTimeFormat("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        }).format(new Date(value));
-  };
+  const { t } = useTranslation("student");
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -116,7 +105,7 @@ const FavoriteBlogsPage = () => {
     {
       accessorKey: "news.insertDate",
       header: "تاریخ انتشار",
-      cell: (date) => formatDate(date.getValue()),
+      cell: (date) => dateConversion(date.getValue() , 'long'),
     },
     {
       accessorKey: "news.keyword",

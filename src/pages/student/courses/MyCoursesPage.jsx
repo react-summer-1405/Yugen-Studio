@@ -12,13 +12,15 @@ import RefetchButton from "../../../common/components/RefetchButton";
 import { getListViewState } from "../../../utils/getListViewState";
 import { useUserDetails } from "../../../hook/useUserDetails";
 import { useTranslation } from "react-i18next";
+import { dateConversion } from "@/utils/dateConversion";
+import PaymentBtn from "@/common/components/PaymentBtn";
 
 const MyCoursesPage = () => {
   const { t } = useTranslation("student");
 
   const columns = [
     {
-      accessorKey: "image",
+      accessorKey: "tumbImageAddress",
       header: "#",
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
@@ -31,41 +33,65 @@ const MyCoursesPage = () => {
       ),
     },
     {
-      accessorKey: "name",
+      accessorKey: "courseTitle",
       header: t("dashboard.courses.table.courseName"),
     },
     {
-      accessorKey: "teacher",
+      accessorKey: "fullName",
       header: t("dashboard.courses.table.teacher"),
     },
     {
-      accessorKey: "startDate",
+      accessorKey: "course.startTime",
       header: t("dashboard.courses.table.date"),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
-      accessorKey: "endDate",
+      accessorKey: "course.endTime",
       header: t("dashboard.courses.table.endDate"),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
-      accessorKey: "level",
-      header: t("dashboard.courses.table.level"),
+      accessorKey: "cost",
+      header: "قیمت",
+      cell: (cost) => <span>{cost.getValue()?.toLocaleString()}</span>,
+    },
+    {
+      accessorKey: "paymentStatus",
+      header: "وضعیت",
       cell: (info) => (
-        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
+        <span
+          className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap 
+          ${info.getValue() == "پرداخت نشده" ? "bg-(--logout-red)" : "bg-(--main-blue)"}`}
+        >
           {info.getValue()}
         </span>
       ),
     },
     {
-      id: "actions",
+      accessorKey: "courseId",
       header: "",
-      cell: ({ row }) => (
+      cell: (id) => (
         <Link
-          to={`/courses/details/${row.original.id}`}
+          to={`/courses/details/${id.getValue()}`}
           className="text-(--main-blue) hover:opacity-70"
         >
           <ViewIcon className="size-5" />
         </Link>
       ),
+    },
+    {
+      accessorKey: "reserveId",
+      header: "",
+      cell: (info) =>
+        info.row.original.paymentStatus === "پرداخت نشده" ? (
+          <PaymentBtn id={info.getValue()} />
+        ) : (
+          <span
+            className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap bg-(--main-blue)`}
+            >
+              تماشای دوره
+          </span>
+        ),
     },
   ];
 
