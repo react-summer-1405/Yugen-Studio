@@ -1,5 +1,4 @@
 import { Popover } from "radix-ui";
-import ActionBtn from "../ActionBtn";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { getNotificationAlerts } from "@/core/services/user/user.service";
@@ -7,10 +6,13 @@ import NotificationContent from "./NotificationContent";
 import { getListViewState } from "@/utils/getListViewState";
 import { useFilterParams } from "@/hook/useFilterParams";
 import NotificationBell from "@/components/ui/notification-bell";
+import { useSelector } from "react-redux";
 
 const NotificationSection = ({ bellAddClass }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { set } = useFilterParams();
+  const isLoggedIn = useSelector((state) => !!state.auth.token);
+
   const {
     data: notificationAlerts,
     isLoading,
@@ -20,6 +22,7 @@ const NotificationSection = ({ bellAddClass }) => {
     queryKey: ["notificationAlerts", "all"],
     queryFn: getNotificationAlerts,
     select: (response) => response.data,
+    enabled: isLoggedIn,
     staleTime: 1000 * 60 * 5,
     gcTime: 1000 * 60 * 10,
   });

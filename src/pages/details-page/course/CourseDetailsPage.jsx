@@ -11,7 +11,6 @@ import {
   deleteCourseLike,
   getCourseDetails,
   setCourseRating,
-  // deleteCourseReserve,
 } from "../../../core/services/courses/course.service";
 import {
   addCourseComment,
@@ -20,6 +19,8 @@ import {
   getCourseCommentReplies,
   getCourseComments,
   addCourseCommentReply,
+  addCourseCommentDislike,
+  // removeCourseCommentDislike, DOESNT EXIST
 } from "../../../core/services/comments/courseComments.service";
 import { dateConversion } from "../../../utils/dateConversion";
 import DetailsDescription from "../components/description-section/DetailsDescription";
@@ -195,6 +196,7 @@ const CourseDetailsPage = () => {
             rateMutation={rateMutation}
           />
           <CommentsSection
+            isCourse={true}
             getRemoveLikeId={(comment) => comment.id}
             contentId={CourseId}
             contentTitle={course.title}
@@ -223,6 +225,8 @@ const CourseDetailsPage = () => {
             }
             addCommentLikeFn={addCourseCommentLike}
             removeCommentLikeFn={removeCourseCommentLike}
+            addCommentDislikeFn={addCourseCommentDislike}
+            // removeCommentDislikeFn={removeCourseCommentDislike} DOESNT EXIST
           />
         </>
       )}

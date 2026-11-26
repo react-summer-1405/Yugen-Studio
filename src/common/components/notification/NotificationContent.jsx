@@ -3,6 +3,9 @@ import { createNotifListByDate } from "@/utils/createNotifListByDate";
 import NotificationContainer from "./NotificationContainer";
 import NotificationSkeleton from "./NotificationSkeleton";
 import FetchLoading from "../FetchLoading";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { seeNotificationAlert } from "@/core/services/user/user.service";
+import { toast } from "@/components/ui/toast";
 
 const NotificationContent = ({
   newNotifications,
@@ -17,6 +20,23 @@ const NotificationContent = ({
   );
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     itemsStatus;
+
+  const queryClient = useQueryClient();
+
+  const { mutate: readAll, isPending: isReadAllNotifsPending } = useMutation({
+    mutationFn: () =>
+      Promise.allSettled(
+        unSeenNotifications.map((item) => seeNotificationAlert(item.id)),
+      ),
+
+    onSuccess: () => {
+      toast.success("همه اعلان‌ها خوانده شدند");
+      queryClient.invalidateQueries({
+        queryKey: ["notificationAlerts", "all"],
+      });
+    },
+    onError: () => toast.error("خطا در خواندن اعلان‌ها"),
+  });
 
   return (
     <>
@@ -40,23 +60,35 @@ const NotificationContent = ({
           از آخرین فعالیت‌های حسابت باخبر باش.
         </p>
 
-        <div className="w-fit mt-7 flex items-center gap-1 rounded-full bg-(--filter-inputs) p-1">
+        <div className="flex flex-row-reverse justify-between items-end">
           <button
-            onClick={() => set({ key: "NotificationFilter", value: "all" })}
-            className={`rounded-full px-4 py-2 text-xs cursor-pointer ${show === "all" && "bg-(--main-blue) text-(--white)"}`}
+            className="cursor-pointer p-2 hover:bg-(--filter-inputs) transition-colors rounded-full text-sm size-fit text-(--main-blue)"
+            onClick={readAll}
           >
-            همه ({newNotifications?.length})
+            خواندن همه اعلان ها
           </button>
-          <button
-            onClick={() => set({ key: "NotificationFilter", value: "unread" })}
-            className={`rounded-full px-3 py-2 text-xs cursor-pointer ${show === "unread" && "bg-(--main-blue) text-(--white)"}`}
-          >
-            خوانده‌نشده ({unSeenNotifications?.length})
-          </button>
+          <div className="w-fit mt-7 flex items-center gap-1 rounded-full bg-(--filter-inputs) p-1">
+            <button
+              onClick={() => set({ key: "NotificationFilter", value: "all" })}
+              className={`rounded-full px-4 py-2 text-xs cursor-pointer ${show === "all" && "bg-(--main-blue) text-(--white)"}`}
+            >
+              همه ({newNotifications?.length})
+            </button>
+            <button
+              onClick={() =>
+                set({ key: "NotificationFilter", value: "unread" })
+              }
+              className={`rounded-full px-3 py-2 text-xs cursor-pointer ${show === "unread" && "bg-(--main-blue) text-(--white)"}`}
+            >
+              خوانده‌نشده ({unSeenNotifications?.length})
+            </button>
+          </div>
         </div>
       </div>
 
-      {showFetching && <FetchLoading size="size-2" />}
+      {(showFetching || isReadAllNotifsPending) && (
+        <FetchLoading size="size-2" />
+      )}
       <section className="flex flex-col gap-3 py-5 px-2 overflow-y-auto max-h-100 student-scroll">
         {showSkeleton && <NotificationSkeleton />}
         {showError && (

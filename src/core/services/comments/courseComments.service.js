@@ -56,10 +56,11 @@ export const addCourseCommentDislike = (commentId) => {
   });
 };
 
-export const removeCourseCommentDislike = (commentId) => {
-  return apiClient.delete("/Course/RemoveCourseCommentDissLike", {
-    params: {
-      CourseCommandId: commentId,
-    },
-  });
-};
+// doesnt exist in our api yet
+// export const removeCourseCommentDislike = (commentId) => {
+//   return apiClient.delete("/Course/RemoveCourseCommentDissLike", {
+//     params: {
+//       CourseCommandId: commentId,
+//     },
+//   });
+// };
