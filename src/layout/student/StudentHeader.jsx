@@ -13,11 +13,11 @@ const StudentHeader = () => {
     { text: t("header.report"), path: "/report" },
     { text: t("header.contact"), path: "/contact" },
   ];
-  // const handleChangeLanguage = () => {
-  //   const newLanguage = i18n.language === "fa" ? "en" : "fa";
+  const handleChangeLanguage = () => {
+    const newLanguage = i18n.language === "fa" ? "en" : "fa";
 
-  //   i18n.changeLanguage(newLanguage);
-  // };
+    i18n.changeLanguage(newLanguage);
+  };
 
   const { data, isLoading } = useQuery({
     queryKey: ["user", "details"],
@@ -52,7 +52,7 @@ const StudentHeader = () => {
             )}
             {!isLoading && `${data?.fName || ""} ${data?.lName || ""}`}
           </span>
-          <span className="text-sm text-(--white)/70">{t("header.role")}</span>
+          <span className="text-sm text-(--white)/70">{t("header.role")} </span>
         </div>
       </div>
 
@@ -69,14 +69,17 @@ const StudentHeader = () => {
       </nav>
 
       <div className="justify-self-end flex gap-2">
-        {/* <button
+        <button
           type="button"
           onClick={handleChangeLanguage}
           className="cursor-pointer bg-(--action-bg) px-4 py-2 rounded-xl"
         >
           {i18n.language === "fa" ? "EN" : "FA"}
-        </button> */}
-        <HeaderActions addClass="flex" bellAddClass="bg-(--action-bg) hidden!" />
+        </button>
+        <HeaderActions
+          addClass="flex"
+          bellAddClass="bg-(--action-bg) hidden!"
+        />
         <MobileModeSideNav />
       </div>
     </header>

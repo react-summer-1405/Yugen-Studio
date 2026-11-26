@@ -11,6 +11,7 @@ import { RegisterContext } from "../context/RegisterContext";
 import { useMutation } from "@tanstack/react-query";
 import { registerUser } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
+import { useLogin } from "@/hook/useLogin";
 
 const validationSchema = Yup.object({
   phoneNumber: Yup.string()
@@ -20,14 +21,19 @@ const validationSchema = Yup.object({
 });
 
 const CompleteRegister = () => {
-  const navigateTo = useNavigate();
-
   const { registerData } = useContext(RegisterContext);
+  const { mutate: LoginWithData } = useLogin({
+    showToast: false,
+  });
 
-  const { mutate, isPending } = useMutation({
+  const { mutate: RegisterData, isPending: isRegisterPending } = useMutation({
     mutationFn: registerUser,
-    onSuccess: () => {
-      navigateTo("/auth/login");
+    onSuccess: (_, formData) => {
+      LoginWithData({
+        phoneOrGmail: registerData.gmail,
+        password: formData.password,
+        rememberMe: true,
+      });
       toast.success("اکانت شما با موفقیت ساخته شد");
     },
     onError: () => {
@@ -48,7 +54,7 @@ const CompleteRegister = () => {
         initialValues={{ phoneNumber: "", password: "" }}
         validationSchema={validationSchema}
         onSubmit={(formData) => {
-          mutate({
+          RegisterData({
             ...registerData,
             ...formData,
           });
@@ -64,7 +70,7 @@ const CompleteRegister = () => {
           <PasswordFormField />
           <div>
             <FormSumbitBtn
-              isPending={isPending}
+              isPending={isRegisterPending}
               buttonText="تایید"
               loadingText="در حال تایید..."
             />

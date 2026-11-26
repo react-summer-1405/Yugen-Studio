@@ -9,6 +9,7 @@ import { CommentsContext } from "./context/CommentsContext";
 import CommentCardSkeleton from "./components/CommentCardSkeleton";
 
 const CommentsSection = ({
+  isCourse,
   contentTitle,
   contentId,
   addCommentFn,
@@ -19,6 +20,8 @@ const CommentsSection = ({
   addCommentLikeFn,
   removeCommentLikeFn,
   getRemoveLikeId,
+  addCommentDislikeFn,
+  // removeCommentDislikeFn, DOESNT EXIST
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNewCommentFormOpen, setIsNewCommentFormOpen] = useState(false);
@@ -92,6 +95,7 @@ const CommentsSection = ({
 
       <CommentsContext.Provider
         value={{
+          isCourse, 
           isModalOpen,
           setIsModalOpen,
           isNewCommentFormOpen,
@@ -108,6 +112,8 @@ const CommentsSection = ({
           addCommentLikeFn,
           removeCommentLikeFn,
           getRemoveLikeId,
+          addCommentDislikeFn,
+          // removeCommentDislikeFn, DOESNT EXIST
           optimisticComments,
         }}
       >

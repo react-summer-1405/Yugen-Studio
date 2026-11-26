@@ -10,6 +10,7 @@ import SecurityField from "./components/SecurityField";
 import TelegramIcon from "../svg/telegram.svg?react";
 import EmailIcon from "../svg/email.svg?react";
 import { updateSecuritySettings } from "@/core/services/security/security.service";
+import SecuritySettingsSkeleton from "./components/SecuritySettingsSkeleton";
 
 const validationSchema = Yup.object({
   recoveryEmail: Yup.string()
@@ -44,10 +45,7 @@ const SecuritySettings = () => {
   });
 
   return isLoading ? (
-    <div className="p-3 sm:p-10">
-      <div className="h-8 w-45 rounded-lg bg-(--skeleton-bg) animate-pulse" />
-      <div className="mt-8 h-90 max-w-225 rounded-2xl bg-(--skeleton-bg) animate-pulse" />
-    </div>
+    <SecuritySettingsSkeleton />
   ) : isError ? (
     <RefetchButton />
   ) : (
@@ -75,12 +73,14 @@ const SecuritySettings = () => {
         validationSchema={validationSchema}
         onSubmit={(values) => {
           mutate(values);
-          console.log(values);
         }}
       >
         {({ dirty, values, setFieldValue }) => (
           <Form className="flex flex-col gap-4">
-            <div disabled={isPending} className="flex flex-col gap-3 sm:gap-5">
+            <fieldset
+              disabled={isPending}
+              className="flex flex-col gap-3 sm:gap-5"
+            >
               <SecurityField
                 label="ایمیل بازیابی"
                 desc="ایمیلی که در صورت نیاز برای بازیابی حساب کاربری استفاده می‌شود."
@@ -116,7 +116,7 @@ const SecuritySettings = () => {
                   <Switch.Thumb className="absolute right-1 top-1 size-6 rounded-full bg-white shadow-md transition-transform data-[state=checked]:-translate-x-6" />
                 </Switch.Root>
               </div>
-            </div>
+            </fieldset>
             <div className="flex justify-end">
               <button
                 type={dirty ? "submit" : "button"}
