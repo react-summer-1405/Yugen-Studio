@@ -14,6 +14,7 @@ import { useUserDetails } from "../../../hook/useUserDetails";
 import { useTranslation } from "react-i18next";
 import { dateConversion } from "@/utils/dateConversion";
 import PaymentBtn from "@/common/components/PaymentBtn";
+import { setCardImageUrl } from "@/utils/setCardImageUrl";
 
 const MyCoursesPage = () => {
   const { t } = useTranslation("student");
@@ -25,7 +26,7 @@ const MyCoursesPage = () => {
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
           <img
-            src={info.getValue()}
+            src={setCardImageUrl(info.getValue())}
             alt={info.row.original.name}
             className="size-full object-cover"
           />

@@ -53,11 +53,11 @@ const DashboardReservations = ({ percentage }) => {
       ),
     },
     {
-      id: "actions",
+      accessorKey: "courseId",
       header: "",
       cell: (id) => (
         <Link
-          to={`/courses/details/${id}`}
+          to={`/courses/details/${id.getValue()}`}
           className="text-(--main-blue) hover:opacity-70"
         >
           <ViewIcon className="size-5" />

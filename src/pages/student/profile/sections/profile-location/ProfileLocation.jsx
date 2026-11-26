@@ -148,12 +148,12 @@ const ProfileLocation = () => {
           type="button"
           disabled={!hasSelectedLocation}
           onClick={() => {
-            if (!data?.birthDay) {
+            if (!user?.birthDay) {
               toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید");
               return;
             }
             mutate({
-              birthDay: data?.birthDay,
+              birthDay: user?.birthDay,
               Latitude: position[0].toFixed(6),
               Longitude: position[1].toFixed(6),
             });
