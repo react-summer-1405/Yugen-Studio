@@ -65,7 +65,7 @@ const StudentSidebar = ({ onClick }) => {
     navigate("/", { replace: true });
   };
 
-  const { data: accounts } = useQuery({
+  const { data: accounts, isLoading: isAccountsLoading } = useQuery({
     queryKey: ["user", "accounts"],
     queryFn: getUserAccounts,
     select: (response) => response.data.accounts,
@@ -126,7 +126,7 @@ const StudentSidebar = ({ onClick }) => {
         </nav>
       </div>
       <div className="flex flex-col gap-4 mb-2">
-        <AccountsModal accounts={accounts} handleLogout={handleLogout}>
+        <AccountsModal accounts={accounts} isAccountsLoading={isAccountsLoading} handleLogout={handleLogout}>
           <button className="px-5 py-3 mt-auto flex items-center justify-start gap-4 rounded-full border border-(--white) text-(--white) transition-all hover:bg-(--white)/5 cursor-pointer active:scale-[0.95]">
             <MultiAccountIcon className="size-5" />
             <span>حساب‌های کابری</span>

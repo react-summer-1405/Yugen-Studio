@@ -9,7 +9,7 @@ import { CommentsContext } from "../../context/CommentsContext";
 
 const mobileSnapPoints = [1];
 
-const CommentsModal = () => {
+const CommentsModal = ({ readOnly = false, buttonClassName }) => {
   const {
     comments,
     isModalOpen,
@@ -25,16 +25,18 @@ const CommentsModal = () => {
 
   const handleModalChange = (open) => {
     setIsModalOpen(open);
-    if (!open) setIsNewCommentFormOpen(false);
+    if (!open && !readOnly) setIsNewCommentFormOpen(false);
   };
 
   const replyQueries = useQueries({
-    queries: (comments ?? []).map((comment) => ({
-      queryKey: ["commentReply", ...commentsQueryKey, comment.id],
-      queryFn: () => getRepliesFn(comment.id),
-      enabled: isModalOpen,
-      staleTime: 5 * 60 * 1000,
-    })),
+    queries: readOnly
+      ? []
+      : (comments ?? []).map((comment) => ({
+          queryKey: ["commentReply", ...commentsQueryKey, comment.id],
+          queryFn: () => getRepliesFn(comment.id),
+          enabled: isModalOpen,
+          staleTime: 5 * 60 * 1000,
+        })),
   });
 
   return (
@@ -49,8 +51,10 @@ const CommentsModal = () => {
     >
       {comments.length > 0 && (
         <OpenCommentsModalBtn
+          addClass={buttonClassName}
+          showArrow={readOnly}
           onClick={() => {
-            setIsNewCommentFormOpen(false);
+            if (!readOnly) setIsNewCommentFormOpen(false);
             handleModalChange(true);
           }}
         />
@@ -69,10 +73,15 @@ const CommentsModal = () => {
               />
             </div>
           )}
-          <CommentsModalHeader contentTitle={contentTitle} modalType={Modal} />
+          <CommentsModalHeader
+            contentTitle={contentTitle}
+            modalType={Modal}
+            title={readOnly && "نظرات شما"}
+          />
           <CommentModalScrollContent
             replyQueries={replyQueries}
             comments={comments}
+            readOnly={readOnly}
           />
         </Modal.Content>
       </Modal.Portal>

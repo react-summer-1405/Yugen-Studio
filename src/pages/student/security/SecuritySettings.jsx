@@ -29,7 +29,6 @@ const SecuritySettings = () => {
   const { data, isLoading, isError } = useUserDetails();
   const queryClient = useQueryClient();
 
-  console.log(data);
   const { mutate, isPending } = useMutation({
     mutationFn: updateSecuritySettings,
     onSuccess: () => {

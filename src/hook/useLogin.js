@@ -1,7 +1,7 @@
 import { toast } from "@/components/ui/toast";
 import { loginUser } from "@/core/services/auth/auth.service";
 import { setToken, setUserId } from "@/core/store/slices/authSlice";
-import { removeItemFromStorages } from "@/utils/removeItemFromStorages";
+import { updateAuthSession } from "@/utils/updateAuthSession";
 import { useMutation } from "@tanstack/react-query";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -16,12 +16,7 @@ export const useLogin = ({ showToast = true } = {}) => {
       const token = response?.data?.token;
       const userId = response?.data?.id;
 
-      removeItemFromStorages("token");
-      removeItemFromStorages("userId");
-
-      const storage = formData.rememberMe ? localStorage : sessionStorage;
-      storage.setItem("token", token);
-      storage.setItem("userId", String(userId));
+      updateAuthSession(token, userId, formData.rememberMe);
 
       dispatch(setToken(token));
       dispatch(setUserId(userId));

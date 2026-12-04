@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useContext, useState } from "react";
 import { CommentsContext } from "../context/CommentsContext";
 
-const CommentReactions = ({ commentInfo }) => {
+const CommentReactions = ({ commentInfo, readOnly = false }) => {
   const {
     isCourse,
     commentsQueryKey,
@@ -12,7 +12,7 @@ const CommentReactions = ({ commentInfo }) => {
     getRemoveLikeId,
     addCommentDislikeFn,
     // removeCommentDislikeFn,
-  } = useContext(CommentsContext);
+  } = readOnly ? {} : useContext(CommentsContext);
 
   const reactionButtonBaseStyle =
     "flex items-center gap-1 size-fit group duration-100 cursor-pointer p-1.5 rounded-full hover:scale-110";
@@ -83,7 +83,7 @@ const CommentReactions = ({ commentInfo }) => {
     isLikePending || isRemoveLikePending || isDislikePending;
   // || isRemoveDislikePending;
 
-  const likeId = getRemoveLikeId(commentInfo);
+  const likeId = readOnly ? null : getRemoveLikeId(commentInfo);
 
   const handleLike = () => {
     if (isReactionPending) return;
@@ -132,11 +132,15 @@ const CommentReactions = ({ commentInfo }) => {
   };
 
   return (
-    <div className="flex items-center gap-0.5">
+    <div
+      className={`flex items-center gap-0.5 ${
+        readOnly ? "pointer-events-none" : ""
+      }`}
+    >
       <button
         type="button"
         onClick={handleLike}
-        disabled={isReactionPending}
+        disabled={readOnly || isReactionPending}
         className={`${reactionButtonBaseStyle} ${isLiked ? "text-(--main-blue) bg-(--main-blue)/15" : "hover:text-(--main-blue)"}`}
       >
         <ThumbsUp
@@ -148,7 +152,7 @@ const CommentReactions = ({ commentInfo }) => {
       <button
         type="button"
         onClick={handleDislike}
-        disabled={isReactionPending}
+        disabled={readOnly || isReactionPending}
         className={`${reactionButtonBaseStyle} ${isDisliked ? "text-(--main-red) bg-(--main-red)/15" : "hover:text-(--main-red)"}`}
       >
         <ThumbsUp

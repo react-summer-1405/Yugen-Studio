@@ -1,8 +1,15 @@
 import { DropdownMenu } from "radix-ui";
+import { useState } from "react";
 
-const LogoutDropdown = ({ handleLogout, LogoutIcon }) => {
+const LogoutDropdown = ({ handleLogout, LogoutIcon, isPending }) => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <DropdownMenu.Root dir="rtl">
+    <DropdownMenu.Root
+      dir="rtl"
+      open={open}
+      onOpenChange={(value) => !isPending && setOpen(value)}
+    >
       <DropdownMenu.Trigger asChild>
         <button
           type="button"
@@ -23,10 +30,14 @@ const LogoutDropdown = ({ handleLogout, LogoutIcon }) => {
           </DropdownMenu.Label>
           <div className="flex items-center gap-2">
             <DropdownMenu.Item
-              onSelect={handleLogout}
+              disabled={isPending}
+              onSelect={(e) => {
+                e.preventDefault();
+                handleLogout();
+              }}
               className="text-center rounded-full bg-(--logout-red) text-(--white) text-xs bold px-6 py-2.5 cursor-pointer outline-none transition hover:opacity-80"
             >
-              خروج از حساب
+              {isPending ? "در حال خروج..." : "خروج از حساب"}
             </DropdownMenu.Item>
             <DropdownMenu.Item className="text-center rounded-full bg-(--filter-inputs) text-(--text-primary) text-xs bold px-6 py-3 cursor-pointer outline-none transition hover:opacity-80">
               انصراف

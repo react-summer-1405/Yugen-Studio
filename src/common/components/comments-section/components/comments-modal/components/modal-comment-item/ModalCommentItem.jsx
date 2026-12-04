@@ -4,12 +4,15 @@ import RetryIcon from "../../../../../../svg/retry.svg?react";
 import CommentUserDetails from "./CommentUserDetails";
 import CommentReactions from "../../../CommentReactions";
 import ModalAddCommentButton from "../comment-modal-content/ModalAddCommentButton";
+import { Link } from "react-router-dom";
 
 const ModalCommentItem = ({
   comment,
   isReply = false,
   replyQuery,
   onMobileReply,
+  readOnly = false,
+  contentLink,
 }) => {
   const [replyOpen, setReplyOpen] = useState(false);
   const [showReplies, setShowReplies] = useState(false);
@@ -28,8 +31,17 @@ const ModalCommentItem = ({
       <h3 className="mt-4 text-lg font-bold ">{comment.title}</h3>
       <p className="mt-2 leading text-(--text-primary)">{comment.describe}</p>
       <div className="flex flex-wrap items-start gap-2 mt-2 mx-1">
-        <CommentReactions commentInfo={comment} />
-        {!isReply && (
+        <CommentReactions commentInfo={comment} readOnly={readOnly} />
+        {contentLink && (
+          <Link
+            to={contentLink}
+            className="flex items-center gap-2 rounded-full border border-(--main-blue) px-3.5 py-2 text-sm text-(--main-blue) transition-all hover:bg-(--main-blue)/10 ms-auto"
+          >
+            {comment.courseId ? "مشاهده دوره" : "مشاهده بلاگ"}
+            <ArrowDown className="size-3 rotate-90" />
+          </Link>
+        )}
+        {!isReply && !readOnly && (
           <>
             <button
               type="button"
