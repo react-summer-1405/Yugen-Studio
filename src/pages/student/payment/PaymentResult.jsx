@@ -2,7 +2,7 @@ import { toast } from "@/components/ui/toast";
 import { coursePaymentStepTwo } from "@/core/services/payment/payment.service";
 import { useFilterParams } from "@/hook/useFilterParams";
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
 const PaymentResult = () => {

@@ -9,13 +9,16 @@ import { getListViewState } from "../../../../utils/getListViewState";
 import FetchLoading from "../../../../common/components/FetchLoading";
 import RefetchButton from "../../../../common/components/RefetchButton";
 import { useTranslation } from "react-i18next";
+import { dateConversion } from "@/utils/dateConversion";
+import PaymentBtn from "@/common/components/PaymentBtn";
+import { useUserDetails } from "@/hook/useUserDetails";
 
 const DashboardCourses = ({ percentage }) => {
   const { t } = useTranslation("student");
 
   const columns = [
     {
-      accessorKey: "image",
+      accessorKey: "tumbImageAddress",
       header: "#",
       cell: (info) => (
         <div className="size-12 rounded-lg overflow-hidden">
@@ -27,24 +30,38 @@ const DashboardCourses = ({ percentage }) => {
         </div>
       ),
     },
-    { accessorKey: "name", header: t("dashboard.courses.table.courseName") },
-    { accessorKey: "teacher", header: t("dashboard.courses.table.teacher") },
-    { accessorKey: "date", header: t("dashboard.courses.table.date") },
     {
-      accessorKey: "level",
-      header: t("dashboard.courses.table.level"),
+      accessorKey: "courseTitle",
+      header: t("dashboard.courses.table.courseName"),
+    },
+    {
+      accessorKey: "course.startTime",
+      header: t("dashboard.courses.table.date"),
+      cell: (date) => dateConversion(date.getValue(), "long"),
+    },
+    {
+      accessorKey: "cost",
+      header: "قیمت",
+      cell: (cost) => <span>{cost.getValue()?.toLocaleString()}</span>,
+    },
+    {
+      accessorKey: "paymentStatus",
+      header: "وضعیت",
       cell: (info) => (
-        <span className="px-3 py-1 rounded-full bg-(--table-level-tb) text-xs text-(--white)">
+        <span
+          className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap 
+          ${info.getValue() == "پرداخت نشده" ? "bg-(--logout-red)" : "bg-(--main-blue)"}`}
+        >
           {info.getValue()}
         </span>
       ),
     },
     {
-      id: "actions",
+      accessorKey: "courseId",
       header: "",
       cell: (id) => (
         <Link
-          to={`/courses/details/${id}`}
+          to={`/courses/details/${id.getValue()}`}
           className="text-(--main-blue) hover:opacity-70"
         >
           <ViewIcon className="size-5" />
@@ -53,7 +70,8 @@ const DashboardCourses = ({ percentage }) => {
     },
   ];
 
-  const { get } = useFilterParams();
+  // const { get } = useFilterParams();
+
   const filter = {
     pageNumber: 1,
     rowsOfPage: 2,
@@ -61,6 +79,7 @@ const DashboardCourses = ({ percentage }) => {
     sortType: null,
     query: null,
   };
+  const { data } = useUserDetails();
 
   const {
     data: courses = [],
@@ -74,7 +93,7 @@ const DashboardCourses = ({ percentage }) => {
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
-    enabled: percentage > 90,
+    enabled: data?.profileCompletionPercentage > 90,
   });
 
   const coursesList = courses?.listOfMyCourses?.slice(0, 3);
@@ -97,9 +116,7 @@ const DashboardCourses = ({ percentage }) => {
       {showError && <RefetchButton onClick={refetch} />}
       <div className="flex-1">
         {showSkeleton && <StudentTable columns={columns} isLoading />}
-        {showList && (
-          <StudentTable data={courses} columns={columns} />
-        )}
+        {showList && <StudentTable data={coursesList} columns={columns} />}
         {showEmpty && !coursesList?.length && (
           <StudentTable columns={columns} />
         )}

@@ -25,6 +25,7 @@ import AboutUs from "../../pages/about-page/AboutUs";
 import TeachersPage from "@/pages/teachers-page/TeachersPage";
 import TeacherDetailsPage from "@/pages/details-page/teacher/TeacherDetailsPage";
 import SecuritySettings from "@/pages/student/security/SecuritySettings";
+import PaymentResult from "@/pages/student/payment/PaymentResult";
 
 const router = createBrowserRouter([
   {
@@ -79,6 +80,7 @@ const router = createBrowserRouter([
       { path: "dashboard", element: <StudentDashboard /> },
       { path: "my-courses", element: <MyCoursesPage /> },
       { path: "reservations", element: <MyReservationsPage /> },
+      { path: "payment/callback/:reserveId", element: <PaymentResult /> },
       {
         path: "favorites",
         children: [
