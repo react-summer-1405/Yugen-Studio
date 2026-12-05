@@ -25,6 +25,11 @@ import AboutUs from "../../pages/about-page/AboutUs";
 import TeachersPage from "@/pages/teachers-page/TeachersPage";
 import TeacherDetailsPage from "@/pages/details-page/teacher/TeacherDetailsPage";
 import PaymentResult from "@/pages/student/payment/PaymentResult";
+import UserPayment from "../../pages/student/my-payments/UserPayment";
+import CourseComparisonPage from "../../pages/course-comparison/CourseComparisonPage";
+import TicketsPage from "../../pages/student/tickets/TicketsPage";
+import CreateTicketPage from "../../pages/student/tickets/CreateTicketPage";
+import TicketChatPage from "../../pages/student/tickets/TicketChatPage";
 
 const router = createBrowserRouter([
   {
@@ -38,6 +43,7 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <CoursePage /> },
           { path: "details/:CourseId", element: <CourseDetailsPage /> },
+          { path: "/courses/compare", element: <CourseComparisonPage /> },
         ],
       },
       {
@@ -80,6 +86,15 @@ const router = createBrowserRouter([
       { path: "my-courses", element: <MyCoursesPage /> },
       { path: "reservations", element: <MyReservationsPage /> },
       { path: "payment/callback/:reserveId", element: <PaymentResult /> },
+      { path: "payments", element: <UserPayment /> },
+      {
+        path: "tickets",
+        children: [
+          { index: true, element: <TicketsPage /> },
+          { path: "create", element: <CreateTicketPage /> },
+          { path: "chat/:id", element: <TicketChatPage /> },
+        ],
+      },
       {
         path: "favorites",
         children: [

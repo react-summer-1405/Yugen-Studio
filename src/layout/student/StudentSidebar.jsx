@@ -21,6 +21,7 @@ import SecurityIcon from "./svg/security-settings.svg?react";
 import AccountsModal from "./components/AccountsModal/AccountsModal";
 import { getUserAccounts } from "@/core/services/user/user.service";
 import MultiAccountIcon from "./svg/multiAccount.svg?react";
+import { MessagesSquare } from "lucide-react";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -51,6 +52,11 @@ const StudentSidebar = ({ onClick }) => {
     },
     { text: t("sidebar.profile"), path: "/student/profile", Icon: UserSquare },
     { text: t("sidebar.payments"), path: "/student/payments", Icon: MoneySend },
+    {
+      text: t("sidebar.tickets"),
+      path: "/student/tickets",
+      Icon: MessagesSquare,
+    },
   ];
 
   const queryClient = useQueryClient();

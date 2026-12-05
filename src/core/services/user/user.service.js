@@ -71,3 +71,6 @@ export const seeNotificationAlert = (id) => {
 export const getUserAccounts = () => {
   return apiClient.get("/v2/multiAccount/myAccounts");
 };
+
+export const getStudentPaymentList = (params) =>
+  apiClient.get("/CoursePayment/StudentUserPayList", { params }); 

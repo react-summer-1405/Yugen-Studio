@@ -1,3 +1,4 @@
+import CompareButton from "../../../CompareButton";
 import CardContainer from "../../CardContainer";
 import CardImage from "../../CardImage";
 import CardTitle from "../../CardTitle";
@@ -23,13 +24,18 @@ const CourseGridCard = ({
         <CardTitle title={title} />
 
         {statusName && levelName && (
-          <div className="absolute top-3 right-3 flex items-center gap-1">
-            <span className="rounded-full bg-(--badge-pink) px-3 py-1 text-sm text-white">
-              {statusName}
-            </span>
-            <span className="rounded-full bg-(--badge-blue) px-3 py-1 text-sm text-white">
-              {levelName}
-            </span>
+          <div className="absolute top-3 right-0 px-3 flex items-center justify-between gap-1 w-full">
+            <div className="flex gap-1 w-fit">
+              <span className="rounded-full bg-(--badge-pink) px-3 py-1 text-sm text-white">
+                {statusName}
+              </span>
+              <span className="rounded-full bg-(--badge-blue) px-3 py-1 text-sm text-white">
+                {levelName}
+              </span>
+            </div>
+            <div className="w-fit">
+              <CompareButton courseId={courseId} />
+            </div>
           </div>
         )}
 
