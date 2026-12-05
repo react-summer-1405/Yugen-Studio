@@ -4,6 +4,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateAuthSession } from "@/utils/updateAuthSession";
 import { useSelector, useDispatch } from "react-redux";
 import { setToken } from "@/core/store/slices/authSlice";
+import { UserPlus, UserX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 export const useAddAccount = () => {
   const userId = useSelector((state) => state.auth.userId);
@@ -27,10 +29,14 @@ export const useAddAccount = () => {
       await queryClient.invalidateQueries({
         queryKey: ["user", "accounts"],
       });
-      toast.success(response?.data?.message);
+      toast.success(response?.data?.message, {
+        icon: toastIcon(UserPlus),
+      });
     },
     onError: (error) => {
-      toast.error(error.response?.data?.message ?? error.message);
+      toast.error(error.response?.data?.message ?? error.message, {
+        icon: toastIcon(UserX),
+      });
     },
   });
 };

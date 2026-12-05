@@ -2,6 +2,8 @@ import { Outlet } from "react-router-dom";
 import AuthVisualPanel from "./components/AuthVisualPanel";
 import { motion } from "motion/react";
 import { scrollReveal } from "@/utils/scrollReveal";
+import { Suspense } from "react";
+import FetchLoading from "@/common/components/FetchLoading";
 
 const AuthLayout = () => {
   return (
@@ -12,7 +14,9 @@ const AuthLayout = () => {
       >
         <AuthVisualPanel />
         <div className="flex flex-1 items-center justify-center">
-          <Outlet />
+          <Suspense fallback={<FetchLoading />}>
+            <Outlet />
+          </Suspense>
         </div>
       </motion.section>
     </main>

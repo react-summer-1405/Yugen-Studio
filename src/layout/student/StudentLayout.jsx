@@ -1,13 +1,17 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import StudentHeader from "./StudentHeader";
 import StudentSidebar from "./StudentSidebar";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
+import { Suspense } from "react";
+import FetchLoading from "@/common/components/FetchLoading";
 
 const StudentLayout = () => {
   const { i18n } = useTranslation();
   const isRTL = i18n.dir() === "rtl";
   const ease = [0.16, 1, 0.3, 1];
+  const { pathname } = useLocation();
+
   return (
     <div className="fixed inset-0 flex overflow-hidden bg-(--student-shell-bg)">
       <motion.aside
@@ -38,7 +42,16 @@ const StudentLayout = () => {
             transition={{ duration: 0.5, delay: 0.2, ease }}
             className="student-scroll flex flex-col h-full w-full min-w-0 overflow-y-auto p-4"
           >
-            <Outlet />
+            <Suspense
+              key={pathname}
+              fallback={
+                <div className="flex flex-1 items-center justify-center">
+                  <FetchLoading />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
           </motion.div>
         </motion.main>
       </div>

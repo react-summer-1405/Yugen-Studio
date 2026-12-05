@@ -4,7 +4,6 @@ import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import FormField from "../../../../common/components/form-fields/FormField";
 import FormSumbitBtn from "../../components/FormBtn";
-import { useNavigate } from "react-router-dom";
 import PasswordFormField from "../../../../common/components/form-fields/PasswordFormField";
 import { useContext } from "react";
 import { RegisterContext } from "../context/RegisterContext";
@@ -12,6 +11,8 @@ import { useMutation } from "@tanstack/react-query";
 import { registerUser } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
 import { useLogin } from "@/hook/useLogin";
+import { UserPlus, UserX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
   phoneNumber: Yup.string()
@@ -34,10 +35,14 @@ const CompleteRegister = () => {
         password: formData.password,
         rememberMe: true,
       });
-      toast.success("اکانت شما با موفقیت ساخته شد");
+      toast.success("اکانت شما با موفقیت ساخته شد", {
+        icon: toastIcon(UserPlus),
+      });
     },
     onError: () => {
-      toast.error("خطایی رخ داد، لطفا دوباره تلاش کنید");
+      toast.error("خطایی رخ داد، لطفا دوباره تلاش کنید", {
+        icon: toastIcon(UserX),
+      });
     },
   });
 

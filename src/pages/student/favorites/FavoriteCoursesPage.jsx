@@ -22,9 +22,11 @@ import { useTranslation } from "react-i18next";
 import DangerAlert from "@/common/components/DangerAlert";
 import TrashIcon from "./svg/trashIcon.svg?react";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
+import { HeartOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const FavoriteCoursesPage = () => {
-  const { t, } = useTranslation("student");
+  const { t } = useTranslation("student");
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -55,6 +57,9 @@ const FavoriteCoursesPage = () => {
     onSuccess: (response) => {
       toast.success(
         response?.data?.message || t("dashboard.favorites.success"),
+        {
+          icon: toastIcon(HeartOff),
+        },
       );
 
       return queryClient.invalidateQueries({
@@ -65,6 +70,9 @@ const FavoriteCoursesPage = () => {
     onError: (error) => {
       toast.error(
         error?.response?.data?.message || t("dashboard.favorites.error"),
+        {
+          icon: toastIcon(HeartOff),
+        },
       );
     },
   });
@@ -114,7 +122,9 @@ const FavoriteCoursesPage = () => {
     {
       accessorKey: "courseTitle",
       header: t("dashboard.courses.table.courseName"),
-      cell: (title) => <div className="max-w-70 truncate">{title.getValue()}</div>
+      cell: (title) => (
+        <div className="max-w-70 truncate">{title.getValue()}</div>
+      ),
     },
     {
       accessorKey: "teacheName",
@@ -123,12 +133,12 @@ const FavoriteCoursesPage = () => {
     {
       accessorKey: "course.startTime",
       header: t("dashboard.courses.table.date"),
-      cell: (date) => dateConversion(date.getValue() , 'long'),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
       accessorKey: "course.endTime",
       header: t("dashboard.courses.table.endDate"),
-      cell: (date) => dateConversion(date.getValue() , 'long'),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
       accessorKey: "level",

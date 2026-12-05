@@ -6,6 +6,8 @@ import FetchLoading from "../FetchLoading";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { seeNotificationAlert } from "@/core/services/user/user.service";
 import { toast } from "@/components/ui/toast";
+import { BellRing, BellOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const NotificationContent = ({
   newNotifications,
@@ -30,12 +32,17 @@ const NotificationContent = ({
       ),
 
     onSuccess: () => {
-      toast.success("همه اعلان‌ها خوانده شدند");
+      toast.success("همه اعلان‌ها خوانده شدند", {
+        icon: toastIcon(BellRing),
+      });
       queryClient.invalidateQueries({
         queryKey: ["notificationAlerts", "all"],
       });
     },
-    onError: () => toast.error("خطا در خواندن اعلان‌ها"),
+    onError: () =>
+      toast.error("خطا در خواندن اعلان‌ها", {
+        icon: toastIcon(BellOff),
+      }),
   });
 
   return (

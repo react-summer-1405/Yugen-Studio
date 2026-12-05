@@ -7,6 +7,8 @@ import NoCommentsFoundCard from "./components/NoCommentsFoundCard";
 import CommentsModal from "./components/comments-modal/CommentsModal";
 import { CommentsContext } from "./context/CommentsContext";
 import CommentCardSkeleton from "./components/CommentCardSkeleton";
+import { MessageSquare, MessageSquareOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const CommentsSection = ({
   isCourse,
@@ -72,8 +74,9 @@ const CommentsSection = ({
         setOptimisticComments((prev) =>
           prev.filter((comment) => comment.id !== context?.id),
         );
-
-        toast.error(error?.response?.data?.message || "خطا در ثبت کامنت");
+        toast.error(error?.response?.data?.message || "خطا در ثبت کامنت", {
+          icon: toastIcon(MessageSquareOff),
+        });
       },
     });
 
@@ -83,7 +86,9 @@ const CommentsSection = ({
   } = useMutation({
     mutationFn: addCommentReplyFn,
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در ثبت پاسخ");
+      toast.error(error?.response?.data?.message || "خطا در ثبت پاسخ", {
+        icon: toastIcon(MessageSquareOff),
+      });
     },
   });
 
@@ -95,7 +100,7 @@ const CommentsSection = ({
 
       <CommentsContext.Provider
         value={{
-          isCourse, 
+          isCourse,
           isModalOpen,
           setIsModalOpen,
           isNewCommentFormOpen,

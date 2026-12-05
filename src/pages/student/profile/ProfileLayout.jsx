@@ -1,5 +1,7 @@
 import { Outlet } from "react-router-dom";
 import ProfileSideNav from "./components/ProfileSideNav";
+import { Suspense } from "react";
+import FetchLoading from "@/common/components/FetchLoading";
 
 const ProfileLayout = () => {
   return (
@@ -10,7 +12,15 @@ const ProfileLayout = () => {
         <ProfileSideNav />
 
         <div className="min-w-0 flex-1 ">
-          <Outlet />
+          <Suspense
+            fallback={
+              <div className="min-h-60 flex items-center justify-center">
+                <FetchLoading />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </div>
       </div>
     </div>

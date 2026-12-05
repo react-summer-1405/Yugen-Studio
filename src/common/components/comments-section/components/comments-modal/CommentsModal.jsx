@@ -60,7 +60,7 @@ const CommentsModal = ({ readOnly = false, buttonClassName }) => {
         />
       )}
       <Modal.Portal>
-        <Modal.Overlay className="fixed inset-0 z-200 bg-black/60" />
+        <Modal.Overlay className="fixed inset-0 z-200 bg-black/60 backdrop-blur-xs reserve-overlay" />
         <Modal.Content
           dir="rtl"
           className="reserve-sheet fixed top-1/2 left-1/2 z-300 flex size-full lg:w-[60%] lg:h-[80%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-t-4xl lg:rounded-4xl bg-(--page-bg) p-6 text-(--text-primary)"

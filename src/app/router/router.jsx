@@ -1,31 +1,104 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
+import { lazy } from "react";
+
 import MainLayout from "../../layout/MainLayout/MainLayout";
 import AuthLayout from "../../layout/auth/AuthLayout";
-import CoursePage from "../../pages/lists-page/course/CoursePage";
-import Landing from "../../pages/landing/Landing";
-import LoginSection from "../../pages/auth/LoginSection/LoginSection";
-import RegisterSection from "../../pages/auth/RegisterSection/RegisterSection";
-import BlogPage from "../../pages/lists-page/blog/BlogPage";
 import StudentLayout from "../../layout/student/StudentLayout";
-import StudentDashboard from "../../pages/student/dashboard/StudentDashboard";
-import CourseDetailsPage from "../../pages/details-page/course/CourseDetailsPage";
-import MyCoursesPage from "../../pages/student/courses/MyCoursesPage";
-import FavoriteCoursesPage from "../../pages/student/favorites/FavoriteCoursesPage";
-import FavoriteBlogsPage from "../../pages/student/favorites/FavoriteBlogsPage";
-import MyReservationsPage from "../../pages/student/reservations/MyReservationsPage";
-import ProfileLayout from "../../pages/student/profile/ProfileLayout";
-import AccountInfo from "../../pages/student/profile/sections/account-info/AccountInfo";
-import ProfilePhotos from "../../pages/student/profile/sections/profile-photos/ProfilePhotos";
-import ProfileLocation from "../../pages/student/profile/sections/profile-location/ProfileLocation";
-import ProfileLinks from "../../pages/student/profile/sections/profile-links/ProfileLinks";
-import NotFoundPage from "../../pages/not-found-page/NotFoundPage";
-import BlogsDetailsPage from "../../pages/details-page/blog/BlogDetailsPage";
-import ForgotPassSection from "../../pages/auth/ForgotPassSection/ForgotPassSection";
-import AboutUs from "../../pages/about-page/AboutUs";
-import TeachersPage from "@/pages/teachers-page/TeachersPage";
-import TeacherDetailsPage from "@/pages/details-page/teacher/TeacherDetailsPage";
-import SecuritySettings from "@/pages/student/security/SecuritySettings";
-import PaymentResult from "@/pages/student/payment/PaymentResult";
+
+const CoursePage = lazy(
+  () => import("../../pages/lists-page/course/CoursePage"),
+);
+
+const Landing = lazy(() => import("../../pages/landing/Landing"));
+
+const LoginSection = lazy(
+  () => import("../../pages/auth/LoginSection/LoginSection"),
+);
+
+const RegisterSection = lazy(
+  () => import("../../pages/auth/RegisterSection/RegisterSection"),
+);
+
+const BlogPage = lazy(() => import("../../pages/lists-page/blog/BlogPage"));
+
+const StudentDashboard = lazy(
+  () => import("../../pages/student/dashboard/StudentDashboard"),
+);
+
+const CourseDetailsPage = lazy(
+  () => import("../../pages/details-page/course/CourseDetailsPage"),
+);
+
+const MyCoursesPage = lazy(
+  () => import("../../pages/student/courses/MyCoursesPage"),
+);
+
+const FavoriteCoursesPage = lazy(
+  () => import("../../pages/student/favorites/FavoriteCoursesPage"),
+);
+
+const FavoriteBlogsPage = lazy(
+  () => import("../../pages/student/favorites/FavoriteBlogsPage"),
+);
+
+const MyReservationsPage = lazy(
+  () => import("../../pages/student/reservations/MyReservationsPage"),
+);
+
+const ProfileLayout = lazy(
+  () => import("../../pages/student/profile/ProfileLayout"),
+);
+
+const AccountInfo = lazy(
+  () => import("../../pages/student/profile/sections/account-info/AccountInfo"),
+);
+
+const ProfilePhotos = lazy(
+  () =>
+    import("../../pages/student/profile/sections/profile-photos/ProfilePhotos"),
+);
+
+const ProfileLocation = lazy(
+  () =>
+    import("../../pages/student/profile/sections/profile-location/ProfileLocation"),
+);
+
+const ProfileLinks = lazy(
+  () =>
+    import("../../pages/student/profile/sections/profile-links/ProfileLinks"),
+);
+
+const NotFoundPage = lazy(
+  () => import("../../pages/not-found-page/NotFoundPage"),
+);
+
+const BlogsDetailsPage = lazy(
+  () => import("../../pages/details-page/blog/BlogDetailsPage"),
+);
+
+const ForgotPassSection = lazy(
+  () => import("../../pages/auth/ForgotPassSection/ForgotPassSection"),
+);
+
+const AboutUs = lazy(() => import("../../pages/about-page/AboutUs"));
+
+const TeachersPage = lazy(() => import("@/pages/teachers-page/TeachersPage"));
+
+const TeacherDetailsPage = lazy(
+  () => import("@/pages/details-page/teacher/TeacherDetailsPage"),
+);
+
+const SecuritySettings = lazy(
+  () => import("@/pages/student/security/SecuritySettings"),
+);
+
+const PaymentResult = lazy(
+  () => import("@/pages/student/payment/PaymentResult"),
+);
+
+const StudentSchedulePage = lazy(
+  () => import("@/pages/student/schedule/StudentSchedulePage"),
+);
 
 const router = createBrowserRouter([
   {
@@ -79,6 +152,7 @@ const router = createBrowserRouter([
       { index: true, element: <Navigate to={"dashboard"} replace /> },
       { path: "dashboard", element: <StudentDashboard /> },
       { path: "my-courses", element: <MyCoursesPage /> },
+      { path: "schedule", element: <StudentSchedulePage /> },
       { path: "reservations", element: <MyReservationsPage /> },
       { path: "payment/callback/:reserveId", element: <PaymentResult /> },
       {

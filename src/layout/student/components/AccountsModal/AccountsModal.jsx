@@ -39,7 +39,7 @@ const AccountsModal = ({
       <Dialog.Trigger asChild>{children}</Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-100 bg-black/40 backdrop-blur-xs reserve-overlay" />
 
         <Dialog.Content
           dir="rtl"

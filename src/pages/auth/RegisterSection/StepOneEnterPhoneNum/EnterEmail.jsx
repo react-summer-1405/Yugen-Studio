@@ -14,6 +14,8 @@ import { RegisterContext } from "../context/RegisterContext";
 import { useMutation } from "@tanstack/react-query";
 import { sendVerifyMessage } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
+import { toastIcon } from "@/utils/toastIcon";
+import { MailCheck, MailX } from "lucide-react";
 
 const validationSchema = Yup.object({
   gmail: Yup.string()
@@ -39,11 +41,16 @@ const EnterEmail = () => {
         gmail: formData.gmail,
       }));
 
-      toast.success("کد تایید برای شما ارسال شد");
+      toast.success("کد تایید برای شما ارسال شد", {
+        icon: toastIcon(MailCheck),
+      });
     },
     onError: (error) => {
       toast.error(
         error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+        {
+          icon: toastIcon(MailX),
+        },
       );
     },
   });

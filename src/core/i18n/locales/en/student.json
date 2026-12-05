@@ -15,7 +15,8 @@
     "profile": "Profile",
     "payments": "Payments",
     "logout": "Log Out",
-    "logoutSuccess": "You have successfully logged out"
+    "logoutSuccess": "You have successfully logged out",
+    "schedule": "Class Schedule"
   },
 
   "dashboard": {

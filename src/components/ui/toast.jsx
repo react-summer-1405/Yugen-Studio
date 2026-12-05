@@ -113,7 +113,7 @@ function Glyph({ type, reduced, delay }) {
   );
 }
 
-function ToastIcon({ type }) {
+function ToastIcon({ type, icon }) {
   const reduced = useReducedMotion() ?? false;
   // only the first icon waits for the toast to land; a promise swap animates right away
   const [arrivingType] = useState(type);
@@ -152,7 +152,7 @@ function ToastIcon({ type }) {
           transition={reduced ? INSTANT : { ...POP, delay }}
           className="absolute inset-0 grid place-items-center"
         >
-          <Glyph type={type} reduced={reduced} delay={delay} />
+          {icon ?? <Glyph type={type} reduced={reduced} delay={delay} />}
         </motion.span>
       </AnimatePresence>
     </motion.span>
@@ -183,6 +183,7 @@ export function ToastCard({
   title,
   description,
   action,
+  icon,
   dismissible = true,
   className,
   ...props
@@ -228,7 +229,7 @@ export function ToastCard({
         )}
         {/* sonner squeezes back toasts to the front one's height, so their content hides */}
         <div className="flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-300 group-data-[expanded=false]/toast:group-data-[front=false]/toast:opacity-0 motion-reduce:transition-none">
-          {type !== "default" && <ToastIcon type={type} />}
+          {type !== "default" && <ToastIcon type={type} icon={icon} />}
           <div
             className={cn(
               "flex min-h-9 min-w-0 flex-1 flex-col justify-center",
@@ -292,7 +293,7 @@ export function ToastCard({
   );
 }
 
-function show(type, title, { description, action, ...options } = {}) {
+function show(type, title, { description, action, icon, ...options } = {}) {
   return sonner.custom(
     (id) => (
       <ToastCard
@@ -300,6 +301,7 @@ function show(type, title, { description, action, ...options } = {}) {
         type={type}
         title={title}
         description={description}
+        icon={icon}
         action={action}
         dismissible={options.dismissible}
       />

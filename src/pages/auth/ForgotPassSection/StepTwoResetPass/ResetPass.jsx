@@ -10,6 +10,8 @@ import { resetPassword } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
 import { useContext } from "react";
 import { ForgotPassContext } from "../context/ForgotPassContext";
+import { KeyRound, ShieldAlert } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
   password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
@@ -27,16 +29,22 @@ const ResetPass = () => {
     onSuccess: (response) => {
       if (response.data.success) {
         localStorage.removeItem("resetPasswordEmail");
-        toast.success(response.data.message);
+        toast.success(response?.data?.message, {
+          icon: toastIcon(KeyRound),
+        });
         navigateTo("/auth/login");
         localStorage.removeItem("resetPasswordEmail");
       } else {
-        toast.error(response.data.message);
+        toast.error(response?.data?.message, {
+          icon: toastIcon(ShieldAlert),
+        });
       }
     },
 
     onError: (error) => {
-      toast.error(error.response?.data?.message ?? "خطایی رخ داد");
+      toast.error(error.response?.data?.message ?? "خطایی رخ داد", {
+        icon: toastIcon(ShieldAlert),
+      });
     },
   });
 

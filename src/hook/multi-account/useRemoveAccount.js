@@ -4,6 +4,8 @@ import { updateAuthSession } from "@/utils/updateAuthSession";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useDispatch, useSelector } from "react-redux";
 import { setToken } from "@/core/store/slices/authSlice";
+import { UserMinus, UserX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 export const useRemoveAccount = () => {
   const dispatch = useDispatch();
@@ -22,10 +24,14 @@ export const useRemoveAccount = () => {
         queryKey: ["user", "accounts"],
       });
 
-      toast.success(response.data?.message ?? "حساب کاربری حذف شد");
+      toast.success(response.data?.message ?? "حساب کاربری حذف شد", {
+        icon: toastIcon(UserMinus),
+      });
     },
     onError: (error) => {
-      toast.error(error.response?.data?.message ?? error.message);
+      toast.error(error.response?.data?.message ?? error.message, {
+        icon: toastIcon(UserX),
+      });
     },
   });
 };

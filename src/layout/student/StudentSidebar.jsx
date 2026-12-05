@@ -21,6 +21,8 @@ import SecurityIcon from "./svg/security-settings.svg?react";
 import AccountsModal from "./components/AccountsModal/AccountsModal";
 import { getUserAccounts } from "@/core/services/user/user.service";
 import MultiAccountIcon from "./svg/multiAccount.svg?react";
+import { toastIcon } from "@/utils/toastIcon";
+import { CalendarDays, LogOut } from "lucide-react";
 
 const StudentSidebar = ({ onClick }) => {
   const { t } = useTranslation("student");
@@ -49,6 +51,11 @@ const StudentSidebar = ({ onClick }) => {
       path: "/student/favorites/blogs",
       Icon: Library,
     },
+    {
+      text: t("sidebar.schedule"),
+      path: "/student/schedule",
+      Icon: CalendarDays,
+    },
     { text: t("sidebar.profile"), path: "/student/profile", Icon: UserSquare },
     { text: t("sidebar.payments"), path: "/student/payments", Icon: MoneySend },
   ];
@@ -61,7 +68,9 @@ const StudentSidebar = ({ onClick }) => {
     dispatch(logout());
     queryClient.clear();
 
-    toast.success(t("sidebar.logoutSuccess"));
+    toast.success(t("sidebar.logoutSuccess"), {
+      icon: toastIcon(LogOut),
+    });
     navigate("/", { replace: true });
   };
 
@@ -87,7 +96,7 @@ const StudentSidebar = ({ onClick }) => {
             onClick={onClick}
             className={`px-3 py-3 rounded-xl lg:hidden flex items-center gap-3 text-lg transition-colors hover:bg-(--white)/5 hover:text-(--main-blue`}
           >
-            <HomeIcon className="size-5" />
+            <HomeIcon className="size-5.5" />
 
             <span>{t("header.home")}</span>
           </Link>
@@ -104,7 +113,7 @@ const StudentSidebar = ({ onClick }) => {
                 }`
               }
             >
-              <Icon className="size-5" />
+              <Icon className="size-5.5" />
 
               <span>{text}</span>
             </NavLink>
@@ -120,15 +129,19 @@ const StudentSidebar = ({ onClick }) => {
               }`
             }
           >
-            <SecurityIcon className="size-4.5 mt-0.5" />
+            <SecurityIcon className="size-5 mt-0.5" />
             <span>تنظیمات امنیتی</span>
           </NavLink>
         </nav>
       </div>
       <div className="flex flex-col gap-4 mb-2">
-        <AccountsModal accounts={accounts} isAccountsLoading={isAccountsLoading} handleLogout={handleLogout}>
+        <AccountsModal
+          accounts={accounts}
+          isAccountsLoading={isAccountsLoading}
+          handleLogout={handleLogout}
+        >
           <button className="px-5 py-3 mt-auto flex items-center justify-start gap-4 rounded-full border border-(--white) text-(--white) transition-all hover:bg-(--white)/5 cursor-pointer active:scale-[0.95]">
-            <MultiAccountIcon className="size-5" />
+            <MultiAccountIcon className="size-5.5" />
             <span>حساب‌های کابری</span>
           </button>
         </AccountsModal>
@@ -140,7 +153,7 @@ const StudentSidebar = ({ onClick }) => {
           icon={<LogoutConfirmIcon />}
         >
           <button className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]">
-            <Logout className="size-5" />
+            <Logout className="size-5.5" />
             <span>{t("sidebar.logout")}</span>
           </button>
         </DangerAlert>

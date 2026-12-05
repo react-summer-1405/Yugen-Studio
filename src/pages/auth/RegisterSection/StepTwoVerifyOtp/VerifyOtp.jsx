@@ -17,6 +17,8 @@ import {
 import { toast } from "@/components/ui/toast";
 import { RegisterContext } from "../context/RegisterContext";
 import OtpInput from "@/components/ui/otp-input";
+import { ShieldCheck, ShieldAlert, MailCheck, MailX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
   verifyCode: Yup.string()
@@ -51,7 +53,9 @@ const VerifyOtp = () => {
     onSuccess: (response) => {
       if (response.data.success) {
         setOtpStatus("success");
-        toast.success(response.data?.message ?? "کد شما تایید شد");
+        toast.success(response.data?.message ?? "کد شما تایید شد", {
+          icon: toastIcon(ShieldCheck),
+        });
         timerRef.current = setTimeout(() => {
           nextStep();
         }, 1500);
@@ -59,6 +63,9 @@ const VerifyOtp = () => {
         setOtpStatus("error");
         toast.error(
           response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+          {
+            icon: toastIcon(ShieldAlert),
+          },
         );
       }
     },
@@ -66,6 +73,9 @@ const VerifyOtp = () => {
       setOtpStatus("error");
       toast.error(
         error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+        {
+          icon: toastIcon(ShieldAlert),
+        },
       );
     },
   });
@@ -79,13 +89,17 @@ const VerifyOtp = () => {
       await SendVerifyMessageAsync({
         gmail: registerData.gmail,
       });
-      toast.success("کد تایید دوباره ارسال شد");
+      toast.success("کد تایید دوباره ارسال شد", {
+        icon: toastIcon(MailCheck),
+      });
       return true;
     } catch (error) {
       toast.error(
         error.response?.data?.message ?? "خطایی در ارسال مجدد کد رخ داد",
+        {
+          icon: toastIcon(MailX),
+        },
       );
-
       return false;
     }
   };

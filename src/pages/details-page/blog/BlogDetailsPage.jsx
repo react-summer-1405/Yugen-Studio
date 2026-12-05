@@ -31,6 +31,7 @@ import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkele
 import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
 import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
 import { useUserDetails } from "@/hook/useUserDetails";
+import { Heart, HeartOff, Star } from "lucide-react";
 
 const BlogsDetailsPage = () => {
   const { BlogId } = useParams();
@@ -58,10 +59,10 @@ const BlogsDetailsPage = () => {
   const blog = blogData?.detailsNewsDto;
 
   const { mutate: blogFavorite, isPending: isBlogFavoritePending } =
-    useHeroAction(addBlogFavorite, blogQueryKey);
+    useHeroAction(addBlogFavorite, blogQueryKey, false, Heart);
 
   const { mutate: removeBlogFavorite, isPending: isRemoveBlogFavoritePending } =
-    useHeroAction(deleteBlogFavorite, blogQueryKey);
+    useHeroAction(deleteBlogFavorite, blogQueryKey, false, HeartOff);
 
   const { mutate: likeBlog, isPending: isLikePending } = useHeroAction(
     addBlogLike,
@@ -81,6 +82,8 @@ const BlogsDetailsPage = () => {
   const rateMutation = useHeroAction(
     ({ id, rating }) => setBlogRating({ ContentId: id, RateNumber: rating }),
     blogQueryKey,
+    false,
+    Star,
   );
 
   const blogInfoTableDetails = [

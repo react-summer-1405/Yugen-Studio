@@ -7,6 +7,8 @@ import {
 } from "../../../../../core/services/user/user.service";
 import { toast } from "@/components/ui/toast";
 import Select from "../../../svg/select-img.svg?react";
+import { Trash2, ImageOff, Image, TrashOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const ProfileItems = ({ src, isSelect = false, imageId }) => {
   const queryClient = useQueryClient();
@@ -15,7 +17,9 @@ const ProfileItems = ({ src, isSelect = false, imageId }) => {
     mutationFn: deleteProfileImage,
 
     onSuccess: (response) => {
-      toast.success(response?.data?.message || "عکس با موفقیت حذف شد");
+      toast.success(response?.data?.message || "عکس با موفقیت حذف شد", {
+        icon: toastIcon(Trash2),
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
@@ -23,7 +27,9 @@ const ProfileItems = ({ src, isSelect = false, imageId }) => {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "عملیات نا موفق");
+      toast.error(error?.response?.data?.message || "عملیات نا موفق", {
+        icon: toastIcon(TrashOff),
+      });
     },
   });
 
@@ -31,14 +37,18 @@ const ProfileItems = ({ src, isSelect = false, imageId }) => {
     mutationFn: selectProfileImage,
 
     onSuccess: (response) => {
-      toast.success(response?.data?.message || "عکس با موفقیت انتخاب شد");
+      toast.success(response?.data?.message || "عکس با موفقیت انتخاب شد", {
+        icon: toastIcon(Image),
+      });
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
       });
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "عملیات نا موفق");
+      toast.error(error?.response?.data?.message || "عملیات نا موفق", {
+        icon: toastIcon(ImageOff),
+      });
     },
   });
 
