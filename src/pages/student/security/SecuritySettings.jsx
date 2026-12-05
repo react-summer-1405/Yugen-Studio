@@ -11,6 +11,8 @@ import TelegramIcon from "../svg/telegram.svg?react";
 import EmailIcon from "../svg/email.svg?react";
 import { updateSecuritySettings } from "@/core/services/security/security.service";
 import SecuritySettingsSkeleton from "./components/SecuritySettingsSkeleton";
+import { ShieldCheck, ShieldAlert } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
   recoveryEmail: Yup.string()
@@ -29,18 +31,24 @@ const SecuritySettings = () => {
   const { data, isLoading, isError } = useUserDetails();
   const queryClient = useQueryClient();
 
-  console.log(data);
   const { mutate, isPending } = useMutation({
     mutationFn: updateSecuritySettings,
     onSuccess: () => {
-      toast.success("تنظیمات امنیتی با موفقیت ذخیره شد");
+      toast.success("تنظیمات امنیتی با موفقیت ذخیره شد", {
+        icon: toastIcon(ShieldCheck),
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
       });
     },
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "ذخیره تنظیمات ناموفق بود");
+      toast.error(
+        error?.response?.data?.message || "ذخیره تنظیمات ناموفق بود",
+        {
+          icon: toastIcon(ShieldAlert),
+        },
+      );
     },
   });
 

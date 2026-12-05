@@ -4,7 +4,7 @@ import { useFilterParams } from "../../../hook/useFilterParams";
 import { getPageItems } from "../../../utils/getPageItems";
 import { getListViewState } from "../../../utils/getListViewState";
 import { Link } from "react-router-dom";
-import { ViewIcon } from "lucide-react";
+import Eye from "@/common/svg/view.svg?react"
 import { dateConversion } from "../../../utils/dateConversion";
 import StudentListLayout from "../components/StudentListLayout";
 import Pagination from "../../../common/components/pagination/Pagination";
@@ -104,7 +104,7 @@ const UserPayment = () => {
           to={`/courses/details/${info.getValue()}`}
           className="text-(--main-blue) hover:opacity-70"
         >
-          <ViewIcon className="size-5" />
+          <Eye className="size-5" />
         </Link>
       ),
     },

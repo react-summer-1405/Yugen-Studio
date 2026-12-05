@@ -4,6 +4,8 @@ import { useFilterParams } from "@/hook/useFilterParams";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import { CreditCard, Wallet } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const PaymentResult = () => {
   const { reserveId } = useParams();
@@ -16,11 +18,15 @@ const PaymentResult = () => {
 
     onSuccess: (response) => {
       console.log(response?.data);
-      toast.success(response?.data?.message || "پرداخت موفق");
+      toast.success(response?.data?.message || "پرداخت موفق", {
+        icon: toastIcon(CreditCard),
+      });
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "پرداخت نا موفق");
+      toast.error(error?.response?.data?.message || "پرداخت نا موفق", {
+        icon: toastIcon(Wallet),
+      });
     },
   });
 

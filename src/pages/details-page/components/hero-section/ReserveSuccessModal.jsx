@@ -25,7 +25,7 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
       })}
     >
       <Modal.Portal>
-        <Modal.Overlay className="fixed inset-0 z-200 bg-black/60" />
+        <Modal.Overlay className="fixed inset-0 z-200 bg-black/60 backdrop-blur-xs reserve-overlay" />
 
         <Modal.Content
           dir="rtl"

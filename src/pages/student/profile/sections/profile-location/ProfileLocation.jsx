@@ -2,13 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  getUserDetails,
-  updateUserLocation,
-} from "../../../../../core/services/user/user.service";
+import { updateUserLocation } from "../../../../../core/services/user/user.service";
 import { toast } from "@/components/ui/toast";
-import { data } from "react-router-dom";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
+import { MapPin, MapPinOff, UserX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const MapClickHandler = ({ setPosition }) => {
   useMapEvents({
@@ -45,11 +43,13 @@ const ProfileLocation = () => {
 
   const queryClient = useQueryClient();
 
-  const { mutate, isPending } = useMutation({
+  const { mutate } = useMutation({
     mutationFn: updateUserLocation,
 
     onSuccess: () => {
-      toast.success("اطلاعات لوکیشن با موفقیت ثبت شد");
+      toast.success("اطلاعات لوکیشن با موفقیت ثبت شد", {
+        icon: toastIcon(MapPin),
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
@@ -57,13 +57,17 @@ const ProfileLocation = () => {
     },
 
     onError: (error) => {
-      toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد");
+      toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد", {
+        icon: toastIcon(MapPinOff),
+      });
     },
   });
 
   const handleGetMyLocation = () => {
     if (!navigator.geolocation) {
-      toast.error("خطا در دریافت موقعیت مکانی");
+      toast.error("خطا در دریافت موقعیت مکانی", {
+        icon: toastIcon(MapPinOff),
+      });
       return;
     }
     setIsLocating(true);
@@ -80,9 +84,13 @@ const ProfileLocation = () => {
       (error) => {
         setIsLocating(false);
         if (error.code === 1) {
-          toast.error("لطفاً دسترسی به موقعیت مکانی را فعال کنید");
+          toast.error("لطفاً دسترسی به موقعیت مکانی را فعال کنید", {
+            icon: toastIcon(MapPinOff),
+          });
         } else {
-          toast.error("خطا در دریافت موقعیت مکانی");
+          toast.error("خطا در دریافت موقعیت مکانی", {
+            icon: toastIcon(MapPinOff),
+          });
         }
       },
       {
@@ -149,7 +157,9 @@ const ProfileLocation = () => {
           disabled={!hasSelectedLocation}
           onClick={() => {
             if (!user?.birthDay) {
-              toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید");
+              toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید", {
+                icon: toastIcon(UserX),
+              });
               return;
             }
             mutate({

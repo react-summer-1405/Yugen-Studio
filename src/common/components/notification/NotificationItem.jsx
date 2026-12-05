@@ -3,6 +3,8 @@ import BellIcon from "../../svg/bell1.svg?react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { seeNotificationAlert } from "@/core/services/user/user.service";
 import { toast } from "@/components/ui/toast";
+import { BellOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const NotificationItem = ({ message, seen, insertDate, id }) => {
   const date = new Date(insertDate);
@@ -21,7 +23,9 @@ const NotificationItem = ({ message, seen, insertDate, id }) => {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در مشاهده اعلان");
+      toast.error(error?.response?.data?.message || "خطا در مشاهده اعلان", {
+        icon: toastIcon(BellOff),
+      });
     },
   });
 

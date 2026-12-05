@@ -10,6 +10,8 @@ import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { sendForgotPassMessage } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
+import { MailCheck, MailX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
   email: Yup.string()
@@ -27,11 +29,17 @@ const EnterEmail = () => {
       localStorage.setItem("resetPasswordEmail", formData?.email);
       toast.success(
         response?.data?.message || "صفحه تغییر رمزعبور برای شما ارسال شد",
+        {
+          icon: toastIcon(MailCheck),
+        },
       );
     },
     onError: (error) => {
       toast.error(
         error?.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+        {
+          icon: toastIcon(MailX),
+        },
       );
     },
   });

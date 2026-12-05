@@ -1,6 +1,8 @@
 import { toast } from "@/components/ui/toast";
 import { coursePaymentStepOne } from "@/core/services/payment/payment.service";
 import { useMutation } from "@tanstack/react-query";
+import { Wallet } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const PaymentBtn = ({ id }) => {
   const { mutate: paymentStepOne } = useMutation({
@@ -15,6 +17,9 @@ const PaymentBtn = ({ id }) => {
     onError: (error) => {
       toast.error(
         error?.response?.data?.message || "خطا در شروع فرایند پرداخت",
+        {
+          icon: toastIcon(Wallet),
+        },
       );
     },
   });

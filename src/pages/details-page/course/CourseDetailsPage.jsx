@@ -35,6 +35,7 @@ import AddToFavIcon from "../svg/addToFavIcon.svg?react";
 import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkeleton";
 import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
 import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
+import { Heart, HeartOff, Star, CalendarCheck } from "lucide-react";
 
 const CourseDetailsPage = () => {
   const { CourseId } = useParams();
@@ -59,7 +60,7 @@ const CourseDetailsPage = () => {
   });
 
   const { mutate: courseReserve, isPending: isCourseReservePending } =
-    useHeroAction(addCourseReserve, courseQueryKey);
+    useHeroAction(addCourseReserve, courseQueryKey, false, CalendarCheck);
 
   // const {
   //   mutate: removeCourseReserve,
@@ -67,12 +68,12 @@ const CourseDetailsPage = () => {
   // } = useHeroAction(deleteCourseReserve, courseQueryKey);
 
   const { mutate: courseFavorite, isPending: isCourseFavoritePending } =
-    useHeroAction(addCourseFavorite, courseQueryKey);
+    useHeroAction(addCourseFavorite, courseQueryKey, false, Heart);
 
   const {
     mutate: removeCourseFavorite,
     isPending: isRemoveCourseFavoritePending,
-  } = useHeroAction(deleteCourseFavorite, courseQueryKey);
+  } = useHeroAction(deleteCourseFavorite, courseQueryKey, false, HeartOff);
 
   const { mutate: likeCourse, isPending: isLikePending } = useHeroAction(
     addCourseLike,
@@ -95,6 +96,8 @@ const CourseDetailsPage = () => {
   const rateMutation = useHeroAction(
     ({ id, rating }) => setCourseRating({ ContentId: id, RateNumber: rating }),
     courseQueryKey,
+    false,
+    Star,
   );
 
   const courseInfoTableDetails = [

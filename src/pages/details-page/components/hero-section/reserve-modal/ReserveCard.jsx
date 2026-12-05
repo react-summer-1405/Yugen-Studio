@@ -15,7 +15,7 @@ const ReserveCard = ({ reserveInfo }) => {
   return (
     <article
       dir="rtl"
-      className="mx-auto my-auto flex w-75 flex-col gap-3 reserve-card "
+      className="mx-auto my-auto flex w-75 flex-col gap-3 reserve-card"
     >
       <div className="relative aspect-[1.1/1] w-full overflow-hidden rounded-3xl bg-(--service-bg)">
         <img

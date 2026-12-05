@@ -17,7 +17,7 @@ const DangerAlert = ({
 
       <AlertDialog.Portal>
         <AlertDialog.Overlay
-          className="fixed inset-0 z-100 bg-black/40 backdrop-blur-[2px]"
+          className="fixed inset-0 z-100 bg-black/40 backdrop-blur-xs reserve-overlay"
           onClick={() => setOpen(false)}
         />
 

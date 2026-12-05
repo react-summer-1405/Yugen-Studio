@@ -9,6 +9,8 @@ import { toast } from "@/components/ui/toast";
 import { getListViewState } from "../../../../../utils/getListViewState";
 import FetchLoading from "../../../../../common/components/FetchLoading";
 import ProfileItems from "./ProfileItems";
+import { ImagePlus, ImageOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const ProfilePhotos = () => {
   const { data, isLoading, isError, isFetching } = useUserDetails();
@@ -18,7 +20,9 @@ const ProfilePhotos = () => {
     mutationFn: addProfileImage,
 
     onSuccess: (response) => {
-      toast.success(response?.data?.message || "عکس با موفقیت اضافه شد");
+      toast.success(response?.data?.message || "عکس با موفقیت اضافه شد", {
+        icon: toastIcon(ImagePlus),
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
@@ -26,7 +30,9 @@ const ProfilePhotos = () => {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "عملیات ناموفق");
+      toast.error(error?.response?.data?.message || "عملیات ناموفق", {
+        icon: toastIcon(ImageOff),
+      });
     },
   });
 

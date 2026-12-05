@@ -8,6 +8,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/components/ui/toast";
 import { updateUser } from "../../../../../core/services/user/user.service";
 import { useUserDetails } from "@/hook/useUserDetails";
+import { UserRound, UserX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
   fName: Yup.string()
@@ -64,7 +66,9 @@ const AccountInfo = () => {
     mutationFn: updateUser,
 
     onSuccess: () => {
-      toast.success("اطلاعات با موفقیت ویرایش شد");
+      toast.success("اطلاعات با موفقیت ویرایش شد", {
+        icon: toastIcon(UserRound),
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
@@ -72,7 +76,12 @@ const AccountInfo = () => {
     },
 
     onError: (error) => {
-      toast.error(error.response?.data?.message || "ویرایش اطلاعات ناموفق بود");
+      toast.error(
+        error.response?.data?.message || "ویرایش اطلاعات ناموفق بود",
+        {
+          icon: toastIcon(UserX),
+        },
+      );
     },
   });
 
@@ -95,7 +104,9 @@ const AccountInfo = () => {
       }}
       onSubmit={(value) => {
         if (!userId) {
-          toast.error("شناسه کاربر یافت نشد");
+          toast.error("شناسه کاربر یافت نشد", {
+            icon: toastIcon(UserX),
+          });
           return;
         }
 

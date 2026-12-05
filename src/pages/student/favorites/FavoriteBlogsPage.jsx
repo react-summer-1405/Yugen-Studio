@@ -20,6 +20,8 @@ import DangerAlert from "@/common/components/DangerAlert";
 import TrashIcon from "./svg/trashIcon.svg?react";
 import { dateConversion } from "@/utils/dateConversion";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
+import { HeartOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const FavoriteBlogsPage = () => {
   const { t } = useTranslation("student");
@@ -53,6 +55,9 @@ const FavoriteBlogsPage = () => {
     onSuccess: (response) => {
       toast.success(
         response?.data?.message || t("dashboard.favorites.success"),
+        {
+          icon: toastIcon(HeartOff),
+        },
       );
 
       return queryClient.invalidateQueries({
@@ -63,6 +68,9 @@ const FavoriteBlogsPage = () => {
     onError: (error) => {
       toast.error(
         error?.response?.data?.message || t("dashboard.favorites.error"),
+        {
+          icon: toastIcon(HeartOff),
+        },
       );
     },
   });
@@ -105,7 +113,7 @@ const FavoriteBlogsPage = () => {
     {
       accessorKey: "news.insertDate",
       header: "تاریخ انتشار",
-      cell: (date) => dateConversion(date.getValue() , 'long'),
+      cell: (date) => dateConversion(date.getValue(), "long"),
     },
     {
       accessorKey: "news.keyword",

@@ -16,7 +16,8 @@
     "payments": "پرداخت ها",
     "tickets": "تیکت ها",
     "logout": "خروج از حساب کاربری",
-    "logoutSuccess": "از حساب خود خارج شدید"
+    "logoutSuccess": "از حساب خود خارج شدید",
+    "schedule": "برنامه کلاس‌ها"
   },
 
   "dashboard": {

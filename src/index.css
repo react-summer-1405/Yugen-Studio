@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@plugin "@tailwindcss/typography";
 @import "@fontsource-variable/inter";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -304,22 +304,22 @@ input[type="number"] {
 
 @keyframes reserve-sheet-in {
   from {
-    transform: translateY(100%);
+    transform: translateY(20%) scale(0.98);
     opacity: 0;
   }
   to {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 }
 
 @keyframes reserve-sheet-out {
   from {
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
   to {
-    transform: translateY(100%);
+    transform: translateY(20%) scale(0.98);
     opacity: 0;
   }
 }
@@ -330,6 +330,24 @@ input[type="number"] {
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes reserve-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reserve-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -364,15 +382,23 @@ input[type="number"] {
 }
 
 .reserve-sheet[data-state="open"] {
-  animation: reserve-sheet-in 250ms ease-out;
+  animation: reserve-sheet-in 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .reserve-sheet[data-state="closed"] {
-  animation: reserve-sheet-out 200ms ease-in;
+  animation: reserve-sheet-out 250ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .reserve-card {
   animation: reserve-card-in 250ms ease-in;
+}
+
+.reserve-overlay[data-state="open"] {
+  animation: reserve-overlay-in 200ms ease-out both;
+}
+
+.reserve-overlay[data-state="closed"] {
+  animation: reserve-overlay-out 260ms ease-in-out both;
 }
 
 @keyframes scroll-progress {
@@ -387,6 +413,28 @@ input[type="number"] {
 .scroll-progress {
   animation: scroll-progress linear;
   animation-timeline: scroll();
+}
+
+.student-calendar {
+  --fc-monarch-background: var(--page-bg);
+
+  --fc-monarch-foreground: var(--text-primary);
+  --fc-monarch-muted-foreground: var(--text-secondary);
+  --fc-monarch-faint-foreground: var(--text-secondary);
+
+  --fc-monarch-border: var(--student-border);
+  --fc-monarch-strong-border: var(--student-border);
+
+  --fc-monarch-primary: var(--main-blue);
+  --fc-monarch-primary-foreground: #ffffff;
+
+  --fc-monarch-tertiary: var(--main-blue);
+  --fc-monarch-tertiary-foreground: #ffffff;
+
+  --fc-monarch-popover: var(--page-bg);
+  --fc-monarch-popover-foreground: var(--text-primary);
+
+  --fc-monarch-highlight: #3772ff15;
 }
 
 @theme inline {

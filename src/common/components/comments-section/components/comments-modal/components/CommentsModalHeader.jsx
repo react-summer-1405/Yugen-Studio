@@ -1,14 +1,16 @@
 // import { Dialog } from "radix-ui";
 import CloseIcon from "../../../../../svg/cross.svg?react";
 
-const CommentsModalHeader = ({ contentTitle, modalType }) => {
+const CommentsModalHeader = ({
+  contentTitle,
+  modalType,
+  title = "نظرات دانشجوها و اساتید",
+}) => {
   const Modal = modalType;
   return (
     <header className="flex items-start justify-between gap-4">
       <div className="flex flex-col lg:flex-row lg:flex-nowrap items-start lg:items-center gap-2">
-        <Modal.Title className="text-2xl bold">
-          نظرات دانشجوها و اساتید
-        </Modal.Title>
+        <Modal.Title className="text-2xl bold">{title}</Modal.Title>
         <Modal.Description className="text-sm lg:text-lg text-(--text-secondary)">
           ( {contentTitle} )
         </Modal.Description>

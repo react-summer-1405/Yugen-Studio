@@ -5,7 +5,7 @@ const TeacherCard = ({teacherId , fullName, courseCounts }) => {
     <article className="min-w-100 flex-1 max-w-120 flex flex-col gap-4 shadow-sm p-3 rounded-2xl">
       <div className="h-55 rounded-2xl bg-(--service-bg) overflow-hidden">
         <img
-            src="https://t3.ftcdn.net/jpg/08/12/63/16/360_F_812631683_ek5GhlY2zdlSILJMT7pHFujzi37i4Os4.jpg"
+            src="https://static.vecteezy.com/system/resources/previews/022/149/526/non_2x/closeup-of-male-teacher-with-beard-glasses-books-and-apple-vector.jpg"
             alt={fullName}
             className="size-full object-cover"
           />

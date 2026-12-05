@@ -73,4 +73,19 @@ export const getUserAccounts = () => {
 };
 
 export const getStudentPaymentList = (params) =>
-  apiClient.get("/CoursePayment/StudentUserPayList", { params }); 
+  apiClient.get("/CoursePayment/StudentUserPayList", { params });
+
+export const addAccount = (data) =>
+  apiClient.post("/v2/multiAccount/addAccount", data);
+
+export const activeAccount = (id) =>
+  apiClient.patch(`/v2/multiAccount/activeAccount/${id}`);
+
+export const removeAccount = (id) =>
+  apiClient.patch(`/v2/multiAccount/removeAccount/${id}`);
+
+export const getMyCoursesComments = () =>
+  apiClient.get("/SharePanel/GetMyCoursesComments");
+
+export const getMyNewsComments = () =>
+  apiClient.get("/SharePanel/GetMyNewsComments");

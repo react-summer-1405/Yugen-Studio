@@ -3,18 +3,19 @@ import FormField from "../../../../../common/components/form-fields/FormField";
 import SubmitBtn from "../../../components/SubmitBtn";
 import * as Yup from "yup";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  getUserDetails,
-  updateUserLinks,
-} from "../../../../../core/services/user/user.service";
+import { updateUserLinks } from "../../../../../core/services/user/user.service";
 import { toast } from "@/components/ui/toast";
 import { useUserDetails } from "../../../../../hook/useUserDetails";
+import { Link, Link2Off, UserX } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
 
 const validationSchema = Yup.object({
-  telegramLink: Yup.string().url('لینک وارد شده معبتر نیست')
+  telegramLink: Yup.string()
+    .url("لینک وارد شده معبتر نیست")
     .required("وارد کردن لینک تلگرام الزامی است")
     .trim(),
-  linkdinProfile: Yup.string().url('لینک وارد شده معبتر نیست')
+  linkdinProfile: Yup.string()
+    .url("لینک وارد شده معبتر نیست")
     .required("وارد کردن لینک لیندکدین الزامی است")
     .trim(),
 });
@@ -28,7 +29,9 @@ const ProfileLinks = () => {
     mutationFn: updateUserLinks,
 
     onSuccess: () => {
-      toast.success("عملیات با موفقیت انجام شد");
+      toast.success("عملیات با موفقیت انجام شد", {
+        icon: toastIcon(Link),
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
@@ -36,7 +39,9 @@ const ProfileLinks = () => {
     },
 
     onError: (error) => {
-      toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد");
+      toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد", {
+        icon: toastIcon(Link2Off),
+      });
     },
   });
 
@@ -52,7 +57,9 @@ const ProfileLinks = () => {
       validationSchema={validationSchema}
       onSubmit={(value) => {
         if (!data?.birthDay) {
-          toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید");
+          toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید", {
+            icon: toastIcon(UserX),
+          });
           return;
         }
 

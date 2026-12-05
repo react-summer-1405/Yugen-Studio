@@ -1,11 +1,13 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import PostCommentIcon from "../../../../svg/send.svg?react";
-import SelectEmojiIcon from "../../../../svg/smile.svg?react";
 import CloseIcon from "../../../../../../svg/cross.svg?react";
 import * as Yup from "yup";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { CommentsContext } from "../../../../context/CommentsContext";
 import { toast } from "@/components/ui/toast";
+import { MessageSquare, MessageSquareOff } from "lucide-react";
+import { toastIcon } from "@/utils/toastIcon";
+import EmojiPickerBtn from "@/common/components/EmojiPickerBtn";
 
 const commentValidationSchema = Yup.object({
   commentTitle: Yup.string()
@@ -24,7 +26,9 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
   const commentIconBaseStyle =
     "flex size-10 shrink-0 items-center justify-center rounded-full cursor-pointer transition-all duration-200 active:scale-95";
   const commentFieldBaseStyle =
-    "py-2 bg-transparent px-2 outline-none placeholder:text-(--text-secondary) resize-none";
+    "py-2 bg-transparent px-2 outline-none placeholder:text-(--text-secondary) resize-none field-sizing-content w-full min-w-0 max-w-full min-h-9 max-h-40";
+
+  const [activeField, setActiveField] = useState("commentTitle");
 
   const {
     submitComment,
@@ -42,7 +46,9 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
     try {
       if (isReply) {
         if (!replyToId) {
-          toast.error("شناسه کامنت مشخص نیست");
+          toast.error("شناسه کامنت مشخص نیست", {
+            icon: toastIcon(MessageSquareOff),
+          });
           return;
         }
 
@@ -58,6 +64,9 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
         `${
           isReply ? "جواب" : "نظر"
         } شما ثبت شد و پس از تایید نمایش داده می‌شود.`,
+        {
+          icon: toastIcon(MessageSquare),
+        },
       );
 
       onOpenChange(false);
@@ -74,7 +83,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       validationSchema={commentValidationSchema}
       onSubmit={handleSubmit}
     >
-      {({ values }) => (
+      {({ values, setFieldValue }) => (
         <Form className="relative flex items-center gap-3 rounded-4xl border border-(--main-blue) px-2 py-1 transition-all">
           <button
             type="button"
@@ -93,14 +102,18 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
             >
               <PostCommentIcon className="size-5" />
             </button>
-            <button
-              type="button"
+            <EmojiPickerBtn
               className={`${commentIconBaseStyle} border-2 border-(--gray-400) bg-(--page-bg) text-(--main-blue) hover:border-(--main-blue)`}
-            >
-              <SelectEmojiIcon className="size-5" />
-            </button>
+              onEmojiSelect={(emoji) => {
+                const maxLength = activeField === "commentTitle" ? 100 : 500;
+                const nextValue = values[activeField] + emoji;
+                if (nextValue.length <= maxLength) {
+                  setFieldValue(activeField, nextValue);
+                }
+              }}
+            />
           </div>
-          <div className="flex flex-col w-full">
+          <div className="flex flex-1 min-w-0 flex-col w-full">
             <Field
               name="commentTitle"
               as="textarea"
@@ -108,10 +121,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               maxLength={100}
               placeholder="عنوان نظر خود را بنویسید"
               className={commentFieldBaseStyle}
-              onInput={(e) => {
-                e.currentTarget.style.height = "auto";
-                e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
-              }}
+              onFocus={() => setActiveField("commentTitle")}
             />
             <ErrorMessage
               name="commentTitle"
@@ -135,10 +145,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               maxLength={500}
               placeholder="متن نظر خود را بنویسید"
               className={commentFieldBaseStyle}
-              onInput={(e) => {
-                e.currentTarget.style.height = "auto";
-                e.currentTarget.style.height = `${e.currentTarget.scrollHeight}px`;
-              }}
+              onFocus={() => setActiveField("commentContent")}
             />
             <ErrorMessage
               name="commentContent"

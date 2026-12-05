@@ -2,6 +2,7 @@ import DashboardCourses from "./components/DashboardCourses";
 import DashboardHeader from "./components/DashboardHeader";
 import ProfileCompletionCard from "./components/ProfileCompletionCard";
 import DashboardReservations from "./components/DashboardReservations";
+import MyComments from "./components/dashboard-comments/MyComments";
 import { useUserDetails } from "../../../hook/useUserDetails";
 
 const StudentDashboard = () => {
@@ -17,7 +18,9 @@ const StudentDashboard = () => {
 
       <div className="grid flex-1 grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-9">
-          <DashboardCourses percentage={data?.profileCompletionPercentage ?? 0}/>
+          <DashboardCourses
+            percentage={data?.profileCompletionPercentage ?? 0}
+          />
         </div>
 
         <div className="min-h-52 rounded-2xl bg-(--student-card-bg) p-7 xl:col-span-3">
@@ -29,11 +32,13 @@ const StudentDashboard = () => {
 
       <div className="grid flex-2 grid-cols-1 gap-4 xl:grid-cols-12">
         <div className="xl:col-span-7">
-          <DashboardReservations percentage={data?.profileCompletionPercentage ?? 0}/>
+          <DashboardReservations
+            percentage={data?.profileCompletionPercentage ?? 0}
+          />
         </div>
 
         <div className="min-h-80 rounded-2xl bg-(--student-card-bg) p-4 xl:col-span-5">
-          <h2>نظرات من</h2>
+          <MyComments />
         </div>
       </div>
     </div>
