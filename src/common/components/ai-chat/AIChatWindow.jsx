@@ -11,6 +11,7 @@ import OpenRouterIcon from "./svg/openrouter-color.svg?react";
 import GemmaIcon from "./svg/gemma-color.svg?react";
 import NvidiaIcon from "./svg/nvidia-color.svg?react";
 import BaiduIcon from "./svg/baidu-color.svg?react";
+import OpenAiIcon from "./svg/openai.svg?react";
 import { toast } from "../../../components/ui/toast";
 
 const models = [
@@ -18,13 +19,31 @@ const models = [
     id: "openrouter/free",
     name: "Auto",
     provider: "OpenRouter",
+    apiProvider: "openrouter",
     description: "Automatic free model selection",
     icon: <OpenRouterIcon className="size-4" />,
+  },
+  {
+    id: "openai/gpt-oss-20b",
+    name: "GPT-OSS 20B",
+    provider: "OpenAI",
+    apiProvider: "groq",
+    description: "Fast everyday responses",
+    icon: <OpenAiIcon className="size-4" />,
+  },
+  {
+    id: "openai/gpt-oss-120b",
+    name: "GPT-OSS 120B",
+    provider: "OpenAI",
+    apiProvider: "groq",
+    description: "Advanced reasoning and coding",
+    icon: <OpenAiIcon className="size-4" />,
   },
   {
     id: "google/gemma-4-26b-a4b-it:free",
     name: "Gemma 4 26B",
     provider: "Google",
+    apiProvider: "openrouter",
     description: "General questions and conversations",
     icon: <GemmaIcon className="size-4" />,
   },
@@ -32,6 +51,7 @@ const models = [
     id: "google/gemma-4-31b-it:free",
     name: "Gemma 4 31B",
     provider: "Google",
+    apiProvider: "openrouter",
     description: "Coding and reasoning",
     icon: <GemmaIcon className="size-4" />,
   },
@@ -39,6 +59,7 @@ const models = [
     id: "baidu/ernie-5.5-flash-preview:free",
     name: "ERNIE 5.5 Flash",
     provider: "Baidu",
+    apiProvider: "openrouter",
     description: "Fast responses and coding",
     icon: <BaiduIcon className="size-4" />,
   },
@@ -46,6 +67,7 @@ const models = [
     id: "nvidia/nemotron-3.5-super-vl:free",
     name: "Nemotron 3.5 Super",
     provider: "NVIDIA",
+    apiProvider: "openrouter",
     description: "Balanced speed and reasoning",
     icon: <NvidiaIcon className="size-4" />,
   },
@@ -53,6 +75,7 @@ const models = [
     id: "nvidia/nemotron-3-ultra-550b-a55b:free",
     name: "Nemotron 3 Ultra",
     provider: "NVIDIA",
+    apiProvider: "openrouter",
     description: "Advanced reasoning and complex coding",
     icon: <NvidiaIcon className="size-4" />,
   },
@@ -60,6 +83,7 @@ const models = [
 
 const AIChatWindow = ({ onClose }) => {
   const [model, setModel] = useState("openrouter/free");
+
   const [messages, setMessages] = useState([]);
   const chatArea = useRef(null);
 
@@ -103,16 +127,18 @@ const AIChatWindow = ({ onClose }) => {
     };
 
     const updatedMessages = [...messages, newMessage];
+    const selectedModel = models.find((item) => item.id === model);
 
     setMessages(updatedMessages);
     mutate({
       messages: updatedMessages,
       model,
+      apiProvider: selectedModel.apiProvider,
     });
   };
 
   return (
-    <div className="w-140 max-w-[calc(100vw-40px)] h-170 max-h-[calc(100dvh-200px)] flex flex-col rounded-3xl border border-(--gray-400) bg-(--page-bg) shadow-2xl">
+    <div className="w-160 max-w-[calc(100vw-40px)] h-170 max-h-[calc(100dvh-200px)] flex flex-col rounded-3xl border border-(--gray-400) bg-(--page-bg) shadow-2xl">
       <div className="flex items-center justify-between p-4 border-b border-(--gray-400)">
         <div className="flex items-center gap-3">
           <Sparkles size={22} className="text-(--main-blue)" />

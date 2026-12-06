@@ -387,7 +387,7 @@ function IconButton({
             title={label}
             aria-pressed={pressed}
             className={cn(
-                'relative flex size-8 cursor-pointer items-center justify-center rounded-full outline-none transition-colors hover:bg-black/[0.05] hover:text-black focus-visible:ring-2 focus-visible:ring-black/20 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-white/30',
+                'relative flex size-8 cursor-pointer items-center justify-center rounded-full outline-none transition-colors hover:bg-(--main-blue)/5 hover:text-(--main-blue) focus-visible:ring-2 focus-visible:ring-black/20 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-white/30',
                 className,
             )}
             {...props}
@@ -578,7 +578,7 @@ function StreamingResponse({
                                         label={value === 'up' ? 'Good response' : 'Bad response'}
                                         pressed={active}
                                         onClick={() => vote(value)}
-                                        className={active ? 'text-black dark:text-white' : undefined}
+                                        className={active ? 'text-(--main-blue)' : undefined}
                                         style={active && ink ? { color: ink } : undefined}
                                     >
                                         <motion.span

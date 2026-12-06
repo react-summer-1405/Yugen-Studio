@@ -1,8 +1,33 @@
 import { Sparkles } from "lucide-react";
-import StreamingResponse from "../../../components/ui/streaming-response";
+// import StreamingResponse from "../../../components/ui/streaming-response";
+import { Streamdown } from "streamdown";
+import "streamdown/styles.css";
+import { useEffect, useState } from "react";
+import { code } from "@streamdown/code";
 
 const AIChatMessage = ({ message }) => {
   const isMine = message.role === "user";
+
+  const [visibleText, setVisibleText] = useState("");
+
+  useEffect(() => {
+    if (isMine) return;
+
+    const words = message.content.split(" ");
+    let index = 0;
+
+    const interval = setInterval(() => {
+      index++;
+
+      setVisibleText(words.slice(0, index).join(" "));
+
+      if (index >= words.length) {
+        clearInterval(interval);
+      }
+    }, 50);
+
+    return () => clearInterval(interval);
+  }, [message.content, isMine]);
 
   return (
     <div className={"flex gap-2 items-start"}>
@@ -22,7 +47,14 @@ const AIChatMessage = ({ message }) => {
         {isMine ? (
           message.content
         ) : (
-          <StreamingResponse text={message.content} status="done" actions />
+          <Streamdown
+            dir="rtl"
+            animated
+            isAnimating={visibleText !== message.content}
+            plugins={{ code: code }}
+          >
+            {visibleText}
+          </Streamdown>
         )}
       </div>
     </div>
