@@ -1,0 +1,181 @@
+import { Sparkles, X } from "lucide-react";
+import FluidOrb from "../../../components/ui/fluid-orb";
+import PromptBox from "../../../components/ui/prompt-box";
+import { useEffect, useRef, useState } from "react";
+import AIChatMessage from "./AIChatMessage";
+import { useMutation } from "@tanstack/react-query";
+import { sendAIMessage } from "../../../core/services/ai/ai.service";
+import AiStatus from "../../../components/ui/ai-status";
+import ModelPicker from "../../../components/ui/model-picker";
+import OpenRouterIcon from "./svg/openrouter-color.svg?react";
+import GemmaIcon from "./svg/gemma-color.svg?react";
+import NvidiaIcon from "./svg/nvidia-color.svg?react";
+import BaiduIcon from "./svg/baidu-color.svg?react";
+import { toast } from "../../../components/ui/toast";
+
+const models = [
+  {
+    id: "openrouter/free",
+    name: "Auto",
+    provider: "OpenRouter",
+    description: "Automatic free model selection",
+    icon: <OpenRouterIcon className="size-4" />,
+  },
+  {
+    id: "google/gemma-4-26b-a4b-it:free",
+    name: "Gemma 4 26B",
+    provider: "Google",
+    description: "General questions and conversations",
+    icon: <GemmaIcon className="size-4" />,
+  },
+  {
+    id: "google/gemma-4-31b-it:free",
+    name: "Gemma 4 31B",
+    provider: "Google",
+    description: "Coding and reasoning",
+    icon: <GemmaIcon className="size-4" />,
+  },
+  {
+    id: "baidu/ernie-5.5-flash-preview:free",
+    name: "ERNIE 5.5 Flash",
+    provider: "Baidu",
+    description: "Fast responses and coding",
+    icon: <BaiduIcon className="size-4" />,
+  },
+  {
+    id: "nvidia/nemotron-3.5-super-vl:free",
+    name: "Nemotron 3.5 Super",
+    provider: "NVIDIA",
+    description: "Balanced speed and reasoning",
+    icon: <NvidiaIcon className="size-4" />,
+  },
+  {
+    id: "nvidia/nemotron-3-ultra-550b-a55b:free",
+    name: "Nemotron 3 Ultra",
+    provider: "NVIDIA",
+    description: "Advanced reasoning and complex coding",
+    icon: <NvidiaIcon className="size-4" />,
+  },
+];
+
+const AIChatWindow = ({ onClose }) => {
+  const [model, setModel] = useState("openrouter/free");
+  const [messages, setMessages] = useState([]);
+  const chatArea = useRef(null);
+
+  const { mutate, isPending } = useMutation({
+    mutationFn: sendAIMessage,
+
+    onSuccess: (response) => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: response.data.choices[0].message.content,
+        },
+      ]);
+    },
+
+    onError: () => {
+      toast.error("دریافت پاسخ ناموفق بود");
+    },
+  });
+
+  const scrollToBottom = () => {
+    if (chatArea.current) {
+      chatArea.current.scrollTo({
+        top: chatArea.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages.length, isPending]);
+
+  const handleSendMessage = (prompt) => {
+    if (!prompt.trim() || isPending) return;
+
+    const newMessage = {
+      role: "user",
+      content: prompt.trim(),
+    };
+
+    const updatedMessages = [...messages, newMessage];
+
+    setMessages(updatedMessages);
+    mutate({
+      messages: updatedMessages,
+      model,
+    });
+  };
+
+  return (
+    <div className="w-140 max-w-[calc(100vw-40px)] h-170 max-h-[calc(100dvh-200px)] flex flex-col rounded-3xl border border-(--gray-400) bg-(--page-bg) shadow-2xl">
+      <div className="flex items-center justify-between p-4 border-b border-(--gray-400)">
+        <div className="flex items-center gap-3">
+          <Sparkles size={22} className="text-(--main-blue)" />
+
+          <span className="bold">دستیار هوشمند بحرآکادمی</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="size-9 flex items-center justify-center rounded-full hover:bg-(--surface-secondary) transition-all cursor-pointer"
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      <div
+        ref={chatArea}
+        className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4"
+      >
+        {messages.length ? (
+          <div className="flex flex-col gap-6">
+            {messages.map((message, index) => (
+              <AIChatMessage key={index} message={message} />
+            ))}
+
+            {isPending && (
+              <AiStatus state="thinking" label="در حال دریافت پاسخ" timer />
+            )}
+          </div>
+        ) : (
+          <div className="min-h-full flex flex-col items-center justify-center gap-3 text-center">
+            <div className="rounded-full ring-1 ring-(--main-blue)/15 shadow-[0_0_25px_#3772ff30]">
+              <FluidOrb size={85} color="#3772ff" />
+            </div>
+
+            <h2 className="text-xl bold">چطور می‌تونم کمکت کنم؟</h2>
+
+            <p className="text-sm text-(--text-secondary)">
+              همراهت در مسیر یادگیری برنامه‌نویسی
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div className="p-3 shrink-0">
+        <PromptBox
+          className="w-full"
+          placeholder="هر سوالی داری بپرس..."
+          onSubmit={handleSendMessage}
+          actions={
+            <ModelPicker
+              models={models}
+              value={model}
+              onChange={setModel}
+              searchable={false}
+              dir="ltr"
+            />
+          }
+        />
+      </div>
+    </div>
+  );
+};
+
+export default AIChatWindow;

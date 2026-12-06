@@ -3,6 +3,7 @@ import Footer from "../../components/footer/Footer";
 import { Outlet, useLocation } from "react-router-dom";
 import { Suspense } from "react";
 import FetchLoading from "@/common/components/FetchLoading";
+import AIChatWidget from "../../common/components/ai-chat/AIChatWidget";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -21,6 +22,8 @@ const MainLayout = () => {
         <Outlet />
       </Suspense>
       <Footer />
+
+      <AIChatWidget />
     </>
   );
 };
