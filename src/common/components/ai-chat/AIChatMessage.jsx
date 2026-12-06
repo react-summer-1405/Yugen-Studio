@@ -52,6 +52,17 @@ const AIChatMessage = ({ message }) => {
             animated
             isAnimating={visibleText !== message.content}
             plugins={{ code: code }}
+            translations={{
+              openExternalLink: "باز کردن لینک",
+              externalLinkWarning:
+                "شما در حال خروج از وب‌سایت آکادمی بحر هستید.",
+              openLink: "باز کردن لینک",
+              copyLink: "کپی لینک",
+              copied: "کپی شد",
+              close: "بستن",
+              copy: "کپی",
+              download: "دانلود",
+            }}
           >
             {visibleText}
           </Streamdown>
