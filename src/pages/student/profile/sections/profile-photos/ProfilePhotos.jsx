@@ -11,18 +11,23 @@ import FetchLoading from "../../../../../common/components/FetchLoading";
 import ProfileItems from "./ProfileItems";
 import { ImagePlus, ImageOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
+import { useDropzone } from "react-dropzone";
+import { useState, useEffect } from "react";
+import PictureDropzone from "./components/PictureDropzone";
 
 const ProfilePhotos = () => {
+  const [selectedImage, setSelectedImage] = useState(null);
   const { data, isLoading, isError, isFetching } = useUserDetails();
 
   const queryClient = useQueryClient();
-  const { mutate, isPending: isAddPending } = useMutation({
+  const { mutate: addProfilePic, isPending: isAddPending } = useMutation({
     mutationFn: addProfileImage,
 
     onSuccess: (response) => {
       toast.success(response?.data?.message || "عکس با موفقیت اضافه شد", {
         icon: toastIcon(ImagePlus),
       });
+      setSelectedImage(null);
 
       queryClient.invalidateQueries({
         queryKey: ["user", "details"],
@@ -35,6 +40,46 @@ const ProfilePhotos = () => {
       });
     },
   });
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    accept: {
+      "image/jpeg": [".jpg", ".jpeg"],
+      "image/png": [".png"],
+      "image/webp": [".webp"],
+    },
+    multiple: false,
+    disabled: isAddPending,
+    onDropAccepted: (files) => {
+      setSelectedImage({
+        file: files[0],
+        preview: URL.createObjectURL(files[0]),
+      });
+    },
+    onDropRejected: () => {
+      toast.error("فایل انتخاب شده معتبر نیست", {
+        icon: toastIcon(ImageOff),
+      });
+    },
+  });
+
+  const handleImageApply = (blob) => {
+    const file = new File([blob], selectedImage?.file?.name, {
+      type: "image/png",
+    });
+
+    setSelectedImage({
+      file,
+      preview: URL.createObjectURL(file),
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      if (selectedImage) {
+        URL.revokeObjectURL(selectedImage.preview);
+      }
+    };
+  }, [selectedImage]);
 
   const userImageList = data?.userImage;
   const hasData = userImageList?.length > 0;
@@ -56,23 +101,15 @@ const ProfilePhotos = () => {
 
   return (
     <section className="flex min-w-0 flex-col gap-4">
-      <label
-        htmlFor="selectFileImage"
-        className="w-fit px-4 py-2.5 rounded-full bg-(--main-blue) text-sm bold text-(--white) cursor-pointer transition duration-200 hover:opacity-85 active:scale-[0.95]"
-      >
-        + اضافه کردن عکس
-      </label>
-      <input
-        id="selectFileImage"
-        disabled={isAddPending}
-        type="file"
-        className="sr-only"
-        accept="image/jpeg,image/png,image/webp"
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (file) mutate(file);
-          e.target.value = "";
-        }}
+      <PictureDropzone
+        addProfilePic={addProfilePic}
+        getInputProps={getInputProps}
+        getRootProps={getRootProps}
+        isAddPending={isAddPending}
+        isDragActive={isDragActive}
+        selectedImage={selectedImage}
+        onCancel={() => setSelectedImage(null)}
+        onImageApply={handleImageApply}
       />
       {(showFetching || isAddPending) && <FetchLoading />}
       <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
