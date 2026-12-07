@@ -37,6 +37,7 @@ const TicketChatPage = () => {
   });
 
   const [message, setMessage] = useState("");
+  const [optimisticMessage, setOptimisticMessage] = useState(null);
   const chatArea = useRef(null);
 
   const scrollToBottom = () => {
@@ -47,25 +48,33 @@ const TicketChatPage = () => {
 
   useEffect(() => {
     scrollToBottom();
-  }, [chat?.id, chat?.ticketMessages?.length]);
+  }, [chat?.id, chat?.ticketMessages?.length, optimisticMessage]);
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendTicketMessage,
 
-    onSuccess: () => {
-      setMessage("");
-
-      return queryClient.invalidateQueries({
-        queryKey: ["ticket", "messages", id],
+    onMutate: ({ text }) => {
+      setOptimisticMessage({
+        text,
+        insertDate: new Date().toISOString(),
       });
+      setMessage("");
     },
 
-    onError: (error) => {
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["ticket", "messages", id],
+      });
+      setOptimisticMessage(null);
+    },
+
+    onError: (error, { text }) => {
+      setOptimisticMessage(null);
+      setMessage((prev) => `${prev} ${text}`);
+
       toast.error(error.response?.data?.message || "ارسال پیام ناموفق بود");
     },
   });
-
-  console.log(chat?.ticketMessages);
 
   if (isLoading) return <div>در حال دریافت مکالمه...</div>;
 
@@ -87,6 +96,15 @@ const TicketChatPage = () => {
             time={DateToTime(message.insertDate)}
           />
         ))}
+
+        {optimisticMessage && (
+          <ChatBubble
+            text={optimisticMessage.text}
+            isMine={true}
+            isSeen={false}
+            time={DateToTime(optimisticMessage.insertDate)}
+          />
+        )}
       </div>
 
       {chat.isDone ? (
@@ -106,7 +124,6 @@ const TicketChatPage = () => {
           }
         />
       )}
-
     </div>
   );
 };

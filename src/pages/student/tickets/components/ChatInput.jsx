@@ -1,4 +1,5 @@
 import { Send } from "lucide-react";
+import SpeechToText from "../../../../common/components/speech-to-text/SpeechToText";
 
 const ChatInput = ({ message, setMessage, onSend, isPending }) => {
   return (
@@ -15,8 +16,12 @@ const ChatInput = ({ message, setMessage, onSend, isPending }) => {
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder="پیام خود را بنویسید..."
-        disabled={isPending}
+        // disabled={isPending}
         className="w-full min-w-0 px-5 py-3 rounded-full bg-(--filter-inputs) outline-none"
+      />
+
+      <SpeechToText
+        onTranscript={(text) => setMessage((prev) => `${prev} ${text}`.trim())}
       />
 
       <button

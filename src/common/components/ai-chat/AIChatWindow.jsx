@@ -13,6 +13,7 @@ import NvidiaIcon from "./svg/nvidia-color.svg?react";
 import BaiduIcon from "./svg/baidu-color.svg?react";
 import OpenAiIcon from "./svg/openai.svg?react";
 import { toast } from "../../../components/ui/toast";
+import SpeechToText from "../speech-to-text/SpeechToText";
 
 const models = [
   {
@@ -83,6 +84,7 @@ const models = [
 
 const AIChatWindow = ({ onClose }) => {
   const [model, setModel] = useState("openrouter/free");
+  const [prompt, setPrompt] = useState("");
 
   const [messages, setMessages] = useState([]);
   const chatArea = useRef(null);
@@ -130,6 +132,7 @@ const AIChatWindow = ({ onClose }) => {
     const selectedModel = models.find((item) => item.id === model);
 
     setMessages(updatedMessages);
+    setPrompt("");
     mutate({
       messages: updatedMessages,
       model,
@@ -188,15 +191,25 @@ const AIChatWindow = ({ onClose }) => {
         <PromptBox
           className="w-full"
           placeholder="هر سوالی داری بپرس..."
+          value={prompt}
+          onValueChange={setPrompt}
           onSubmit={handleSendMessage}
           actions={
-            <ModelPicker
-              models={models}
-              value={model}
-              onChange={setModel}
-              searchable={false}
-              dir="ltr"
-            />
+            <>
+              <ModelPicker
+                models={models}
+                value={model}
+                onChange={setModel}
+                searchable={false}
+                dir="ltr"
+              />
+
+              <SpeechToText
+                onTranscript={(text) =>
+                  setPrompt((prev) => `${prev} ${text}`.trim())
+                }
+              />
+            </>
           }
         />
       </div>
