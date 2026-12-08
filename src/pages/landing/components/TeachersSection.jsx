@@ -36,8 +36,12 @@ const TeachersRated = ({ img, rate, name, addClass, Icon }) => {
     <div
       className={`text-center w-50 h-50 flex flex-col items-center justify-center gap-2 text-white ${addClass}`}
     >
-      <div className="size-25 rounded-full overflow-hidden">
-        <img src={img} alt={name} className="w-full h-full object-cover" />
+      <div className="size-25 rounded-full overflow-hidden group">
+        <img
+          src={img}
+          alt={name}
+          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-110"
+        />
       </div>
       <div className="bold text-xl flex flex-row-reverse items-center">
         <Icon />

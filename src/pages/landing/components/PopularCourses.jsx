@@ -7,6 +7,7 @@ import LinkToListPageBtn from "./LinkToListPageBtn";
 import CourseCard from "../../../common/components/content-card/cards/CourseCard";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { useTranslation } from "react-i18next";
+import { landingReveal } from "@/utils/scrollReveal";
 
 const PopularCourses = () => {
   const { t } = useTranslation("landing");
@@ -25,7 +26,7 @@ const PopularCourses = () => {
   });
 
   return (
-    <Container as="section" addClass="mt-20">
+    <Container as="section" addClass="mt-20" reveal={landingReveal}>
       <SectionsTitle text={t("popularCourses.sectionTitle")} />
       <div className="flex flex-wrap lg:flex-nowrap gap-8 justify-center lg:justify-between min-h-50">
         {isLoading &&

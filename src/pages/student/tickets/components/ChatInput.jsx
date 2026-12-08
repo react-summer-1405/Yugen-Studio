@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Send } from "lucide-react";
+import SpeechToText from "@/common/components/speech-to-text/SpeechToText";
+import AITextEnhancer from "@/common/components/ai-components/ai-text-enhancer/AITextEnhancer";
 
 const ChatInput = ({ message, setMessage, onSend, isPending }) => {
   const { t, i18n } = useTranslation("student");
@@ -22,6 +24,17 @@ const ChatInput = ({ message, setMessage, onSend, isPending }) => {
         placeholder={t("tickets.chat.placeholder")}
         disabled={isPending}
         className="w-full min-w-0 px-5 py-3 rounded-full bg-(--filter-inputs) outline-none"
+      />
+
+      <SpeechToText
+        onTranscript={(text) => setMessage((prev) => `${prev} ${text}`.trim())}
+      />
+
+      <AITextEnhancer
+        text={message}
+        setText={setMessage}
+        mode="ticket"
+        disabled={isPending}
       />
 
       <button

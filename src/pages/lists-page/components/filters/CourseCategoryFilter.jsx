@@ -17,7 +17,7 @@ const CourseCategoryFilter = () => {
   });
   const categoryList = createSelectOptions({
     data: category,
-    value: "id",
+    value: "techName",
     text: "techName",
   });
   return (

@@ -11,7 +11,7 @@ const Footer = () => {
     { title: t("footer.courses"), path: "/courses" },
     { title: t("footer.blogs"), path: "/blogs" },
     { title: t("footer.teachers"), path: "/teachers" },
-    { title: t("footer.about"), path: "/about" },
+    { title: t("footer.about"), path: "/about-us" },
   ];
 
   return (

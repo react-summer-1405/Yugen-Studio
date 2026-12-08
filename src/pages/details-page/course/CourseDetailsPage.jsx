@@ -151,8 +151,6 @@ const CourseDetailsPage = () => {
     ],
   ];
 
-  console.log(course);
-
   const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
 
   return (

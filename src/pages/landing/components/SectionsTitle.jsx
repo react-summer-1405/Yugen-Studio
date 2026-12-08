@@ -1,5 +1,3 @@
-import React from "react";
-
 const SectionsTitle = ({ text = "", addClass = "" }) => {
   return (
     <h2

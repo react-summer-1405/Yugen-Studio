@@ -27,6 +27,7 @@ const TicketChatPage = () => {
   const { id } = useParams();
 
   const queryClient = useQueryClient();
+
   const {
     data: chat,
     isLoading,
@@ -41,6 +42,7 @@ const TicketChatPage = () => {
   });
 
   const [message, setMessage] = useState("");
+  const [optimisticMessage, setOptimisticMessage] = useState(null);
   const chatArea = useRef(null);
 
   const scrollToBottom = () => {
@@ -51,21 +53,35 @@ const TicketChatPage = () => {
 
   useEffect(() => {
     scrollToBottom();
-  }, [chat?.id, chat?.ticketMessages?.length]);
+  }, [chat?.id, chat?.ticketMessages?.length, optimisticMessage]);
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendTicketMessage,
 
-    onSuccess: () => {
-      setMessage("");
-
-      return queryClient.invalidateQueries({
-        queryKey: ["ticket", "messages", id],
+    onMutate: ({ text }) => {
+      setOptimisticMessage({
+        text,
+        insertDate: new Date().toISOString(),
       });
+
+      setMessage("");
     },
 
-    onError: () => {
-      toast.error(t("tickets.chat.sendError"));
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["ticket", "messages", id],
+      });
+
+      setOptimisticMessage(null);
+    },
+
+    onError: (error, { text }) => {
+      setOptimisticMessage(null);
+      setMessage((prev) => `${text} ${prev}`.trim());
+
+      toast.error(
+        error.response?.data?.message || t("tickets.chat.sendError"),
+      );
     },
   });
 
@@ -74,8 +90,9 @@ const TicketChatPage = () => {
   if (!chat) return <RefetchButton onClick={refetch} />;
 
   return (
-    <div dir="rtl" className="flex flex-col flex-1 pb-1">
+    <div dir={i18n.dir()} className="flex flex-col flex-1 pb-1">
       <ChatHeader chat={chat} />
+
       <div
         ref={chatArea}
         className="flex-1 min-h-0 max-h-[calc(100dvh-260px)] overflow-y-auto flex flex-col gap-4 py-5 px-2"
@@ -91,6 +108,15 @@ const TicketChatPage = () => {
             time={dateToTime(message.insertDate, locale)}
           />
         ))}
+
+        {optimisticMessage && (
+          <ChatBubble
+            text={optimisticMessage.text}
+            isMine={true}
+            isSeen={false}
+            time={dateToTime(optimisticMessage.insertDate, locale)}
+          />
+        )}
       </div>
 
       {chat.isDone ? (

@@ -329,9 +329,6 @@
     "page": "Page {{page}}",
     "currentPage": "Current page, {{page}}"
   },
-  "about": {
-    "title": "About Us"
-  },
   "emoji": {
     "search": "Search emoji",
     "open": "Choose Emoji"
@@ -341,5 +338,42 @@
     "description": "We use cookies to keep you signed in, save your preferences, and improve your experience on our website. You can choose whether to allow optional cookies.",
     "essential": "Essential Only",
     "acceptAll": "Accept All"
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "Get to know Bahr Academy and the team behind it.",
+    "notAvailable": "Coming soon",
+    "tabs": {
+      "academy": "Bahr Academy",
+      "team": "Our Team"
+    },
+    "academy": {
+      "title": "Bahr Academy",
+      "description": "Bahr Academy provides programming and UI/UX design education through project-based learning, teamwork, and practical experience, preparing students for professional careers.",
+      "address": "Academy Address",
+      "addressValue": "2nd Floor, Sepehregan Building, next to Roozbehan, Khazar Square, Darya Road, Sari, Mazandaran, Iran",
+      "contact": "Contact the Academy",
+      "location": "Academy Location",
+      "approximateLocation": "Approximate academy location",
+      "phone": "Contact Number",
+      "telegram": "Telegram Channel"
+    },
+    "team": {
+      "title": "The Team Behind It",
+      "description": "Meet the people behind the design and development of this platform.",
+      "footer": "Built with love",
+      "members": {
+        "alireza": {
+          "name": "Alireza Marzban",
+          "role": "Yugen Studior",
+          "description": "Member of the Bahr Academy website design and development team."
+        },
+        "mehrzad": {
+          "name": "Mehrzad Navaeyan",
+          "role": "Yugen Studior",
+          "description": "Member of the Bahr Academy website design and development team."
+        }
+      }
+    }
   }
 }

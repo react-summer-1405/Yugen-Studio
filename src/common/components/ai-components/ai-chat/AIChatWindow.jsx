@@ -5,14 +5,17 @@ import { useMutation } from "@tanstack/react-query";
 import OpenRouterIcon from "./svg/openrouter-color.svg?react";
 import GemmaIcon from "./svg/gemma-color.svg?react";
 import NvidiaIcon from "./svg/nvidia-color.svg?react";
-import BaiduIcon from "./svg/baidu-color.svg?react";
 import OpenAiIcon from "./svg/openai.svg?react";
+import ClaudeIcon from "./svg/claude-color.svg?react";
 import { sendAIMessage } from "@/core/services/ai/ai.service";
 import AiStatus from "@/components/ui/ai-status";
 import FluidOrb from "@/components/ui/fluid-orb";
 import PromptBox from "@/components/ui/prompt-box";
 import ModelPicker from "@/components/ui/model-picker";
+import { toast } from "@/components/ui/toast";
 import { useTranslation } from "react-i18next";
+import AITextEnhancer from "../ai-text-enhancer/AITextEnhancer";
+import SpeechToText from "../../speech-to-text/SpeechToText";
 
 const models = [
   {
@@ -22,6 +25,22 @@ const models = [
     apiProvider: "openrouter",
     description: "ai.models.autoDescription",
     icon: <OpenRouterIcon className="size-4" />,
+  },
+  {
+    id: "claude-haiku-5-5",
+    name: "Claude Haiku 5.5",
+    provider: "Anthropic",
+    apiProvider: "anthropic",
+    description: "ai.models.fastEveryday",
+    icon: <ClaudeIcon className="size-4" />,
+  },
+  {
+    id: "claude-sonnet-5-5",
+    name: "Claude Sonnet 5.5",
+    provider: "Anthropic",
+    apiProvider: "anthropic",
+    description: "ai.models.advancedCoding",
+    icon: <ClaudeIcon className="size-4" />,
   },
   {
     id: "openai/gpt-oss-20b",
@@ -84,25 +103,33 @@ const models = [
 const AIChatWindow = ({ onClose }) => {
   const { t } = useTranslation("common");
   const [model, setModel] = useState("openrouter/free");
-
+  const [prompt, setPrompt] = useState("");
   const [messages, setMessages] = useState([]);
   const chatArea = useRef(null);
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendAIMessage,
 
-    onSuccess: (response) => {
+    onSuccess: (response, { apiProvider }) => {
+      const content =
+        apiProvider === "anthropic"
+          ? response.data.content
+              .filter((item) => item.type === "text")
+              .map((item) => item.text)
+              .join("\n")
+          : response.data.choices[0].message.content;
+
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: response.data.choices[0].message.content,
+          content,
         },
       ]);
     },
 
     onError: () => {
-      t("ai.chat.responseError");
+      toast.error(t("ai.chat.responseError"));
     },
   });
 
@@ -137,6 +164,8 @@ const AIChatWindow = ({ onClose }) => {
     const selectedModel = models.find((item) => item.id === model);
 
     setMessages(updatedMessages);
+    setPrompt("");
+
     mutate({
       messages: updatedMessages,
       model,
@@ -199,17 +228,34 @@ const AIChatWindow = ({ onClose }) => {
         <PromptBox
           className="w-full"
           placeholder={t("ai.chat.placeholder")}
+          value={prompt}
+          onValueChange={setPrompt}
           onSubmit={handleSendMessage}
           hint=""
           efforts={[{}]}
           actions={
-            <ModelPicker
-              models={translatedModels}
-              value={model}
-              onChange={setModel}
-              searchable={false}
-              dir="ltr"
-            />
+            <>
+              <ModelPicker
+                models={translatedModels}
+                value={model}
+                onChange={setModel}
+                searchable={false}
+                dir="ltr"
+              />
+
+              <AITextEnhancer
+                text={prompt}
+                setText={setPrompt}
+                mode="prompt"
+                disabled={isPending}
+              />
+
+              <SpeechToText
+                onTranscript={(text) =>
+                  setPrompt((prev) => `${prev} ${text}`.trim())
+                }
+              />
+            </>
           }
         />
       </div>

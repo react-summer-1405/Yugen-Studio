@@ -85,8 +85,6 @@ const ForgotPassSection = lazy(
   () => import("../../pages/auth/ForgotPassSection/ForgotPassSection"),
 );
 
-const AboutUs = lazy(() => import("../../pages/about-page/AboutUs"));
-
 const TeachersPage = lazy(() => import("@/pages/teachers-page/TeachersPage"));
 
 const TeacherDetailsPage = lazy(
@@ -108,6 +106,8 @@ const StudentSchedulePage = lazy(
 const StudentHomeworkPage = lazy(
   () => import("@/pages/student/homework/StudentHomeworkPage"),
 );
+
+const AboutUs = lazy(() => import("@/pages/about-page/AboutUs"));
 
 const router = createBrowserRouter([
   {
@@ -132,7 +132,7 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: "about",
+        path: "/about-us",
         element: <AboutUs />,
       },
       {

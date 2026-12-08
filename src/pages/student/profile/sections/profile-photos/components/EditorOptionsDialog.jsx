@@ -14,6 +14,7 @@ const EditorOptionsDialog = ({
   handleEditorApply,
 }) => {
   const { t } = useTranslation(["student", "common"]);
+
   return (
     <Dialog.Root open={showEditor} onOpenChange={setShowEditor}>
       <Dialog.Portal>
@@ -22,7 +23,9 @@ const EditorOptionsDialog = ({
         <Dialog.Content className="reserve-sheet fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-201 w-[calc(100%-32px)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-3xl bg-(--page-bg) p-4 md:p-6 shadow-2xl outline-none">
           <div className="flex items-center justify-between mb-4">
             <Dialog.Title>
-              {editorType === "crop" ? t("profile.pictures.editor.crop") : t("profile.pictures.editor.paint")}
+              {editorType === "crop"
+                ? t("profile.pictures.editor.crop")
+                : t("profile.pictures.editor.paint")}
             </Dialog.Title>
 
             <Dialog.Close asChild>
@@ -34,10 +37,6 @@ const EditorOptionsDialog = ({
               </button>
             </Dialog.Close>
           </div>
-
-          <Dialog.Description className="sr-only">
-            {t("profile.pictures.editor.description")}
-          </Dialog.Description>
 
           {selectedImage && (
             <Suspense fallback={<FetchLoading />}>
@@ -61,4 +60,5 @@ const EditorOptionsDialog = ({
     </Dialog.Root>
   );
 };
+
 export default EditorOptionsDialog;

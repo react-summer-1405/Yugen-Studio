@@ -542,23 +542,11 @@ input[type="number"] {
   }
 }
 
-.mobile-sidebar {
-  --slide-offset: -100%;
-}
-
-html[dir="rtl"] .mobile-sidebar {
+.student-mobile-sidebar {
   --slide-offset: 100%;
 }
 
-.mobile-sidebar[data-state="open"] {
-  animation: mobile-sidebar-in 300ms ease-out forwards;
-}
-
-.mobile-sidebar[data-state="closed"] {
-  animation: mobile-sidebar-out 250ms ease-in forwards;
-}
-
-@keyframes mobile-sidebar-in {
+@keyframes student-sidebar-in {
   from {
     transform: translateX(var(--slide-offset));
   }
@@ -567,11 +555,25 @@ html[dir="rtl"] .mobile-sidebar {
   }
 }
 
-@keyframes mobile-sidebar-out {
+@keyframes student-sidebar-out {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(var(--slide-offset));
+  }
+}
+
+.student-mobile-sidebar[data-state="open"] {
+  animation: student-sidebar-in 400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.student-mobile-sidebar[data-state="closed"] {
+  animation: student-sidebar-out 280ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-mobile-sidebar[data-state] {
+    animation: none;
   }
 }

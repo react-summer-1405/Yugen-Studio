@@ -37,7 +37,7 @@ const Header = () => {
     { title: t("nav.home"), path: "/" },
     { title: t("nav.courses"), path: "/courses" },
     { title: t("nav.blogs"), path: "/blogs" },
-    { title: t("nav.about"), path: "/about" },
+    { title: t("nav.about"), path: "/about-us" },
   ];
 
   const tourSteps = useMemo(

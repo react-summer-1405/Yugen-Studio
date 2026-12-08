@@ -9,6 +9,7 @@ import { MessageSquare, MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 import EmojiPickerBtn from "@/common/components/EmojiPickerBtn";
 import { useTranslation } from "react-i18next";
+import AITextEnhancer from "@/common/components/ai-components/ai-text-enhancer/AITextEnhancer";
 
 const getCommentValidationSchema = (t) =>
   Yup.object({
@@ -29,6 +30,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
 
   const commentIconBaseStyle =
     "flex size-10 shrink-0 items-center justify-center rounded-full cursor-pointer transition-all duration-200 active:scale-95";
+
   const commentFieldBaseStyle =
     "py-2 bg-transparent px-2 outline-none placeholder:text-(--text-secondary) resize-none field-sizing-content w-full min-w-0 max-w-full min-h-9 max-h-40";
 
@@ -76,6 +78,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       return;
     }
   };
+
   return (
     <Formik
       initialValues={{
@@ -96,25 +99,36 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
           >
             <CloseIcon className="size-3" />
           </button>
+
           <div className="flex gap-3">
             <button
               type="submit"
               disabled={isSubmittingComment || isSubmittingCommentReply}
-              className={`${commentIconBaseStyle} bg-(--main-blue) text-white hover:opacity-85 `}
+              className={`${commentIconBaseStyle} bg-(--main-blue) text-white hover:opacity-85`}
             >
               <PostCommentIcon className="size-5" />
             </button>
+
+            <AITextEnhancer
+              text={values.commentContent}
+              setText={(text) => setFieldValue("commentContent", text)}
+              mode="comment"
+              disabled={isSubmittingComment || isSubmittingCommentReply}
+            />
+
             <EmojiPickerBtn
               className={`${commentIconBaseStyle} border-2 border-(--gray-400) bg-(--page-bg) text-(--main-blue) hover:border-(--main-blue)`}
               onEmojiSelect={(emoji) => {
                 const maxLength = activeField === "commentTitle" ? 100 : 500;
                 const nextValue = values[activeField] + emoji;
+
                 if (nextValue.length <= maxLength) {
                   setFieldValue(activeField, nextValue);
                 }
               }}
             />
           </div>
+
           <div className="flex flex-1 min-w-0 flex-col w-full">
             <Field
               name="commentTitle"
@@ -125,21 +139,25 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               className={commentFieldBaseStyle}
               onFocus={() => setActiveField("commentTitle")}
             />
+
             <ErrorMessage
               name="commentTitle"
               component="p"
               className="text-(--main-red) text-sm px-2"
             />
+
             <span
               className={`${
                 values.commentTitle.length < 100
-                  ? `text-(--text-muted)`
+                  ? "text-(--text-muted)"
                   : "text-(--main-red)"
               } text-xs self-end me-2 leading-4`}
             >
               {values.commentTitle.length}/100
             </span>
+
             <hr className="border border-(--gray-400)" />
+
             <Field
               name="commentContent"
               as="textarea"
@@ -149,17 +167,19 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               className={commentFieldBaseStyle}
               onFocus={() => setActiveField("commentContent")}
             />
+
             <ErrorMessage
               name="commentContent"
               component="p"
               className="text-(--main-red) text-sm px-2"
             />
+
             <span
               className={`${
                 values.commentContent.length < 500
-                  ? `text-(--text-muted)`
+                  ? "text-(--text-muted)"
                   : "text-(--main-red)"
-              } text-xs self-end ml-2 leading-4`}
+              } text-xs self-end me-2 leading-4`}
             >
               {values.commentContent.length}/500
             </span>
@@ -169,4 +189,5 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
     </Formik>
   );
 };
+
 export default ModalCommentForm;

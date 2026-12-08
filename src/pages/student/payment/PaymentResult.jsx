@@ -36,8 +36,8 @@ const PaymentResult = () => {
 
     onSuccess: (response) => {
       if (response.data?.success !== true) {
-        toast.success(t("paymentResult.unconfirmedTitle"), {
-          icon: toastIcon(CreditCard),
+        toast.error(t("paymentResult.unconfirmedTitle"), {
+          icon: toastIcon(CircleAlert),
         });
         return;
       }
@@ -45,9 +45,11 @@ const PaymentResult = () => {
       toast.success(t("paymentResult.success"), {
         icon: toastIcon(CreditCard),
       });
+
       queryClient.invalidateQueries({
         queryKey: ["myCourses"],
       });
+
       queryClient.invalidateQueries({
         queryKey: ["student", "payments"],
       });
@@ -65,7 +67,7 @@ const PaymentResult = () => {
 
   const isPaymentValid = !!reserveId && !!authority && status === "OK";
 
-  const paymentKey = `paymentVerify-${reserveId}${authority}`;
+  const paymentKey = `paymentVerify-${reserveId}-${authority}`;
 
   const [alreadyRequested] = useState(
     () => !!sessionStorage.getItem(paymentKey),
@@ -145,13 +147,16 @@ const PaymentResult = () => {
           >
             <Icon className={`size-9 ${isChecking ? "animate-spin" : ""}`} />
           </div>
+
           <h2 className="text-xl bold">{title}</h2>
+
           <p className="text-sm text-(--text-muted) mt-3">{description}</p>
         </div>
 
         <div className="bg-(--service-bg) rounded-xl p-5 mt-8 text-sm">
           <div className="flex items-center justify-between">
             <span>{t("paymentResult.transactionStatus")}</span>
+
             <span className={`rounded-full px-3 py-1 text-xs ${color}`}>
               {paymentStatus}
             </span>
@@ -166,6 +171,7 @@ const PaymentResult = () => {
             >
               {t("paymentResult.viewCourses")}
             </Link>
+
             <Link
               to="/student/payments"
               className="px-4 py-3 text-center border border-(--student-border) rounded-xl text-sm bold text-(--text-primary) hover:bg-(--service-bg) cursor-pointer transition-colors"

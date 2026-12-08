@@ -4,6 +4,7 @@ import { getCourseDetails } from "../../core/services/courses/course.service";
 import { dateConversion } from "../../utils/dateConversion";
 import CompareRow from "./components/CompareRow";
 import CompareCourseCard from "./components/CompareCourseCard";
+import AICourseComparison from "@/common/components/ai-components/ai-result/components/AICourseComparison";
 
 const CourseComparisonPage = () => {
   const { get } = useFilterParams();
@@ -11,7 +12,7 @@ const CourseComparisonPage = () => {
   const firstId = get("firstId");
   const secondId = get("secondId");
 
-  const { data: firstCourse, isPending: isFirstPending } = useQuery({
+  const { data: firstCourse } = useQuery({
     queryKey: ["courseDetails", firstId],
     queryFn: () => getCourseDetails({ CourseId: firstId }),
     select: (response) => response.data,
@@ -20,7 +21,7 @@ const CourseComparisonPage = () => {
     gcTime: 1000 * 60 * 10,
   });
 
-  const { data: secondCourse, isPending: isSecondPending } = useQuery({
+  const { data: secondCourse } = useQuery({
     queryKey: ["courseDetails", secondId],
     queryFn: () => getCourseDetails({ CourseId: secondId }),
     select: (response) => response.data,
@@ -37,6 +38,11 @@ const CourseComparisonPage = () => {
         <CompareCourseCard course={firstCourse} />
         <CompareCourseCard course={secondCourse} />
       </div>
+
+      <AICourseComparison
+        firstCourse={firstCourse}
+        secondCourse={secondCourse}
+      />
 
       <div className="flex flex-col gap-3">
         <CompareRow

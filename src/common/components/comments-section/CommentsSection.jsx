@@ -7,9 +7,10 @@ import NoCommentsFoundCard from "./components/NoCommentsFoundCard";
 import CommentsModal from "./components/comments-modal/CommentsModal";
 import { CommentsContext } from "./context/CommentsContext";
 import CommentCardSkeleton from "./components/CommentCardSkeleton";
-import { MessageSquare, MessageSquareOff } from "lucide-react";
+import { MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 import { useTranslation } from "react-i18next";
+import AIReviewSummary from "../ai-components/ai-result/components/AIReviewSummary";
 
 const CommentsSection = ({
   isCourse,
@@ -24,7 +25,6 @@ const CommentsSection = ({
   removeCommentLikeFn,
   getRemoveLikeId,
   addCommentDislikeFn,
-  // removeCommentDislikeFn, DOESNT EXIST
 }) => {
   const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,6 +50,7 @@ const CommentsSection = ({
       mutationFn: addCommentFn,
       onMutate: ({ title, describe }) => {
         const id = crypto.randomUUID();
+
         setOptimisticComments((prev) => [
           {
             id,
@@ -63,7 +64,6 @@ const CommentsSection = ({
 
         return { id };
       },
-
       onSuccess: (_, __, { id }) => {
         setOptimisticComments((prev) =>
           prev.map((comment) =>
@@ -75,6 +75,7 @@ const CommentsSection = ({
         setOptimisticComments((prev) =>
           prev.filter((comment) => comment.id !== context?.id),
         );
+
         toast.error(
           error?.response?.data?.message || t("comments.commentError"),
           {
@@ -102,6 +103,8 @@ const CommentsSection = ({
         {t("comments.sectionTitle")}
       </h2>
 
+      <AIReviewSummary comments={comments} contentId={contentId} />
+
       <CommentsContext.Provider
         value={{
           isCourse,
@@ -122,12 +125,12 @@ const CommentsSection = ({
           removeCommentLikeFn,
           getRemoveLikeId,
           addCommentDislikeFn,
-          // removeCommentDislikeFn, DOESNT EXIST
           optimisticComments,
         }}
       >
         <div className="flex flex-col lg:flex-row gap-4">
           <AddCommentBtn />
+
           <div className="flex flex-col md:flex-row items-center gap-5">
             {isCommentsPending ? (
               [...Array(4)].map((_, index) => (

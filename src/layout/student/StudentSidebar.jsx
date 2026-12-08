@@ -101,7 +101,7 @@ const StudentSidebar = ({ onClick }) => {
   return (
     <div className="h-full min-h-0 px-3 py-6 flex flex-col justify-between text-(--white)">
       <div className="flex-1 min-h-0 flex flex-col">
-        <div className="flex justify-start lg:justify-center">
+        <div dir='rtl' className="flex justify-start lg:justify-center">
           <MainLogo addClass="h-8!" />
         </div>
         <nav

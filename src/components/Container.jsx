@@ -6,9 +6,10 @@ const Container = ({
   addClass = "",
   maxWidth = "max-w-[1500px]",
   as: Tag = "div",
+  reveal = scrollReveal,
 }) => {
   return (
-    <motion.div {...scrollReveal}>
+    <motion.div {...(reveal || {})}>
       <Tag className={`w-[95%] mx-auto ${maxWidth} ${addClass}`}>
         {children}
       </Tag>
