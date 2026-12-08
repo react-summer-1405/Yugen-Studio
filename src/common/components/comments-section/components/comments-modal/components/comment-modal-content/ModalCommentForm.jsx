@@ -8,6 +8,7 @@ import { toast } from "@/components/ui/toast";
 import { MessageSquare, MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 import EmojiPickerBtn from "@/common/components/EmojiPickerBtn";
+import AITextEnhancer from "../../../../../ai-text-enhancer/AITextEnhancer";
 
 const commentValidationSchema = Yup.object({
   commentTitle: Yup.string()
@@ -102,6 +103,14 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
             >
               <PostCommentIcon className="size-5" />
             </button>
+
+            <AITextEnhancer
+              text={values.commentContent}
+              setText={(text) => setFieldValue("commentContent", text)}
+              mode="comment"
+              disabled={isSubmittingComment || isSubmittingCommentReply}
+            />
+
             <EmojiPickerBtn
               className={`${commentIconBaseStyle} border-2 border-(--gray-400) bg-(--page-bg) text-(--main-blue) hover:border-(--main-blue)`}
               onEmojiSelect={(emoji) => {

@@ -27,6 +27,7 @@ const SpeechToText = ({ onTranscript }) => {
         backgroundColor="transparent"
         borderColor="transparent"
         visualizerBarColor="#3772ff"
+        iconColor="#3772ff"
         visualizerBarWidth={2}
         visualizerBarGap={2}
         visualizerHeight={24}

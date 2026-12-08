@@ -15,6 +15,8 @@ import { useTranslation } from "react-i18next";
 import { dateConversion } from "@/utils/dateConversion";
 import PaymentBtn from "@/common/components/PaymentBtn";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
+import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
+import { getPageItems } from "../../../utils/getPageItems";
 
 const MyCoursesPage = () => {
   const { t } = useTranslation("student");
@@ -61,7 +63,7 @@ const MyCoursesPage = () => {
       header: "وضعیت",
       cell: (info) => (
         <span
-          className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap 
+          className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap
           ${info.getValue() == "پرداخت نشده" ? "bg-(--logout-red)" : "bg-(--main-blue)"}`}
         >
           {info.getValue()}
@@ -89,8 +91,8 @@ const MyCoursesPage = () => {
         ) : (
           <span
             className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap bg-(--main-blue)`}
-            >
-              تماشای دوره
+          >
+            تماشای دوره
           </span>
         ),
     },
@@ -100,12 +102,13 @@ const MyCoursesPage = () => {
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
     rowsOfPage: 6,
-    sortingCol: get("SortingCol"),
-    sortType: get("SortType"),
-    query: get("Query"),
+    startDate: get("StartDate") || null,
+    endDate: get("EndDate") || null,
+    query: get("Query") || null,
   };
 
   const { data } = useUserDetails();
+
   const {
     data: courses = [],
     isLoading,
@@ -113,16 +116,39 @@ const MyCoursesPage = () => {
     isError,
     refetch,
   } = useQuery({
-    queryKey: ["myCourses", "table", filter],
-    queryFn: () => getMyCourses(filter),
+    queryKey: ["myCourses", "table"],
+    queryFn: () =>
+      getMyCourses({
+        pageNumber: 1,
+        rowsOfPage: 1000,
+      }),
     select: (response) => response.data,
     staleTime: 1000 * 60,
     gcTime: 1000 * 60 * 10,
     enabled: data?.profileCompletionPercentage > 90,
   });
 
-  const coursesList = courses?.listOfMyCourses;
-  const hasData = coursesList?.length > 0;
+  const coursesList = courses?.listOfMyCourses ?? [];
+
+  const filteredList = coursesList.filter((el) =>
+    filterByQueryAndDate({
+      queryUrl: filter.query,
+      queryObject: el.courseTitle,
+      startDateUrl: filter.startDate,
+      endDateUrl: filter.endDate,
+      startObject: el.course.startTime,
+      endObject: el.course.endTime,
+    }),
+  );
+
+  const paginationItemsList = getPageItems({
+    list: filteredList,
+    pageNumber: filter.pageNumber,
+    rowsOfPage: filter.rowsOfPage,
+  });
+
+  const hasData = filteredList.length > 0;
+
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({
       isLoading,
@@ -134,9 +160,13 @@ const MyCoursesPage = () => {
   return (
     <StudentListLayout
       title={t("dashboard.courses.title")}
-      toolbar={<CoursesToolbar />}
+      toolbar={<CoursesToolbar courses={coursesList} />}
       pagination={
-        <Pagination mt={"mt-7"} totalCount={courses.totalCount} rowOfPage={6} />
+        <Pagination
+          mt={"mt-7"}
+          totalCount={filteredList.length}
+          rowOfPage={filter.rowsOfPage}
+        />
       }
     >
       {showFetching && <FetchLoading size="size-2" />}
@@ -144,8 +174,10 @@ const MyCoursesPage = () => {
       {showSkeleton && (
         <StudentTable columns={columns} skeletonRows={6} isLoading />
       )}
-      {showList && <StudentTable data={coursesList} columns={columns} />}
-      {showEmpty && !coursesList?.length && <StudentTable columns={columns} />}
+      {showList && (
+        <StudentTable data={paginationItemsList} columns={columns} />
+      )}
+      {showEmpty && !filteredList.length && <StudentTable columns={columns} />}
     </StudentListLayout>
   );
 };

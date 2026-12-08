@@ -1,5 +1,6 @@
 import { Send } from "lucide-react";
 import SpeechToText from "../../../../common/components/speech-to-text/SpeechToText";
+import AITextEnhancer from "../../../../common/components/ai-text-enhancer/AITextEnhancer";
 
 const ChatInput = ({ message, setMessage, onSend, isPending }) => {
   return (
@@ -22,6 +23,13 @@ const ChatInput = ({ message, setMessage, onSend, isPending }) => {
 
       <SpeechToText
         onTranscript={(text) => setMessage((prev) => `${prev} ${text}`.trim())}
+      />
+
+      <AITextEnhancer
+        text={message}
+        setText={setMessage}
+        mode="ticket"
+        disabled={isPending}
       />
 
       <button

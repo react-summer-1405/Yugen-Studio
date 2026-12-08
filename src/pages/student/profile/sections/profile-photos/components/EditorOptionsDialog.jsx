@@ -26,17 +26,12 @@ const EditorOptionsDialog = ({
             <Dialog.Close asChild>
               <button
                 type="button"
-                aria-label="بستن"
                 className="size-9 rounded-full flex items-center justify-center cursor-pointer transition-all hover:bg-(--gray-400)/20 active:scale-95"
               >
                 <X className="size-5" />
               </button>
             </Dialog.Close>
           </div>
-
-          <Dialog.Description className="sr-only">
-            برش، چرخش و ویرایش تصویر پروفایل
-          </Dialog.Description>
 
           {selectedImage && (
             <Suspense fallback={<FetchLoading />}>
