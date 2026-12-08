@@ -1,8 +1,10 @@
 import { useContext } from "react";
 import AddCommentIcon from "../svg/addCommentIcon.svg?react";
 import { CommentsContext } from "../context/CommentsContext";
+import { useTranslation } from "react-i18next";
 
 const AddCommentBtn = () => {
+  const { t } = useTranslation();
   const { setIsNewCommentFormOpen, setIsModalOpen } =
     useContext(CommentsContext);
 
@@ -18,8 +20,8 @@ const AddCommentBtn = () => {
       onClick={handleAddCommentBtn}
     >
       <AddCommentIcon />
-      <span className="text-lg font-semibold">نظر شما</span>
-      <span className="text-sm">برای نظر دادن کلیک کنید</span>
+      <span className="text-lg font-semibold">{t("comments.yourComment")}</span>
+      <span className="text-sm">{t("comments.clickToComment")}</span>
     </button>
   );
 };

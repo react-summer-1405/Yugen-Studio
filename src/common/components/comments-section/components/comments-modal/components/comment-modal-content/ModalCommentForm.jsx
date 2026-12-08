@@ -8,21 +8,25 @@ import { toast } from "@/components/ui/toast";
 import { MessageSquare, MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 import EmojiPickerBtn from "@/common/components/EmojiPickerBtn";
+import { useTranslation } from "react-i18next";
 
-const commentValidationSchema = Yup.object({
-  commentTitle: Yup.string()
-    .trim()
-    .required("عنوان نظر الزامی است")
-    .max(100, "عنوان نمی‌تواند بیشتر از 100 کاراکتر باشد"),
+const getCommentValidationSchema = (t) =>
+  Yup.object({
+    commentTitle: Yup.string()
+      .trim()
+      .required(t("comments.titleRequired"))
+      .max(100, t("comments.titleMax")),
 
-  commentContent: Yup.string()
-    .trim()
-    .required("متن نظر الزامی است")
-    .min(3, "متن نظر باید حداقل ۳ کاراکتر باشد")
-    .max(500, "متن نمی‌تواند بیشتر از 500 کاراکتر باشد"),
-});
+    commentContent: Yup.string()
+      .trim()
+      .required(t("comments.textRequired"))
+      .min(3, t("comments.textMin"))
+      .max(500, t("comments.textMax")),
+  });
 
 const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
+  const { t } = useTranslation();
+
   const commentIconBaseStyle =
     "flex size-10 shrink-0 items-center justify-center rounded-full cursor-pointer transition-all duration-200 active:scale-95";
   const commentFieldBaseStyle =
@@ -46,7 +50,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
     try {
       if (isReply) {
         if (!replyToId) {
-          toast.error("شناسه کامنت مشخص نیست", {
+          toast.error(t("comments.missingCommentId"), {
             icon: toastIcon(MessageSquareOff),
           });
           return;
@@ -61,9 +65,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       }
 
       toast.success(
-        `${
-          isReply ? "جواب" : "نظر"
-        } شما ثبت شد و پس از تایید نمایش داده می‌شود.`,
+        t(isReply ? "comments.submittedReply" : "comments.submittedComment"),
         {
           icon: toastIcon(MessageSquare),
         },
@@ -80,7 +82,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
         commentTitle: "",
         commentContent: "",
       }}
-      validationSchema={commentValidationSchema}
+      validationSchema={getCommentValidationSchema(t)}
       onSubmit={handleSubmit}
     >
       {({ values, setFieldValue }) => (
@@ -90,7 +92,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
             onClick={() => onOpenChange(false)}
             className={`${
               !isReply ? "sm:hidden" : "hidden sm:block"
-            } absolute top-0 right-3.5 self-start mt-2 rounded-full p-1.5 shrink-0 border-2 border-(--gray-400) text-(--text-muted) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer`}
+            } absolute top-0 inset-s-3.5 self-start mt-2 rounded-full p-1.5 shrink-0 border-2 border-(--gray-400) text-(--text-muted) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer`}
           >
             <CloseIcon className="size-3" />
           </button>
@@ -119,7 +121,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               as="textarea"
               rows={1}
               maxLength={100}
-              placeholder="عنوان نظر خود را بنویسید"
+              placeholder={t("comments.titlePlaceholder")}
               className={commentFieldBaseStyle}
               onFocus={() => setActiveField("commentTitle")}
             />
@@ -133,7 +135,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
                 values.commentTitle.length < 100
                   ? `text-(--text-muted)`
                   : "text-(--main-red)"
-              } text-xs self-end ml-2 leading-4`}
+              } text-xs self-end me-2 leading-4`}
             >
               {values.commentTitle.length}/100
             </span>
@@ -143,7 +145,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               as="textarea"
               rows={1}
               maxLength={500}
-              placeholder="متن نظر خود را بنویسید"
+              placeholder={t("comments.textPlaceholder")}
               className={commentFieldBaseStyle}
               onFocus={() => setActiveField("commentContent")}
             />

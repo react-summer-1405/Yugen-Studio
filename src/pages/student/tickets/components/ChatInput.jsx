@@ -1,8 +1,12 @@
+import { useTranslation } from "react-i18next";
 import { Send } from "lucide-react";
 
 const ChatInput = ({ message, setMessage, onSend, isPending }) => {
+  const { t, i18n } = useTranslation("student");
+
   return (
     <form
+      dir="ltr"
       onSubmit={(e) => {
         e.preventDefault();
         if (!message.trim() || isPending) return;
@@ -11,10 +15,11 @@ const ChatInput = ({ message, setMessage, onSend, isPending }) => {
       className="flex items-center gap-3 pt-4 border-t border-(--gray-400)"
     >
       <input
+        dir={i18n.dir()}
         type="text"
         value={message}
         onChange={(e) => setMessage(e.target.value)}
-        placeholder="پیام خود را بنویسید..."
+        placeholder={t("tickets.chat.placeholder")}
         disabled={isPending}
         className="w-full min-w-0 px-5 py-3 rounded-full bg-(--filter-inputs) outline-none"
       />

@@ -5,10 +5,7 @@ import DarkModeBtn from "../../../common/components/DarkModeBtn";
 
 const AuthVisualPanel = () => {
   return (
-    <aside
-      dir="rtl"
-      className="hidden flex-1 min-h-full flex-col rounded-4xl bg-(--auth-visual-bg) p-8 lg:flex"
-    >
+    <aside className="hidden flex-1 min-h-full flex-col rounded-4xl bg-(--auth-visual-bg) p-8 lg:flex">
       <div className="flex justify-between items-center gap-2">
         <MainLogo addClassLogo="h-12" />
         <DarkModeBtn />

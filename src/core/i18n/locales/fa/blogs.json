@@ -5,8 +5,18 @@
     "descriptionLineTwo": "تکنولوژی ای که یاد میگیرید بیشتر میکنیم",
     "emptyMessage": "داده ای یافت نشد!"
   },
-
   "filters": {
     "searchPlaceholder": "بلاگ مورد نظر را جست‌جو کنید..."
+  },
+  "card": {
+    "authorLabel": "نویسنده:",
+    "publishedLabel": "تاریخ انتشار:",
+    "viewsLabel": "تعداد بازدید:"
+  },
+  "details": {
+    "publisher": "منتشرکننده",
+    "publishDate": "تاریخ انتشار",
+    "visitors": "بازدیدکنندگان",
+    "descriptionTitle": "توضیحات بلاگ"
   }
 }

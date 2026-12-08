@@ -1,6 +1,7 @@
 import ThumbsUp from "../../../../common/svg/thumbsUp.svg?react";
 import LoadingSpinner from "../../../../common/svg/loadingSpinner.svg?react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const ReactionBtn = ({
   reactionType,
@@ -21,6 +22,7 @@ const ReactionBtn = ({
 };
 
 const HeroActions = ({ heroActions = {} }) => {
+  const { t } = useTranslation(["common", "courses"]);
   const { reserve, favorite, reactions, copyPageLink } = heroActions;
 
   const [isLiked, setIsLiked] = useState(reactions?.isLiked ?? false);
@@ -80,10 +82,10 @@ const HeroActions = ({ heroActions = {} }) => {
           )}
 
           {reserve.isPending
-            ? "در حال رزرو..."
+            ? t("courses:reservation.reserving")
             : reserve.isReserved
-              ? "رزرو شده"
-              : "رزرو دوره"}
+              ? t("courses:reservation.reserved")
+              : t("courses:reservation.reserve")}
         </button>
       )}
 
@@ -103,10 +105,10 @@ const HeroActions = ({ heroActions = {} }) => {
           )}
 
           {favorite.isPending
-            ? (favorite.pendingText ?? "در حال انجام...")
+            ? (favorite.pendingText ?? t("buttons.processing"))
             : favorite.isFavorite
-              ? "حذف از لیست موردعلاقه"
-              : "اضافه به لیست موردعلاقه"}
+              ? t("buttons.removeFavorite")
+              : t("buttons.addFavorite")}
         </button>
       )}
 

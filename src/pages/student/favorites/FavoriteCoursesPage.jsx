@@ -26,7 +26,9 @@ import { HeartOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 
 const FavoriteCoursesPage = () => {
-  const { t } = useTranslation("student");
+  const { t, i18n } = useTranslation("student");
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
+
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -133,12 +135,12 @@ const FavoriteCoursesPage = () => {
     {
       accessorKey: "course.startTime",
       header: t("dashboard.courses.table.date"),
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "course.endTime",
       header: t("dashboard.courses.table.endDate"),
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "level",
@@ -168,14 +170,12 @@ const FavoriteCoursesPage = () => {
       cell: (data) => (
         <DangerAlert
           onConfirm={() => mutate(data.getValue())}
-          title="آیا از حذف دوره مطمئن هستید؟"
-          desc="در صورت تایید این دوره از لیست علاقه‌مندی دوره شما حذف خواهد شد"
-          confirmText="حذف دوره"
+          title={t("favorites.courses.removeConfirm")}
+          desc={t("favorites.courses.removeDescription")}
+          confirmText={t("favorites.courses.remove")}
           icon={<TrashIcon />}
         >
-          <ActionBtn
-            addClass={"cursor-pointer text-center text-(--logout-red)"}
-          >
+          <ActionBtn addClass="cursor-pointer text-center text-(--logout-red)">
             ✖
           </ActionBtn>
         </DangerAlert>

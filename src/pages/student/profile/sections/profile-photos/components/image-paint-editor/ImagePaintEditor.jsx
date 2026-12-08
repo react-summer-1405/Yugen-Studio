@@ -1,8 +1,10 @@
+import { useTranslation } from "react-i18next";
 import { useRef, useState } from "react";
 import { ReactSketchCanvas } from "react-sketch-canvas";
 import { Pencil, Eraser, Undo2, Redo2, Trash2, Check, X } from "lucide-react";
 
 const ImagePaintEditor = ({ image, onApply, onCancel }) => {
+  const { t } = useTranslation(["student", "common"]);
   const canvasRef = useRef(null);
 
   const [strokeColor, setStrokeColor] = useState("#3772ff");
@@ -89,7 +91,9 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
 
       <div className="flex items-center justify-center gap-3">
         <span className="text-sm text-(--text-secondary)">
-          {isErasing ? "ضخامت پاک‌کن" : "ضخامت قلم"}
+          {isErasing
+            ? t("profile.pictures.paint.eraserWidth")
+            : t("profile.pictures.paint.penWidth")}
         </span>
 
         <input
@@ -111,7 +115,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
         <button
           type="button"
           onClick={handlePen}
-          title="قلم"
+          title={t("profile.pictures.paint.pen")}
           className={`${actionBtnStyle} ${
             !isErasing ? "bg-(--main-blue)/10 text-(--main-blue)" : ""
           }`}
@@ -122,7 +126,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
         <button
           type="button"
           onClick={handleEraser}
-          title="پاک‌کن"
+          title={t("profile.pictures.paint.eraser")}
           className={`${actionBtnStyle} ${
             isErasing ? "bg-(--main-blue)/10 text-(--main-blue)" : ""
           }`}
@@ -133,7 +137,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
         <button
           type="button"
           onClick={() => canvasRef.current?.redo()}
-          title="انجام مجدد"
+          title={t("profile.pictures.paint.redo")}
           className={actionBtnStyle}
         >
           <Redo2 className="size-5" />
@@ -142,7 +146,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
         <button
           type="button"
           onClick={() => canvasRef.current?.undo()}
-          title="بازگشت"
+          title={t("profile.pictures.paint.undo")}
           className={actionBtnStyle}
         >
           <Undo2 className="size-5" />
@@ -151,7 +155,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
         <button
           type="button"
           onClick={() => canvasRef.current?.clearCanvas()}
-          title="پاک کردن نقاشی‌ها"
+          title={t("profile.pictures.paint.clearDrawings")}
           className={`${actionBtnStyle} text-(--main-red)`}
         >
           <Trash2 className="size-5" />
@@ -165,7 +169,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
           className="px-4 h-10 rounded-full bg-(--main-blue) text-white flex items-center justify-center gap-2 cursor-pointer transition-all hover:opacity-85 active:scale-95"
         >
           <Check className="size-4" />
-          اعمال تغییرات
+          {t("common:buttons.applyChanges")}
         </button>
 
         <button
@@ -174,7 +178,7 @@ const ImagePaintEditor = ({ image, onApply, onCancel }) => {
           className="flex items-center justify-center gap-2 rounded-full border border-(--main-red) px-4 h-10 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
         >
           <X className="size-4" />
-          لغو
+          {t("common:buttons.cancel")}
         </button>
       </div>
     </div>

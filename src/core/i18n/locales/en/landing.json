@@ -29,7 +29,6 @@
       "description": "Providing CV and resume-building sessions, guidance on professional job platforms, and preparation for employment opportunities."
     }
   },
-
   "services": {
     "sectionTitle": "Services We Offer Throughout Your Courses",
     "credential": {
@@ -49,18 +48,26 @@
       "description": "Discover job opportunities recommended based on your skills and abilities."
     }
   },
-
   "popularCourses": {
     "sectionTitle": "Top Courses of the Week"
   },
-
   "popularBlogs": {
     "sectionTitle": "Top Blogs of the Week"
   },
-
   "teachers": {
     "sectionTitle": "Academy's Top Instructors of the Week",
     "description": "This week, our programming academy is proud to recognize its outstanding instructors. With their extensive knowledge and experience across various fields of programming, these instructors have not only helped students improve their skills but have also created a dynamic and motivating learning environment through workshops and mentoring sessions.",
-    "button": "Meet Our Instructors"
+    "button": "Meet Our Instructors",
+    "teacherOne": "Mohammad Hossein Bahrololoumi",
+    "teacherTwo": "Mohsen Esfandiari",
+    "teacherThree": "Mohammad Hossein Khalilpour"
+  },
+  "search": {
+    "placeholder": "What would you like to learn?",
+    "resultsFor": "Results for:",
+    "suggestion": "Our suggestion:",
+    "ai": "Artificial Intelligence",
+    "empty": "No results found for your search!",
+    "viewAll": "View all results for “{{query}}”"
   }
 }

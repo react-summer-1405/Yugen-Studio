@@ -5,11 +5,19 @@ import { seeNotificationAlert } from "@/core/services/user/user.service";
 import { toast } from "@/components/ui/toast";
 import { BellOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
+import { useTranslation } from "react-i18next";
 
 const NotificationItem = ({ message, seen, insertDate, id }) => {
-  const date = new Date(insertDate);
-  const hours = date.getUTCHours();
-  const minutes = date.getUTCMinutes();
+  const { t, i18n } = useTranslation();
+  const time = new Date(insertDate).toLocaleTimeString(
+    i18n.language === "fa" ? "fa-IR" : "en-US",
+    {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Asia/Tehran",
+    },
+  );
 
   const queryClient = useQueryClient();
 
@@ -22,8 +30,8 @@ const NotificationItem = ({ message, seen, insertDate, id }) => {
       });
     },
 
-    onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در مشاهده اعلان", {
+    onError: () => {
+      toast.error(t("notifications.viewError"), {
         icon: toastIcon(BellOff),
       });
     },
@@ -40,12 +48,10 @@ const NotificationItem = ({ message, seen, insertDate, id }) => {
 
         <div className="flex items-center gap-2 mt-2 text-xs">
           <span className="text-(--main-blue)">
-            {seen ? "خوانده شده" : "خوانده نشده"}
+            {t(seen ? "notifications.read" : "notifications.unread")}
           </span>
           <span className="text-(--text-muted)">•</span>
-          <span className="text-(--text-muted)">
-            {hours}:{minutes}
-          </span>
+          <span className="text-(--text-muted)">{time}</span>
         </div>
       </div>
 

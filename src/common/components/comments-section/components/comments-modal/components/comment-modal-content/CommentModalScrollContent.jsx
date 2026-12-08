@@ -5,12 +5,14 @@ import AddCommentIcon from "../../../../svg/addCommentIcon.svg?react";
 import { useContext, useState } from "react";
 import { CommentsContext } from "../../../../context/CommentsContext";
 import OptimisticCommentItem from "../modal-comment-item/OptimisticCommentItem";
+import { useTranslation } from "react-i18next";
 
 const CommentModalScrollContent = ({
   comments,
   replyQueries,
   readOnly = false,
 }) => {
+  const { t } = useTranslation();
   const { isNewCommentFormOpen, setIsNewCommentFormOpen, optimisticComments } =
     useContext(CommentsContext);
 
@@ -32,14 +34,14 @@ const CommentModalScrollContent = ({
             <div className="sm:hidden pb-5">
               <div className="mb-3 flex items-center justify-between text-sm">
                 <span className="text-(--text-secondary)">
-                  جواب به: {mobileReplyComment.title}
+                  {t("comments.replyingTo")} {mobileReplyComment.title}
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileReplyComment(null)}
                   className="shrink-0 cursor-pointer text-(--main-blue)"
                 >
-                  لغو جواب
+                  {t("comments.cancelReply")}
                 </button>
               </div>
               <ModalCommentForm
@@ -58,7 +60,7 @@ const CommentModalScrollContent = ({
               isOpen={isNewCommentFormOpen}
               onOpenChange={setIsNewCommentFormOpen}
               buttonStyle="bg-(--main-blue) text-white mb-5 py-5 sm:py-2 hover:opacity-85"
-              buttonText="نظر شما"
+              buttonText={t("comments.yourComment")}
             >
               <AddCommentIcon className="size-6.5" />
             </ModalAddCommentButton>

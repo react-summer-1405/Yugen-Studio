@@ -5,15 +5,44 @@
     "descriptionLineTwo": " جدید میتونه تو پیشرفت کمکت کنه",
     "emptyMessage": "داده ای یافت نشد!"
   },
-
   "sort": {
     "newest": "جدیدترین",
     "mostPopular": "محبوب‌ترین",
     "mostExpensive": "گران‌ترین",
     "cheapest": "ارزان‌ترین"
   },
-
   "filters": {
     "searchPlaceholder": "دوره مورد نظر را جست‌جو کنید..."
+  },
+  "comparison": {
+    "selectSecondCourse": "دوره دوم را برای مقایسه انتخاب کنید",
+    "cancelComparison": "لغو مقایسه",
+    "compareCourse": "مقایسه دوره",
+    "title": "مقایسه دوره‌ها",
+    "price": "قیمت دوره",
+    "level": "سطح دوره",
+    "rating": "امتیاز دوره",
+    "capacity": "ظرفیت دوره",
+    "startDate": "تاریخ شروع"
+  },
+  "card": {
+    "instructorLabel": "مدرس:",
+    "studentCountLabel": "تعداد دانشجو:",
+    "startDateLabel": "تاریخ شروع:"
+  },
+  "details": {
+    "descriptionTitle": "توضیحات دوره",
+    "educationType": "نوع آموزش",
+    "instructor": "استاد دوره"
+  },
+  "reservation": {
+    "reserving": "در حال رزرو...",
+    "reserved": "رزرو شده",
+    "reserve": "رزرو دوره",
+    "success": "دوره به لیست رزرو های شما اضافه شد!",
+    "approvalMessage": "بعد از تایید ادمین، دوره مورد نظر به لیست دوره من شما اضافه خواهد شد",
+    "okay": "باشه",
+    "approvalMessageStart": "بعد از تأیید ادمین، دوره مورد نظر شما به لیست ",
+    "approvalMessageEnd": " اضافه خواهد شد."
   }
 }

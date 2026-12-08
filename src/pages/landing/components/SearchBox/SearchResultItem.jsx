@@ -1,10 +1,17 @@
 import { Link } from "react-router-dom";
 import { useFilterParams } from "../../../../hook/useFilterParams";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
+import { useTranslation } from "react-i18next";
 
 const SearchResultItem = ({ title, Image, describe, cost, id }) => {
+  const { i18n } = useTranslation();
   const { get } = useFilterParams();
   const variant = get("Variant") || "course";
+
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
+  const formattedCost =
+    typeof cost === "number" ? cost.toLocaleString(locale) : cost;
+
   return (
     <Link
       to={
@@ -24,16 +31,16 @@ const SearchResultItem = ({ title, Image, describe, cost, id }) => {
           {describe}
         </p>
         <span className="mt-1 block text-sm text-(--text-secondary) md:hidden">
-          {cost.toLocaleString("fa-IR")}
+          {formattedCost}
         </span>
       </div>
 
       <span className="hidden shrink-0 text-sm text-(--text-secondary) md:block">
-        {cost.toLocaleString("fa-IR")}
+        {formattedCost}
       </span>
 
-      <span className="size-9 shrink-0 flex items-center justify-center rounded-full bg-(--gray-400)/30 transition-colors group-hover:bg-(--main-blue) group-hover:text-(white)">
-        ←
+      <span className="size-9 shrink-0 flex items-center justify-center rounded-full bg-(--gray-400)/30 transition-colors group-hover:bg-(--main-blue) group-hover:text-white">
+        {i18n.dir() === "rtl" ? "←" : "→"}
       </span>
     </Link>
   );

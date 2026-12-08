@@ -1,23 +1,32 @@
 import ShareQRCode from "@/common/components/ShareQRCode";
+import { useTranslation } from "react-i18next";
 
 const DetailHeader = ({ fullName, courses }) => {
+  const { t } = useTranslation();
+
   return (
     <section className="flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-(--service-bg) rounded-3xl overflow-hidden p-6 md:p-10 max-w-300 mx-auto ">
       <div className="w-full md:w-1/2 flex flex-col items-start gap-5">
-        <span className="text-base bold text-(--main-blue)">پروفایل مدرس</span>
+        <span className="text-base bold text-(--main-blue)">
+          {t("teachers.details.profile")}
+        </span>
 
         <div className="flex items-center gap-4">
           <h1 className="text-3xl md:text-4xl bold">{fullName}</h1>
           <ShareQRCode />
         </div>
 
-        <p className="text-sm text-(--main-blue)">مدرس آکادمی بحر</p>
+        <p className="text-sm text-(--main-blue)">
+          {t("teachers.details.role")}
+        </p>
 
         <p className="text-sm text-(--text-secondary)">
-          دوره‌های این مدرس رو بررسی کن و آموزش بعدی ات رو انتخاب کن.
+          {t("teachers.details.description")}
         </p>
         <span className="text-xs text-(--text-muted)">
-          ({courses?.length || 0} دوره قابل نمایش)
+          {t("teachers.details.availableCount", {
+            count: courses?.length ?? 0,
+          })}
         </span>
       </div>
 

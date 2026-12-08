@@ -8,9 +8,11 @@ const ChatBubble = ({ text, time, isMine }) => {
             : "bg-(--filter-inputs) text-(--text-primary) rounded-se-sm"
         }`}
       >
-        <p className="whitespace-pre-wrap wrap-break-word leading-7">{text}</p>
+        <p dir="auto" className="whitespace-pre-wrap wrap-break-word leading-7 text-start">
+          {text}
+        </p>
 
-        {time && <span className="text-xs opacity-60 self-end">{time}</span>}
+        {time && <span dir="ltr" className="text-xs opacity-60 self-end">{time}</span>}
       </div>
     </div>
   );

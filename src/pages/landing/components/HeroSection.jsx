@@ -43,7 +43,7 @@ const HeroSection = () => {
           <HeroState
             number="+100"
             text={t("hero.activeStudents")}
-            addClass={"ml-5 lg:ml-0"}
+            addClass={"me-5 lg:me-0"}
             IconOne={StudentOne}
             IconTwo={StudentTwo}
             IconThree={StudentThree}
@@ -51,7 +51,7 @@ const HeroSection = () => {
           <HeroState
             number="+50"
             text={t("hero.topTeachers")}
-            addClass={"mr-15 lg:mr-0"}
+            addClass={"ms-15 lg:ms-0"}
             IconOne={TeacherOne}
             IconTwo={TeacherTwo}
             IconThree={TeacherThree}

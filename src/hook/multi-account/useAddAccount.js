@@ -6,8 +6,11 @@ import { useSelector, useDispatch } from "react-redux";
 import { setToken } from "@/core/store/slices/authSlice";
 import { UserPlus, UserX } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
+import { useTranslation } from "react-i18next";
+import Cookies from "js-cookie";
 
 export const useAddAccount = () => {
+  const { t } = useTranslation("student");
   const userId = useSelector((state) => state.auth.userId);
   const dispatch = useDispatch();
   const queryClient = useQueryClient();
@@ -22,19 +25,20 @@ export const useAddAccount = () => {
     },
     onSuccess: async (response) => {
       const token = response?.data?.token;
-      const rememberMe = !!localStorage.getItem("token");
+      const rememberMe = Cookies.get("rememberMe") === "true";
       updateAuthSession(token, userId, rememberMe);
       dispatch(setToken(token));
 
       await queryClient.invalidateQueries({
         queryKey: ["user", "accounts"],
       });
-      toast.success(response?.data?.message, {
+
+      toast.success(response?.data?.message || t("accounts.added"), {
         icon: toastIcon(UserPlus),
       });
     },
     onError: (error) => {
-      toast.error(error.response?.data?.message ?? error.message, {
+      toast.error(error.response?.data?.message || t("accounts.addError"), {
         icon: toastIcon(UserX),
       });
     },

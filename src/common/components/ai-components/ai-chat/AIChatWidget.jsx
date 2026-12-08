@@ -23,6 +23,7 @@ const AIChatWidget = () => {
       </AnimatePresence>
 
       <button
+        data-tour="ai-chat"
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="size-14 rounded-full text-(--white) bg-(--main-blue) flex items-center justify-center shadow-lg cursor-pointer transition-all hover:scale-105 active:scale-95"

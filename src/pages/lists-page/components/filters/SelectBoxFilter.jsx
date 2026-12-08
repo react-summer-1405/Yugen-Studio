@@ -24,7 +24,6 @@ const SelectBoxFilter = ({
   const { set, get } = useFilterParams();
   return (
     <Select.Root
-      dir="rtl"
       value={get(urlKeyName) || "all"}
       onValueChange={(value) => {
         set({ key: urlKeyName, value: value });

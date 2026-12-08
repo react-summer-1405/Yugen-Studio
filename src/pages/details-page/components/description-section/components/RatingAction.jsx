@@ -1,7 +1,9 @@
 import { useState } from "react";
 import RatingStar from "../../../svg/star.svg?react";
+import { useTranslation } from "react-i18next";
 
 const RatingAction = ({ contentId, userRateNumber, rateMutation }) => {
+  const { t } = useTranslation();
   const [hoveredRating, setHoveredRating] = useState(null);
 
   const { mutate, isPending, isSuccess, variables } = rateMutation;
@@ -14,11 +16,11 @@ const RatingAction = ({ contentId, userRateNumber, rateMutation }) => {
   return (
     <div className="flex items-start gap-3">
       <span className="text-base bold text-(--main-blue)">
-        {currentRating ? "امتیاز شما" : "امتیاز بدید"}
+        {t(currentRating ? "rating.yourRating" : "rating.rate")}
       </span>
 
       <div
-        className="flex flex-row-reverse items-center gap-1"
+        className="flex rtl:flex-row-reverse items-center gap-1"
         onMouseLeave={() => setHoveredRating(null)}
       >
         {[...Array(5)].map((_, index) => {

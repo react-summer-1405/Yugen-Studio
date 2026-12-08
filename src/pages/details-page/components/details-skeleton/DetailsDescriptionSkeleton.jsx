@@ -1,4 +1,7 @@
+import { useTranslation } from "react-i18next";
+
 const DetailsDescriptionSkeleton = () => {
+  const { i18n } = useTranslation();
   const skeletonStyle = "animate-pulse rounded-full bg-(--skeleton-bg)";
 
   const paragraphs = [
@@ -8,7 +11,7 @@ const DetailsDescriptionSkeleton = () => {
   ];
 
   return (
-    <section dir="rtl" className="mt-10 flex flex-col gap-5">
+    <section dir={i18n.dir()} className="mt-10 flex flex-col gap-5">
       <div className={`${skeletonStyle} h-7 w-40`} />
 
       <div className="flex flex-col gap-7">

@@ -15,7 +15,7 @@ const SecurityFieldSkeleton = () => {
 
 const SecuritySettingsSkeleton = () => {
   return (
-    <section dir="rtl" className="w-full p-1 sm:p-5 animate-pulse">
+    <section className="w-full p-1 sm:p-5 animate-pulse">
       <div className="mb-8 flex items-center gap-4">
         <div className="rounded-3xl size-17 shrink-0 bg-(--skeleton-bg)" />
 

@@ -1,8 +1,12 @@
 import { useState } from "react";
 import { dateConversion } from "../../../../../../../utils/dateConversion";
 import Peppe from "../../../../../../svg/peppe.svg?react";
+import { useTranslation } from "react-i18next";
 
 const CommentUserDetails = ({ userInfo }) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
+
   const [imageStatus, setImageStatus] = useState("loading");
   const commentUserName = userInfo.author ?? userInfo.userFullName;
   const commentPublishDate = userInfo.insertDate ?? userInfo.inserDate;
@@ -21,18 +25,20 @@ const CommentUserDetails = ({ userInfo }) => {
           src={userInfo.pictureAddress}
           onError={() => setImageStatus("error")}
           onLoad={() => setImageStatus("success")}
-          alt="تصویر کاربر"
+          alt={t("comments.userImage")}
           className={`size-12 rounded-full object-cover ${imageStatus !== "success" ? "hidden" : ""}`}
         />
       )}
       <div>
         <p className="bold text-base lg:text-sm">
-          {!commentUserName || commentUserName === "null null"
-            ? "کاربر آکادمی"
+          {!commentUserName ||
+          commentUserName === "null null" ||
+          commentUserName === "<string> <string>"
+            ? t("comments.academyUser")
             : commentUserName}
         </p>
         <p className="text-sm lg:text-xs text-(--text-secondary)">
-          {dateConversion(commentPublishDate, "long")}
+          {dateConversion(commentPublishDate, "long", locale)}
         </p>
       </div>
     </div>

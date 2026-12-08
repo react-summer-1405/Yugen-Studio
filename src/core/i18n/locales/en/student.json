@@ -5,7 +5,6 @@
     "contact": "Contact Us",
     "role": "Student"
   },
-
   "sidebar": {
     "dashboard": "Dashboard",
     "myCourses": "My Courses",
@@ -17,9 +16,14 @@
     "tickets": "Tickets",
     "logout": "Log Out",
     "logoutSuccess": "You have successfully logged out",
-    "schedule": "Class Schedule"
+    "schedule": "Class Schedule",
+    "homework": "My Homework",
+    "security": "Security Settings",
+    "accounts": "Accounts",
+    "logoutConfirm": "Are you sure you want to log out?",
+    "logoutDescription": "If you log out, the information entered on this page will not be saved.",
+    "logoutSite": "Log Out"
   },
-
   "dashboard": {
     "header": {
       "greetings": {
@@ -35,7 +39,6 @@
       "date": "Date",
       "emptyBio": "No biography has been added yet."
     },
-
     "courses": {
       "title": "My Courses",
       "table": {
@@ -43,7 +46,11 @@
         "teacher": "Instructor",
         "date": "Start Date",
         "endDate": "End Date",
-        "level": "Level"
+        "level": "Level",
+        "price": "Price",
+        "paymentStatus": "Payment Status",
+        "paid": "Paid",
+        "unpaid": "Unpaid"
       }
     },
     "profileCompletion": {
@@ -52,7 +59,6 @@
       "essentialCompleted": "Your essential account information is complete",
       "incomplete": "Your account information is incomplete"
     },
-
     "reservations": {
       "title": "My Reservations",
       "table": {
@@ -63,7 +69,6 @@
         "notApproved": "Not Approved"
       }
     },
-
     "favorites": {
       "unknown": "Unknown",
       "success": "Successfully removed from favorites.",
@@ -72,9 +77,287 @@
         "blogName": "Blog Name",
         "author": "Author"
       }
+    },
+    "comments": {
+      "title": "My Comments",
+      "contentTitle": "Courses & Blogs",
+      "fetchError": "Failed to load comments",
+      "emptyDescription": "Your submitted comments will appear here."
     }
   },
   "table": {
     "empty": "No data available to display."
+  },
+  "accounts": {
+    "removed": "Account removed",
+    "switchError": "Failed to switch accounts",
+    "addAccount": "Add Account",
+    "title": "Accounts",
+    "backToAccounts": "Back to Accounts",
+    "identifierPlaceholder": "Enter your phone number or email",
+    "identifier": "Phone Number or Email",
+    "rememberMe": "Remember Me",
+    "add": "Add Account",
+    "adding": "Adding account...",
+    "loginConfirm": "Are you sure you want to log in to this account?",
+    "loggingIn": "Logging in...",
+    "login": "Log In",
+    "loggingOut": "Logging out...",
+    "logout": "Log Out",
+    "removeConfirm": "Are you sure you want to remove this account?",
+    "removing": "Removing...",
+    "remove": "Remove Account",
+    "added": "Account added successfully",
+    "addError": "Failed to add account",
+    "removeError": "Failed to remove account"
+  },
+  "myCourses": {
+    "unpaid": "Unpaid",
+    "watchCourse": "Watch Course",
+    "paid": "Paid"
+  },
+  "favorites": {
+    "blogs": {
+      "guide": "Guide",
+      "removeConfirm": "Are you sure you want to remove this blog?",
+      "removeDescription": "If confirmed, this blog will be removed from your favorite blogs.",
+      "remove": "Remove Blog",
+      "filterReminder": "Filter Reminder"
+    },
+    "courses": {
+      "removeConfirm": "Are you sure you want to remove this course?",
+      "removeDescription": "If confirmed, this course will be removed from your favorite courses.",
+      "remove": "Remove Course"
+    }
+  },
+  "payments": {
+    "amount": "Payment Amount",
+    "date": "Payment Date",
+    "trackingNumber": "Tracking Number",
+    "title": "My Payments"
+  },
+  "paymentResult": {
+    "success": "Payment Successful",
+    "failure": "Payment Failed",
+    "title": "Payment Result",
+    "successTitle": "Payment completed successfully",
+    "successDescription": "Your transaction has been confirmed and the course has been added to your account.",
+    "transactionStatus": "Transaction Status",
+    "approved": "Approved",
+    "viewCourses": "View My Courses",
+    "history": "Payment History",
+    "checkingTitle": "Verifying payment",
+    "checkingDescription": "Please wait while we verify your transaction.",
+    "checkingStatus": "Verifying",
+    "invalidTitle": "Payment cancelled or invalid",
+    "invalidDescription": "The information required to verify this transaction is missing or invalid.",
+    "invalidStatus": "Invalid",
+    "unconfirmedTitle": "Payment could not be confirmed",
+    "unconfirmedDescription": "The payment result is unknown. Please check your payment history before paying again.",
+    "unconfirmedStatus": "Unconfirmed"
+  },
+  "profile": {
+    "account": "Account Information",
+    "photos": "Photos",
+    "location": "Location",
+    "links": "Links",
+    "validation": {
+      "firstNameRequired": "Enter your first name",
+      "firstNameMin": "First name must be at least 3 characters",
+      "firstNameMax": "First name cannot exceed 50 characters",
+      "lastNameRequired": "Enter your last name",
+      "lastNameMin": "Last name must be at least 2 characters",
+      "lastNameMax": "Last name cannot exceed 50 characters",
+      "bioMax": "Bio cannot exceed 1050 characters",
+      "nationalIdLength": "National ID must be 10 digits",
+      "birthDateRequired": "Date of birth is required",
+      "invalidDate": "Enter a valid date",
+      "invalidGender": "Invalid gender",
+      "genderRequired": "Select your gender",
+      "invalidEmail": "Enter a valid email address",
+      "addressMax": "Address cannot exceed 250 characters"
+    },
+    "accountInfo": {
+      "updated": "Information updated successfully",
+      "updateError": "Failed to update information",
+      "missingUserId": "User ID not found",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "bioPlaceholder": "Tell us about yourself",
+      "bio": "About Me",
+      "nationalIdPlaceholder": "Enter your national ID",
+      "nationalId": "National ID",
+      "birthDate": "Date of Birth",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female",
+      "select": "Select",
+      "addressPlaceholder": "Enter your home address",
+      "address": "Home Address"
+    },
+    "socialLinks": {
+      "invalidLink": "Enter a valid link",
+      "telegramRequired": "Telegram link is required",
+      "linkedinRequired": "LinkedIn link is required",
+      "success": "Operation completed successfully",
+      "saveError": "Failed to save information",
+      "completeAccount": "Please complete your account information first",
+      "telegramPlaceholder": "Enter your Telegram link",
+      "telegram": "Telegram",
+      "linkedinPlaceholder": "Enter your LinkedIn link",
+      "linkedin": "LinkedIn"
+    },
+    "map": {
+      "saved": "Location saved successfully",
+      "locationError": "Failed to get your location",
+      "enablePermission": "Please enable location access",
+      "instruction": "Select your home location on the map",
+      "locating": "Locating...",
+      "myLocation": "My Location",
+      "saveLocation": "Save Location"
+    },
+    "pictures": {
+      "deleted": "Photo deleted successfully",
+      "operationError": "Operation failed",
+      "selected": "Photo selected successfully",
+      "profilePhoto": "Profile Photo",
+      "setMain": "Set as Profile Photo",
+      "delete": "Delete Photo",
+      "added": "Photo added successfully",
+      "operationErrorProfilePhotos": "Operation failed",
+      "invalidFile": "The selected file is invalid",
+      "fetchError": "Something went wrong while fetching data!",
+      "empty": "No photos have been uploaded!",
+      "editor": {
+        "crop": "Crop Image",
+        "paint": "Draw on Image",
+        "description": "Crop, rotate and edit your profile photo"
+      },
+      "dropzone": {
+        "dropImage": "Drop the image here",
+        "selectImage": "Select Image",
+        "dragAndDrop": "Drag and drop your image here",
+        "clickToSelect": "Click here to select an image",
+        "orClick": "Or click to select an image",
+        "preview": "Image Preview",
+        "ready": "Image ready to upload",
+        "edit": "Edit",
+        "cropRotate": "Crop and Rotate Image",
+        "confirmUpload": "Confirm and Upload",
+        "cancel": "Cancel",
+        "upload": {
+          "title": "Submit Homework",
+          "close": "Close"
+        },
+        "errors": {
+          "create": "Failed to register homework submission",
+          "upload": "Failed to upload homework files"
+        }
+      },
+      "cropper": {
+        "rotateLeft": "Rotate Left",
+        "rotateRight": "Rotate Right",
+        "flipHorizontal": "Flip Horizontally",
+        "flipVertical": "Flip Vertically",
+        "zoomIn": "Zoom In",
+        "zoomOut": "Zoom Out",
+        "reset": "Reset"
+      },
+      "paint": {
+        "eraserWidth": "Eraser Width",
+        "penWidth": "Pen Width",
+        "pen": "Pen",
+        "eraser": "Eraser",
+        "redo": "Redo",
+        "clearDrawings": "Clear Drawings",
+        "undo": "Undo"
+      }
+    }
+  },
+  "schedule": {
+    "title": "My Class Schedule",
+    "month": "Monthly",
+    "week": "Weekly",
+    "list": "List",
+    "sessionLabel": "Class Session",
+    "today": "Today",
+    "session": {
+      "title": "Session Details",
+      "startTime": "Start Time",
+      "endTime": "End Time"
+    }
+  },
+  "homework": {
+    "title": "My Homework",
+    "count_one": "{{count}} assignment",
+    "count_other": "{{count}} assignments",
+    "search": "Search assignments...",
+    "allGroups": "All groups",
+    "empty": "No assignments found.",
+    "upload": {
+      "title": "Submit Homework",
+      "close": "Close",
+      "uploading": "Uploading...",
+      "success": "Homework files uploaded successfully."
+    },
+    "errors": {
+      "create": "Failed to register homework submission",
+      "upload": "Failed to upload homework files"
+    },
+    "dropzone": {
+      "dropFiles": "Drop files here",
+      "selectFiles": "Select homework files",
+      "dragAndDrop": "Drag and drop your homework files",
+      "clickToSelect": "Click to select files",
+      "orClick": "Or click to select files",
+      "addFiles": "Add files",
+      "removeFile": "Remove file",
+      "ready_one": "{{count}} file ready to upload",
+      "ready_other": "{{count}} files ready to upload",
+      "confirmUpload": "Confirm & Upload"
+    }
+  },
+  "security": {
+    "emailMax": "Email address is too long",
+    "telegramMax": "Telegram ID is too long",
+    "saved": "Security settings saved successfully",
+    "saveError": "Failed to save security settings",
+    "description": "Manage your account recovery information and security settings.",
+    "recoveryEmail": "Recovery Email",
+    "recoveryDescription": "Email address used to recover your account if needed.",
+    "telegram": "Telegram Account",
+    "telegramDescription": "Enter the Telegram details associated with your account.",
+    "twoFactor": "Two-Step Verification",
+    "twoFactorDescription": "Enable this option to make your account login more secure.",
+    "saving": "Saving..."
+  },
+  "tickets": {
+    "createForm": {
+      "subjectRequired": "Ticket subject is required",
+      "descriptionRequired": "Ticket description is required",
+      "created": "Ticket created successfully",
+      "createError": "Failed to create ticket",
+      "title": "Create New Ticket",
+      "description": "Share your issue or request with our support team.",
+      "subjectPlaceholder": "Enter your ticket subject",
+      "subject": "Ticket Subject",
+      "descriptionPlaceholder": "Describe your issue or request",
+      "descriptionLabel": "Ticket Description",
+      "send": "Send"
+    },
+    "chat": {
+      "sendError": "Failed to send message",
+      "loading": "Loading conversation...",
+      "closed": "This ticket is closed.",
+      "placeholder": "Write your message..."
+    },
+    "createdAt": "Created At",
+    "updatedAt": "Last Updated",
+    "closed": "Closed",
+    "inProgress": "In Progress",
+    "awaiting": "Awaiting Acceptance",
+    "title": "My Tickets",
+    "create": "Create Ticket",
+    "empty": "You haven't submitted any tickets yet."
   }
 }

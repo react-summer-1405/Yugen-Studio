@@ -36,8 +36,11 @@ import DetailsPageSkeleton from "../components/details-skeleton/DetailsHeroSkele
 import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDescriptionSkeleton";
 import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
 import { Heart, HeartOff, Star, CalendarCheck } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const CourseDetailsPage = () => {
+  const { t, i18n } = useTranslation(["courses", "common", "student"]);
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
   const { CourseId } = useParams();
 
   useEffect(() => {
@@ -102,19 +105,49 @@ const CourseDetailsPage = () => {
 
   const courseInfoTableDetails = [
     [
-      { label: "وضعیت", text: course?.courseStatusName, badge: "red" },
-      { label: "نوع آموزش", text: course?.courseLevelName, badge: "blue" },
-      { label: "ظرفیت دوره", text: `${course?.capacity} نفر`, badge: "pink" },
-      { label: "استاد دوره", text: course?.teacherName },
+      {
+        label: t("student:dashboard.reservations.table.status"),
+        text: course?.courseStatusName,
+        badge: "red",
+      },
+      {
+        label: t("details.educationType"),
+        text: course?.courseLevelName,
+        badge: "blue",
+      },
+      {
+        label: t("comparison.capacity"),
+        text: t("common:counts.peopleCount", {
+          count: course?.capacity ?? 0,
+        }),
+        badge: "pink",
+      },
+      {
+        label: t("details.instructor"),
+        text: course?.teacherName,
+      },
     ],
     [
       {
-        label: "تاریخ برگزاری",
-        text: dateConversion(course?.startTime, "long"),
+        label: t("student:dashboard.courses.table.date"),
+        text: dateConversion(course?.startTime, "long", locale),
       },
-      { label: "تاریخ اتمام", text: dateConversion(course?.endTime, "long") },
-      { label: "تعداد لایک", text: `${course?.likeCount ?? 0} نفر` },
-      { label: "تعداد دیسلایک", text: `${course?.dissLikeCount ?? 0} نفر` },
+      {
+        label: t("student:dashboard.courses.table.endDate"),
+        text: dateConversion(course?.endTime, "long", locale),
+      },
+      {
+        label: t("common:details.likes"),
+        text: t("common:counts.peopleCount", {
+          count: course?.likeCount ?? 0,
+        }),
+      },
+      {
+        label: t("common:details.dislikes"),
+        text: t("common:counts.peopleCount", {
+          count: course?.dissLikeCount ?? 0,
+        }),
+      },
     ],
   ];
 
@@ -132,7 +165,7 @@ const CourseDetailsPage = () => {
         </>
       ) : isError ? (
         <p className="py-20 text-center text-(--main-red)">
-          مشکلی در دریافت اطلاعات پیش آمده!
+          {t("common:refetch.errorMessage")}
         </p>
       ) : (
         <>
@@ -160,8 +193,8 @@ const CourseDetailsPage = () => {
                 isPending:
                   isCourseFavoritePending || isRemoveCourseFavoritePending,
                 pendingText: isCourseFavoritePending
-                  ? "در حال اضافه کردن..."
-                  : "در حال حذف...",
+                  ? t("common:buttons.adding")
+                  : t("student:accounts.removing"),
                 icon: <AddToFavIcon />,
                 onClick: () =>
                   course.userFavorite

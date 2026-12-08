@@ -2,8 +2,11 @@ import { useState } from "react";
 import { dateConversion } from "../../../../utils/dateConversion";
 import Peppe from "../../../svg/peppe.svg?react";
 import CommentReactions from "./CommentReactions";
+import { useTranslation } from "react-i18next";
 
 const CommentCard = ({ comment, addClass }) => {
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
   const commentUserName = comment.author ?? comment.userFullName;
   const [imageStatus, setImageStatus] = useState("loading");
 
@@ -32,18 +35,24 @@ const CommentCard = ({ comment, addClass }) => {
               src={comment.pictureAddress}
               onError={() => setImageStatus("error")}
               onLoad={() => setImageStatus("success")}
-              alt="تصویر کاربر"
+              alt={t("comments.userImage")}
               className={`size-10 rounded-full object-cover ${imageStatus !== "success" ? "hidden" : ""}`}
             />
           )}
           <div className="flex flex-col gap-1">
             <span className="text-sm bold truncate">
-              {commentUserName == "null null"
-                ? "کاربر آکادمی"
+              {!commentUserName ||
+              commentUserName === "null null" ||
+              commentUserName === "<string> <string>"
+                ? t("comments.academyUser")
                 : commentUserName}
             </span>
             <span className="text-xs text-(--text-secondary)">
-              {dateConversion(comment.insertDate ?? comment.inserDate, "long")}
+              {dateConversion(
+                comment.insertDate ?? comment.inserDate,
+                "long",
+                locale,
+              )}
             </span>
           </div>
         </div>

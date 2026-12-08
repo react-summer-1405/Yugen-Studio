@@ -16,16 +16,19 @@ import { sendVerifyMessage } from "../../../../core/services/auth/auth.service";
 import { toast } from "@/components/ui/toast";
 import { toastIcon } from "@/utils/toastIcon";
 import { MailCheck, MailX } from "lucide-react";
-
-const validationSchema = Yup.object({
-  gmail: Yup.string()
-    .email("ایمیل وارد شده معتبر نیست")
-    .required("وارد کردن ایمیل الزامی است"),
-});
+import { useTranslation } from "react-i18next";
 
 const EnterEmail = () => {
+  const { t } = useTranslation(["auth", "common", "student"]);
+
   const { nextStep, setActiveStep } = useContext(StepContext);
   const { setRegisterData } = useContext(RegisterContext);
+
+  const validationSchema = Yup.object({
+    gmail: Yup.string()
+      .email(t("validation.invalidEmail"))
+      .required(t("validation.emailRequired")),
+  });
 
   useEffect(() => {
     setActiveStep(1);
@@ -41,13 +44,13 @@ const EnterEmail = () => {
         gmail: formData.gmail,
       }));
 
-      toast.success("کد تایید برای شما ارسال شد", {
+      toast.success(t("otp.codeSent"), {
         icon: toastIcon(MailCheck),
       });
     },
     onError: (error) => {
       toast.error(
-        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+        error.response?.data?.message ?? t("common:errors.genericError"),
         {
           icon: toastIcon(MailX),
         },
@@ -56,11 +59,11 @@ const EnterEmail = () => {
   });
 
   return (
-    <section dir="rtl" className="w-full 2xl:w-3/4">
+    <section className="w-full 2xl:w-3/4">
       <div className="mb-12">
-        <AuthTitle text="خوش اومدی!" />
+        <AuthTitle text={t("register.emailStep.welcome")} />
         <AuthTitleDesc>
-          <p>لطفا ایمیل خود را وارد کنید تا کد تایید برای شما ارسال شود</p>
+          <p>{t("register.emailStep.description")}</p>
         </AuthTitleDesc>
       </div>
 
@@ -73,30 +76,27 @@ const EnterEmail = () => {
           <FormField
             name="gmail"
             type="email"
-            placeholder="ایمیل خود را وارد کنید"
-            label="ایمیل "
+            placeholder={t("fields.emailPlaceholder")}
+            label={t("fields.email")}
           />
           <FormSumbitBtn
             isPending={isPending}
-            buttonText="ارسال کد تایید"
-            loadingText="در حال ارسال..."
+            buttonText={t("register.emailStep.sendCode")}
+            loadingText={t("forgotPassword.sending")}
           />
         </Form>
       </Formik>
       <AuthBottomContent>
-        <span
-          dir="rtl"
-          className="text-center text-[16px] bold text-(--text-primary) mt-5"
-        >
-          حساب کاربری دارید؟
+        <span className="text-center text-[16px] bold text-(--text-primary) mt-5">
+          {t("register.emailStep.hasAccount")}
           <Link
             to="/auth/login"
-            className="mr-2 font-semibold text-(--main-blue) underline underline-offset-2"
+            className="ms-2 font-semibold text-(--main-blue) underline underline-offset-2"
           >
-            ورود به حساب کاربری
+            {t("login.title")}
           </Link>
         </span>
-        <AuthNavLink text="صفحه اصلی" path="/" icon={HomeBtn} />
+        <AuthNavLink text={t("student:header.home")} path="/" icon={HomeBtn} />
       </AuthBottomContent>
     </section>
   );

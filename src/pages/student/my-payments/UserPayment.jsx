@@ -4,7 +4,7 @@ import { useFilterParams } from "../../../hook/useFilterParams";
 import { getPageItems } from "../../../utils/getPageItems";
 import { getListViewState } from "../../../utils/getListViewState";
 import { Link } from "react-router-dom";
-import Eye from "@/common/svg/view.svg?react"
+import Eye from "@/common/svg/view.svg?react";
 import { dateConversion } from "../../../utils/dateConversion";
 import StudentListLayout from "../components/StudentListLayout";
 import Pagination from "../../../common/components/pagination/Pagination";
@@ -15,7 +15,8 @@ import SearchBoxFilter from "../../../common/components/filter/SearchBoxFilter";
 import { useTranslation } from "react-i18next";
 
 const UserPayment = () => {
-  const { t } = useTranslation("courses");
+  const { t, i18n } = useTranslation(["student", "courses"]);
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
 
   const {
     data: payments = [],
@@ -64,35 +65,39 @@ const UserPayment = () => {
   const columns = [
     {
       accessorKey: "course.title",
-      header: "نام دوره",
+      header: t("dashboard.courses.table.courseName"),
       cell: (info) => (
         <div className="max-w-70 truncate">{info.getValue()}</div>
       ),
     },
     {
       accessorKey: "paid",
-      header: "مبلغ پرداخت",
-      cell: (info) => info.getValue().toLocaleString(),
+      header: t("payments.amount"),
+      cell: (info) => info.getValue()?.toLocaleString(locale),
     },
     {
       accessorKey: "PeymentDate",
-      header: "تاریخ پرداخت",
-      cell: (info) => dateConversion(info.getValue(), "long"),
+      header: t("payments.date"),
+      cell: (info) => dateConversion(info.getValue(), "long", locale),
     },
     {
       accessorKey: "paymentId",
-      header: "شماره پیگیری",
+      header: t("payments.trackingNumber"),
     },
     {
       accessorKey: "accept",
-      header: "وضعیت",
+      header: t("dashboard.reservations.table.status"),
       cell: (info) => (
         <span
           className={`px-3 py-1 rounded-full text-xs text-(--white) ${
             info.getValue() ? "bg-(--main-blue)" : "bg-(--logout-red)"
           }`}
         >
-          {info.getValue() ? "تایید شده" : "تایید نشده"}
+          {t(
+            info.getValue()
+              ? "dashboard.reservations.table.approved"
+              : "dashboard.reservations.table.notApproved",
+          )}
         </span>
       ),
     },
@@ -112,12 +117,12 @@ const UserPayment = () => {
 
   return (
     <StudentListLayout
-      title="پرداخت‌های من"
+      title={t("payments.title")}
       toolbar={
         <>
           <div className="w-full sm:w-65 lg:w-80">
             <SearchBoxFilter
-              inputPlaceholder={t("filters.searchPlaceholder")}
+              inputPlaceholder={t("courses:filters.searchPlaceholder")}
             />
           </div>
         </>

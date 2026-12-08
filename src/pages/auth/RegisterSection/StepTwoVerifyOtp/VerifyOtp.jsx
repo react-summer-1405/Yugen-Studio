@@ -5,7 +5,7 @@ import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
-import ResendCodeTimer from "./components/ResendCodeTimer";
+import ResendCodeTimer from "../../components/ResendCodeTimer";
 import AuthBackBtn from "../../components/AuthBackBtn";
 import { useContext, useEffect, useRef, useState } from "react";
 import { StepContext } from "../../context/StepContext";
@@ -19,12 +19,7 @@ import { RegisterContext } from "../context/RegisterContext";
 import OtpInput from "@/components/ui/otp-input";
 import { ShieldCheck, ShieldAlert, MailCheck, MailX } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
-
-const validationSchema = Yup.object({
-  verifyCode: Yup.string()
-    .required("وارد کردن کد تایید الزامی است")
-    .length(6, "کد تایید باید ۶ رقم باشد"),
-});
+import { useTranslation } from "react-i18next";
 
 const AutoSubmitOtp = () => {
   const { values, submitForm } = useFormikContext();
@@ -39,10 +34,18 @@ const AutoSubmitOtp = () => {
 };
 
 const VerifyOtp = () => {
+  const { t } = useTranslation(["auth", "common"]);
+
   const { nextStep, prevStep } = useContext(StepContext);
   const { registerData } = useContext(RegisterContext);
   const [otpStatus, setOtpStatus] = useState("idle");
   const timerRef = useRef(null);
+
+  const validationSchema = Yup.object({
+    verifyCode: Yup.string()
+      .required(t("validation.codeRequired"))
+      .length(6, t("otp.codeLength")),
+  });
 
   useEffect(() => {
     return () => clearTimeout(timerRef.current);
@@ -53,7 +56,7 @@ const VerifyOtp = () => {
     onSuccess: (response) => {
       if (response.data.success) {
         setOtpStatus("success");
-        toast.success(response.data?.message ?? "کد شما تایید شد", {
+        toast.success(response.data?.message ?? t("otp.codeVerified"), {
           icon: toastIcon(ShieldCheck),
         });
         timerRef.current = setTimeout(() => {
@@ -62,7 +65,7 @@ const VerifyOtp = () => {
       } else {
         setOtpStatus("error");
         toast.error(
-          response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+          response?.data?.message ?? t("common:errors.genericError"),
           {
             icon: toastIcon(ShieldAlert),
           },
@@ -72,7 +75,7 @@ const VerifyOtp = () => {
     onError: (error) => {
       setOtpStatus("error");
       toast.error(
-        error.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+        error.response?.data?.message ?? t("common:errors.genericError"),
         {
           icon: toastIcon(ShieldAlert),
         },
@@ -89,32 +92,29 @@ const VerifyOtp = () => {
       await SendVerifyMessageAsync({
         gmail: registerData.gmail,
       });
-      toast.success("کد تایید دوباره ارسال شد", {
+      toast.success(t("otp.codeResent"), {
         icon: toastIcon(MailCheck),
       });
       return true;
     } catch (error) {
-      toast.error(
-        error.response?.data?.message ?? "خطایی در ارسال مجدد کد رخ داد",
-        {
-          icon: toastIcon(MailX),
-        },
-      );
+      toast.error(error.response?.data?.message ?? t("otp.resendError"), {
+        icon: toastIcon(MailX),
+      });
       return false;
     }
   };
 
   return (
-    <section dir="rtl" className="w-full 2xl:w-3/4">
+    <section className="w-full 2xl:w-3/4">
       <div className="mb-12">
-        <AuthTitle text="تایید کد ارسال شده" />
+        <AuthTitle text={t("register.steps.verifyCode")} />
         <AuthTitleDesc>
           <p>
-            لطفا کد ارسال شده به ایمیل
-            <span className="mx-1 text-(--main-blue) font-semibold">
+            {t("register.verify.emailPromptStart")}
+            <span dir="ltr" className="text-(--main-blue) font-semibold">
               {registerData.gmail}
             </span>
-            را وارد کنید
+            {t("register.verify.emailPromptEnd")}
           </p>
         </AuthTitleDesc>
       </div>
@@ -131,7 +131,9 @@ const VerifyOtp = () => {
       >
         {({ setFieldValue, setFieldTouched, touched, errors }) => (
           <Form className="flex flex-col gap-4">
-            <span className="text-(--text-primary)">کد تایید</span>
+            <span className="text-(--text-primary)">
+              {t("register.verify.code")}
+            </span>
             <OtpInput
               length={6}
               size="lg"
@@ -154,24 +156,17 @@ const VerifyOtp = () => {
             {touched.verifyCode && errors.verifyCode && (
               <p className="text-sm text-red-500">{errors.verifyCode}</p>
             )}
-            {/* <FormField
-              name="verifyCode"
-              type="text"
-              placeholder="کد تایید خود را وارد کنید"
-              label="کد تایید"
-            /> */}
             <ResendCodeTimer handleResend={handleResend} />
             <AutoSubmitOtp />
-            {/* <FormSumbitBtn
-              isPending={isPending}
-              buttonText="تایید"
-              loadingText="در حال تایید"
-            /> */}
           </Form>
         )}
       </Formik>
       <AuthBottomContent>
-        <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
+        <AuthBackBtn
+          text={t("common:buttons.back")}
+          icon={ArrowLeft}
+          onClick={prevStep}
+        />
       </AuthBottomContent>
     </section>
   );

@@ -9,7 +9,7 @@ const InfoTable = ({ infoTableDetails, badgeColors }) => {
           {row.map((item) => (
             <div
               key={item.label}
-              className="flex min-h-20 flex-col justify-center items-start gap-2 p-3 border-y border-l odd:border-r border-(--gray-400) odd:rounded-r-xl even:rounded-l-xl lg:border-0 lg:odd:border-r-0 lg:nth-[2]:rounded-none lg:not-last:border-l-2"
+              className="flex min-h-20 flex-col justify-center items-start gap-2 p-3 border-y border-e odd:border-s border-(--gray-400) odd:rounded-s-xl even:rounded-e-xl lg:border-0 lg:odd:border-s-0 lg:nth-[2]:rounded-none lg:not-last:border-e-2"
             >
               <span className="text-[14px] text-(--text-secondary)">
                 {item.label}

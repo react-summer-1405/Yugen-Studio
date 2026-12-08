@@ -13,18 +13,22 @@ import { toast } from "@/components/ui/toast";
 import { useLogin } from "@/hook/useLogin";
 import { UserPlus, UserX } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
-
-const validationSchema = Yup.object({
-  phoneNumber: Yup.string()
-    .required("شماره همراه خود را وارد کنید")
-    .matches(/^09\d{9}$/, "شماره همراه معتبر نیست"),
-  password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
-});
+import { useTranslation } from "react-i18next";
 
 const CompleteRegister = () => {
+  const { t } = useTranslation(["auth", "common"]);
+
   const { registerData } = useContext(RegisterContext);
   const { mutate: LoginWithData } = useLogin({
     showToast: false,
+  });
+
+  const validationSchema = Yup.object({
+    phoneNumber: Yup.string()
+      .required(t("validation.phonePlaceholder"))
+      .matches(/^09\d{9}$/, t("validation.invalidPhone")),
+
+    password: Yup.string().required(t("validation.passwordRequired")),
   });
 
   const { mutate: RegisterData, isPending: isRegisterPending } = useMutation({
@@ -35,23 +39,23 @@ const CompleteRegister = () => {
         password: formData.password,
         rememberMe: true,
       });
-      toast.success("اکانت شما با موفقیت ساخته شد", {
+      toast.success(t("register.complete.accountCreated"), {
         icon: toastIcon(UserPlus),
       });
     },
     onError: () => {
-      toast.error("خطایی رخ داد، لطفا دوباره تلاش کنید", {
+      toast.error(t("common:errors.genericError"), {
         icon: toastIcon(UserX),
       });
     },
   });
 
   return (
-    <section dir="rtl" className="w-full 2xl:w-3/4">
+    <section className="w-full 2xl:w-3/4">
       <div className="mb-12">
-        <AuthTitle text="وارد کردن اطلاعات شخصی" />
+        <AuthTitle text={t("register.steps.personalInfo")} />
         <AuthTitleDesc>
-          <p>لطفا اطلاعات اولیه خواسته شده را وارد کنید</p>
+          <p>{t("register.complete.description")}</p>
         </AuthTitleDesc>
       </div>
 
@@ -69,15 +73,15 @@ const CompleteRegister = () => {
           <FormField
             name="phoneNumber"
             type="tel"
-            placeholder="شماره همراه خود را وارد کنید"
-            label="شماره همراه"
+            placeholder={t("validation.phonePlaceholder")}
+            label={t("register.complete.phone")}
           />
           <PasswordFormField />
           <div>
             <FormSumbitBtn
               isPending={isRegisterPending}
-              buttonText="تایید"
-              loadingText="در حال تایید..."
+              buttonText={t("common:buttons.confirm")}
+              loadingText={t("resetPassword.confirming")}
             />
           </div>
         </Form>

@@ -5,13 +5,15 @@ import AuthStepContent from "../components/AuthStepContent";
 import { ForgotPassContext } from "./context/ForgotPassContext";
 import EnterEmail from "./StepOneEnterEmail/EnterEmail";
 import ResetPass from "./StepTwoResetPass/ResetPass";
+import { useTranslation } from "react-i18next";
 
 const ForgotPassSection = () => {
+  const { t } = useTranslation("auth");
   const { VerifyId } = useParams();
 
   const forgotPassSteps = [
-    { title: "واردکردن ایمیل" },
-    { title: "تغییر رمز عبور" },
+    { title: t("forgotPassword.steps.enterEmail") },
+    { title: t("forgotPassword.steps.changePassword") },
   ];
 
   const forgotPassStepsComponents = [EnterEmail, ResetPass];

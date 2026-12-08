@@ -60,7 +60,6 @@ const NotificationSection = ({ bellAddClass }) => {
 
       <Popover.Portal>
         <Popover.Content
-          dir="rtl"
           align="end"
           sideOffset={12}
           className={`z-500 w-[calc(100vw-24px)] max-w-105 min-h-100 overflow-hidden rounded-3xl border border-(--gray-400) bg-(--page-bg) text-(--text-primary) shadow-xl outline-none hidden md:block ${

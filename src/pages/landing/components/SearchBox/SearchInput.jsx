@@ -5,11 +5,12 @@ import { useDebounce } from "../../../../hook/useDebounce";
 import { useFilterParams } from "../../../../hook/useFilterParams";
 import SearchResults from "./SearchResults";
 import SearchTypeTabs from "./SearchTypeTabs";
+import { useTranslation } from "react-i18next";
 
-const Recommendation = ({ text, setFn }) => {
+const Recommendation = ({ text, value = text, setFn }) => {
   return (
     <span
-      onClick={() => setFn(text)}
+      onClick={() => setFn(value)}
       className="px-3 rounded-2xl h-fit border border-(--gray-400) cursor-pointer hover:bg-(--gray-400)/30"
     >
       {text}
@@ -18,6 +19,7 @@ const Recommendation = ({ text, setFn }) => {
 };
 
 const SearchInput = () => {
+  const { t } = useTranslation("landing");
   const anchorRef = useRef(null);
   const { set, get, setMany } = useFilterParams();
   const variant = get("Variant") || "course";
@@ -65,7 +67,7 @@ const SearchInput = () => {
             onFocus={() => setOpen(true)}
             onClick={() => setOpen(true)}
             onChange={(e) => setInputValue(e.target.value)}
-            placeholder="چی دوست داری یاد بگیری؟"
+            placeholder={t("search.placeholder")}
             className="h-full min-w-0 flex-1 bg-transparent px-4 text-lg text-(--text-primary) outline-none placeholder:text-(--text-secondary)"
           />
 
@@ -95,14 +97,16 @@ const SearchInput = () => {
         >
           {isValueEmpty && (
             <h3>
-              <span className="bold text-lg">نتایج برای : </span>
-              <span>«{inputValue}»</span>
+              <span className="bold text-lg">{t("search.resultsFor")} </span>
+              <span dir="auto">«{inputValue}»</span>
             </h3>
           )}
 
           {!isValueEmpty && (
             <div className="flex gap-2 items-center">
-              <h4 className="bold text-lg whitespace-nowrap">پیشنهاد ما : </h4>
+              <h4 className="bold text-lg whitespace-nowrap">
+                {t("search.suggestion")}
+              </h4>
               <div className="flex gap-3 items-center flex-wrap">
                 {variant === "course" && (
                   <>
@@ -120,7 +124,11 @@ const SearchInput = () => {
                       text={"Programming"}
                       setFn={setInputValue}
                     />
-                    <Recommendation text={"هوش مصنوعی"} setFn={setInputValue} />
+                    <Recommendation
+                      text={t("search.ai")}
+                      value="هوش مصنوعی"
+                      setFn={setInputValue}
+                    />
                   </>
                 )}
               </div>

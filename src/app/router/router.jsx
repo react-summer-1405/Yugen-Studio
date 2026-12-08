@@ -105,6 +105,10 @@ const StudentSchedulePage = lazy(
   () => import("@/pages/student/schedule/StudentSchedulePage"),
 );
 
+const StudentHomeworkPage = lazy(
+  () => import("@/pages/student/homework/StudentHomeworkPage"),
+);
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -159,6 +163,7 @@ const router = createBrowserRouter([
       { path: "dashboard", element: <StudentDashboard /> },
       { path: "my-courses", element: <MyCoursesPage /> },
       { path: "schedule", element: <StudentSchedulePage /> },
+      { path: "homework", element: <StudentHomeworkPage /> },
       { path: "reservations", element: <MyReservationsPage /> },
       { path: "payment/callback/:reserveId", element: <PaymentResult /> },
       { path: "payments", element: <UserPayment /> },

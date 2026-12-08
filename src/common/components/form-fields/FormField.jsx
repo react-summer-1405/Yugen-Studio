@@ -1,4 +1,5 @@
 import { ErrorMessage, Field } from "formik";
+import { useTranslation } from "react-i18next";
 
 const FormField = ({
   name,
@@ -9,8 +10,10 @@ const FormField = ({
   addClass = "",
   as = "input",
   maxLength,
-  dir = "rtl",
+  dir,
 }) => {
+  const { i18n } = useTranslation();
+
   return (
     <div className="text-[16px]">
       {label && (
@@ -23,7 +26,7 @@ const FormField = ({
       )}
       <div className="flex gap-2 text-(--text-primary) relative">
         <Field
-          dir={dir}
+          dir={dir ?? i18n.dir()}
           as={as}
           id={name}
           name={name}

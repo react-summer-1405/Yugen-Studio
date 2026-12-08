@@ -5,15 +5,44 @@
     "descriptionLineTwo": " new can help you move forward",
     "emptyMessage": "No data found!"
   },
-
   "sort": {
     "newest": "Newest",
     "mostPopular": "Most Popular",
     "mostExpensive": "Most Expensive",
     "cheapest": "Cheapest"
   },
-
   "filters": {
     "searchPlaceholder": "Search for a course..."
+  },
+  "comparison": {
+    "selectSecondCourse": "Select a second course to compare",
+    "cancelComparison": "Cancel Comparison",
+    "compareCourse": "Compare Course",
+    "title": "Course Comparison",
+    "price": "Course Price",
+    "level": "Course Level",
+    "rating": "Course Rating",
+    "capacity": "Course Capacity",
+    "startDate": "Start Date"
+  },
+  "card": {
+    "instructorLabel": "Instructor:",
+    "studentCountLabel": "Students:",
+    "startDateLabel": "Start Date:"
+  },
+  "details": {
+    "descriptionTitle": "Course Description",
+    "educationType": "Education Type",
+    "instructor": "Course Instructor"
+  },
+  "reservation": {
+    "reserving": "Reserving...",
+    "reserved": "Reserved",
+    "reserve": "Reserve Course",
+    "success": "The course has been added to your reservations!",
+    "approvalMessage": "After admin approval, the course will be added to your courses.",
+    "okay": "OK",
+    "approvalMessageStart": "After admin approval, your course will be added to ",
+    "approvalMessageEnd": "."
   }
 }
