@@ -1,10 +1,14 @@
 import { Dialog } from "radix-ui";
 import { Sparkles, Route, X, LoaderCircle, RefreshCw } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { generateLearningRoadmap } from "../../../core/services/ai/ai.service";
-import { setCardImageUrl } from "../../../utils/setCardImageUrl";
-import { getListViewState } from "../../../utils/getListViewState";
-import RefetchButton from "../RefetchButton";
+import { generateLearningRoadmap } from "@/core/services/ai/ai.service";
+import { getListViewState } from "@/utils/getListViewState";
+import RefetchButton from "../../RefetchButton";
+import { setCardImageUrl } from "@/utils/setCardImageUrl";
+// import { generateLearningRoadmap } from "../../../core/services/ai/ai.service";
+// import { setCardImageUrl } from "../../../utils/setCardImageUrl";
+// import { getListViewState } from "../../../utils/getListViewState";
+// import RefetchButton from "../RefetchButton";
 
 const AILearningRoadmapModal = ({ courses, isOpen }) => {
   const courseTitles = courses.map((course) => course.courseTitle);

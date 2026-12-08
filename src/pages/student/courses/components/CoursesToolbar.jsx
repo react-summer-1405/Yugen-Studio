@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import CalendarFilter from "../../../../common/components/filter/CalendarFilter";
 import SearchBoxFilter from "../../../../common/components/filter/SearchBoxFilter";
-import AILearningRoadmap from "../../../../common/components/ai-learning-roadmap/AILearningRoadmap";
+import AILearningRoadmap from "@/common/components/ai-components/ai-learning-roadmap/AILearningRoadmap";
 
 const CoursesToolbar = ({ courses }) => {
   const { t } = useTranslation("courses");

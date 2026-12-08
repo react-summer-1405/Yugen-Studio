@@ -1,7 +1,7 @@
 import { useState } from "react";
 import AIResult from "../AIResult";
-import { summarizeReviews } from "../../../../core/services/ai/ai.service";
-import { useQuery } from "@tanstack/react-query";
+  import { useQuery } from "@tanstack/react-query";
+import { summarizeReviews } from "@/core/services/ai/ai.service";
 
 const AIReviewSummary = ({ comments = [], contentId }) => {
   const [isOpen, setIsOpen] = useState(false);
