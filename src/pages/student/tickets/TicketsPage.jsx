@@ -28,8 +28,6 @@ const TicketsPage = () => {
     gcTime: 1000 * 60 * 10,
   });
 
-  console.log(tickets);
-
   const { showSkeleton, showError, showEmpty, showList, showFetching } =
     getListViewState({
       isLoading,

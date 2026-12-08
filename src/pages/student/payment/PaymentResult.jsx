@@ -17,7 +17,7 @@ const PaymentResult = () => {
     mutationFn: coursePaymentStepTwo,
 
     onSuccess: (response) => {
-      console.log(response?.data);
+      // console.log(response?.data);
       toast.success(response?.data?.message || "پرداخت موفق", {
         icon: toastIcon(CreditCard),
       });

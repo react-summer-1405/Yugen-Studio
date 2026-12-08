@@ -12,7 +12,7 @@ const AILearningRoadmap = ({ courses = [] }) => {
         <button
           type="button"
           disabled={!courses.length}
-          className="flex items-center justify-center gap-2 h-12 px-5 shrink-0 rounded-full border border-(--main-blue) bg-(--main-blue)/5 text-(--main-blue) text-sm font-medium whitespace-nowrap cursor-pointer transition-all duration-200 hover:bg-(--main-blue)/10 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex items-center justify-center gap-2 h-12 px-5 shrink-0 rounded-full border border-(--main-blue) bg-(--main-blue)/5 text-(--main-blue) font-medium whitespace-nowrap cursor-pointer transition-all duration-200 hover:bg-(--main-blue)/10 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <Sparkles size={18} />
           نقشه راه هوشمند

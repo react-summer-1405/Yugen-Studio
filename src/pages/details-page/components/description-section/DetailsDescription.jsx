@@ -8,7 +8,6 @@ const DetailsDescription = ({
   userRateNumber,
   rateMutation,
 }) => {
-  console.log("description:", description);
   return (
     <section dir="rtl" className="mt-10 flex flex-col gap-5">
       <h2 className="text-xl bold text-(--text-secondary)">توضیحات دوره</h2>

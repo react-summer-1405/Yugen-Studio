@@ -9,6 +9,7 @@ import { CommentsContext } from "./context/CommentsContext";
 import CommentCardSkeleton from "./components/CommentCardSkeleton";
 import { MessageSquare, MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
+import AIReviewSummary from "../ai-result/components/AIReviewSummary";
 
 const CommentsSection = ({
   isCourse,
@@ -94,9 +95,7 @@ const CommentsSection = ({
 
   return (
     <section dir="rtl" className="flex flex-col gap-6 mt-10">
-      <h2 className="text-lg font-bold text-(--text-secondary)">
-        نظرات دانشجوها و اساتید
-      </h2>
+      <AIReviewSummary comments={comments} contentId={contentId} />
 
       <CommentsContext.Provider
         value={{

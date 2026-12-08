@@ -22,8 +22,6 @@ const StudentSchedulePage = () => {
     gcTime: 1000 * 60 * 10,
   });
 
-//   console.log("My schedules:", schedules);
-
   return (
     <div className="flex flex-col flex-1 min-w-0 gap-4">
       <h1 className="text-xl bold text-(--text-primary)">برنامه کلاس‌های من</h1>
