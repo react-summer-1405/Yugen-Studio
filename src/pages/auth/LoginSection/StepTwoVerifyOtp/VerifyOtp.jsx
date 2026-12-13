@@ -6,26 +6,29 @@ import * as Yup from "yup";
 import AuthTitle from "../../components/AuthTitleGroup/AuthTitle";
 import AuthTitleDesc from "../../components/AuthTitleGroup/AuthTitleDesc";
 import ArrowLeft from "../../svg/arrowLeft.svg?react";
-import ResendCodeTimer from "./components/Timer";
+import ResendCodeTimer from "../../components/ResendCodeTimer";
 import AuthBackBtn from "../../components/AuthBackBtn";
 import { useContext } from "react";
 import { StepContext } from "../../context/StepContext";
 import { useNavigate } from "react-router-dom";
-
-const validationSchema = Yup.object({
-  verifyCode: Yup.string().required("وارد کردن کد تایید الزامی است"),
-});
+import { useTranslation } from "react-i18next";
 
 const VerifyOtp = () => {
+  const { t } = useTranslation(["auth", "common", "student"]);
+
   const { prevStep } = useContext(StepContext);
   const navigateTo = useNavigate();
 
+  const validationSchema = Yup.object({
+    verifyCode: Yup.string().required(t("validation.codeRequired")),
+  });
+
   return (
-    <section dir="rtl" className="w-full lg:w-3/4 -mt-10">
+    <section className="w-full lg:w-3/4 -mt-10">
       <div className="mb-12">
-        <AuthTitle text="تایید کد دو مرحله‌ای!" />
+        <AuthTitle text={t("twoFactor.title")} />
         <AuthTitleDesc>
-          <p>کد دومرحله‌ای به شماره همراه شما ارسال شد لطفا کد را وارد کنید</p>
+          <p>{t("twoFactor.description")}</p>
         </AuthTitleDesc>
       </div>
       <Formik
@@ -38,19 +41,23 @@ const VerifyOtp = () => {
             <FormField
               name="verifyCode"
               type="text"
-              placeholder="کد دو مرحله‌ای خود را وارد کنید"
-              label="کد دو مرحله‌ای"
+              placeholder={t("twoFactor.codePlaceholder")}
+              label={t("twoFactor.code")}
             />
             <ResendCodeTimer />
             <FormSumbitBtn
               sumbitHandler={isSubmitting}
-              buttonText="ورود به حساب"
+              buttonText={t("student:accounts.login")}
             />
           </Form>
         )}
       </Formik>
       <AuthBottomContent>
-        <AuthBackBtn text="بازگشت" icon={ArrowLeft} onClick={prevStep} />
+        <AuthBackBtn
+          text={t("common:buttons.back")}
+          icon={ArrowLeft}
+          onClick={prevStep}
+        />
       </AuthBottomContent>
     </section>
   );

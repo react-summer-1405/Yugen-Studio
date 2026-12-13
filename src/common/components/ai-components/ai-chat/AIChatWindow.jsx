@@ -1,21 +1,21 @@
 import { Sparkles, X } from "lucide-react";
-import FluidOrb from "../../../components/ui/fluid-orb";
-import PromptBox from "../../../components/ui/prompt-box";
 import { useEffect, useRef, useState } from "react";
 import AIChatMessage from "./AIChatMessage";
 import { useMutation } from "@tanstack/react-query";
-import { sendAIMessage } from "../../../core/services/ai/ai.service";
-import AiStatus from "../../../components/ui/ai-status";
-import ModelPicker from "../../../components/ui/model-picker";
 import OpenRouterIcon from "./svg/openrouter-color.svg?react";
 import GemmaIcon from "./svg/gemma-color.svg?react";
 import NvidiaIcon from "./svg/nvidia-color.svg?react";
-import BaiduIcon from "./svg/baidu-color.svg?react";
 import OpenAiIcon from "./svg/openai.svg?react";
 import ClaudeIcon from "./svg/claude-color.svg?react";
-import { toast } from "../../../components/ui/toast";
-import SpeechToText from "../speech-to-text/SpeechToText";
+import { sendAIMessage } from "@/core/services/ai/ai.service";
+import AiStatus from "@/components/ui/ai-status";
+import FluidOrb from "@/components/ui/fluid-orb";
+import PromptBox from "@/components/ui/prompt-box";
+import ModelPicker from "@/components/ui/model-picker";
+import { toast } from "@/components/ui/toast";
+import { useTranslation } from "react-i18next";
 import AITextEnhancer from "../ai-text-enhancer/AITextEnhancer";
+import SpeechToText from "../../speech-to-text/SpeechToText";
 
 const models = [
   {
@@ -23,7 +23,7 @@ const models = [
     name: "Auto",
     provider: "OpenRouter",
     apiProvider: "openrouter",
-    description: "Automatic free model selection",
+    description: "ai.models.autoDescription",
     icon: <OpenRouterIcon className="size-4" />,
   },
   {
@@ -31,7 +31,7 @@ const models = [
     name: "Claude Haiku 5.5",
     provider: "Anthropic",
     apiProvider: "anthropic",
-    description: "Fast and efficient responses",
+    description: "ai.models.fastEveryday",
     icon: <ClaudeIcon className="size-4" />,
   },
   {
@@ -39,7 +39,7 @@ const models = [
     name: "Claude Sonnet 5.5",
     provider: "Anthropic",
     apiProvider: "anthropic",
-    description: "Advanced reasoning and coding",
+    description: "ai.models.advancedCoding",
     icon: <ClaudeIcon className="size-4" />,
   },
   {
@@ -47,7 +47,7 @@ const models = [
     name: "GPT-OSS 20B",
     provider: "OpenAI",
     apiProvider: "groq",
-    description: "Fast everyday responses",
+    description: "ai.models.fastEveryday",
     icon: <OpenAiIcon className="size-4" />,
   },
   {
@@ -55,7 +55,7 @@ const models = [
     name: "GPT-OSS 120B",
     provider: "OpenAI",
     apiProvider: "groq",
-    description: "Advanced reasoning and coding",
+    description: "ai.models.advancedCoding",
     icon: <OpenAiIcon className="size-4" />,
   },
   {
@@ -63,7 +63,7 @@ const models = [
     name: "Gemma 4 26B",
     provider: "Google",
     apiProvider: "openrouter",
-    description: "General questions and conversations",
+    description: "ai.models.general",
     icon: <GemmaIcon className="size-4" />,
   },
   {
@@ -71,23 +71,23 @@ const models = [
     name: "Gemma 4 31B",
     provider: "Google",
     apiProvider: "openrouter",
-    description: "Coding and reasoning",
+    description: "ai.models.coding",
     icon: <GemmaIcon className="size-4" />,
   },
   {
-    id: "baidu/ernie-5.5-flash-preview:free",
-    name: "ERNIE 5.5 Flash",
-    provider: "Baidu",
+    id: "particle-ai/particle-1:free",
+    name: "Particle-1",
+    provider: "Particle AI",
     apiProvider: "openrouter",
-    description: "Fast responses and coding",
-    icon: <BaiduIcon className="size-4" />,
+    description: "ai.models.coding",
+    icon: <OpenRouterIcon className="size-4" />,
   },
   {
     id: "nvidia/nemotron-3.5-super-vl:free",
     name: "Nemotron 3.5 Super",
     provider: "NVIDIA",
     apiProvider: "openrouter",
-    description: "Balanced speed and reasoning",
+    description: "ai.models.balanced",
     icon: <NvidiaIcon className="size-4" />,
   },
   {
@@ -95,15 +95,15 @@ const models = [
     name: "Nemotron 3 Ultra",
     provider: "NVIDIA",
     apiProvider: "openrouter",
-    description: "Advanced reasoning and complex coding",
+    description: "ai.models.complexCoding",
     icon: <NvidiaIcon className="size-4" />,
   },
 ];
 
 const AIChatWindow = ({ onClose }) => {
+  const { t } = useTranslation("common");
   const [model, setModel] = useState("openrouter/free");
   const [prompt, setPrompt] = useState("");
-
   const [messages, setMessages] = useState([]);
   const chatArea = useRef(null);
 
@@ -129,9 +129,15 @@ const AIChatWindow = ({ onClose }) => {
     },
 
     onError: () => {
-      toast.error("دریافت پاسخ ناموفق بود");
+      toast.error(t("ai.chat.responseError"));
     },
   });
+
+  const translatedModels = models.map((item) => ({
+    ...item,
+    name: item.id === "openrouter/free" ? t("ai.models.auto") : item.name,
+    description: t(item.description),
+  }));
 
   const scrollToBottom = () => {
     if (chatArea.current) {
@@ -159,6 +165,7 @@ const AIChatWindow = ({ onClose }) => {
 
     setMessages(updatedMessages);
     setPrompt("");
+
     mutate({
       messages: updatedMessages,
       model,
@@ -172,7 +179,7 @@ const AIChatWindow = ({ onClose }) => {
         <div className="flex items-center gap-3">
           <Sparkles size={22} className="text-(--main-blue)" />
 
-          <span className="bold">دستیار هوشمند بحرآکادمی</span>
+          <span className="bold">{t("ai.chat.assistantName")}</span>
         </div>
 
         <button
@@ -195,7 +202,11 @@ const AIChatWindow = ({ onClose }) => {
             ))}
 
             {isPending && (
-              <AiStatus state="thinking" label="در حال دریافت پاسخ" timer />
+              <AiStatus
+                state="thinking"
+                label={t("ai.chat.receivingResponse")}
+                timer
+              />
             )}
           </div>
         ) : (
@@ -204,10 +215,10 @@ const AIChatWindow = ({ onClose }) => {
               <FluidOrb size={85} color="#3772ff" />
             </div>
 
-            <h2 className="text-xl bold">چطور می‌تونم کمکت کنم؟</h2>
+            <h2 className="text-xl bold">{t("ai.chat.welcome")}</h2>
 
             <p className="text-sm text-(--text-secondary)">
-              همراهت در مسیر یادگیری برنامه‌نویسی
+              {t("ai.chat.subtitle")}
             </p>
           </div>
         )}
@@ -216,14 +227,16 @@ const AIChatWindow = ({ onClose }) => {
       <div className="p-3 shrink-0">
         <PromptBox
           className="w-full"
-          placeholder="هر سوالی داری بپرس..."
+          placeholder={t("ai.chat.placeholder")}
           value={prompt}
           onValueChange={setPrompt}
           onSubmit={handleSendMessage}
+          hint=""
+          efforts={[{}]}
           actions={
             <>
               <ModelPicker
-                models={models}
+                models={translatedModels}
                 value={model}
                 onChange={setModel}
                 searchable={false}

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -9,23 +10,27 @@ import { toast } from "@/components/ui/toast";
 import ChatHeader from "./components/ChatHeader";
 import ChatBubble from "./components/ChatBubble";
 import ChatInput from "./components/ChatInput";
-import { dateConversion } from "../../../utils/dateConversion";
+import RefetchButton from "../../../common/components/RefetchButton";
 
-const DateToTime = (date) => {
-  return new Date(date).toLocaleTimeString("en-GB", {
+const dateToTime = (date, locale) => {
+  return new Date(date).toLocaleTimeString(locale, {
     hour: "2-digit",
     minute: "2-digit",
+    timeZone: "Asia/Tehran",
   });
 };
 
 const TicketChatPage = () => {
+  const { t, i18n } = useTranslation("student");
+  const locale = i18n.resolvedLanguage === "fa" ? "fa-IR" : "en-US";
+
   const { id } = useParams();
 
   const queryClient = useQueryClient();
+
   const {
     data: chat,
     isLoading,
-    isError,
     refetch,
   } = useQuery({
     queryKey: ["ticket", "messages", id],
@@ -58,6 +63,7 @@ const TicketChatPage = () => {
         text,
         insertDate: new Date().toISOString(),
       });
+
       setMessage("");
     },
 
@@ -65,22 +71,28 @@ const TicketChatPage = () => {
       await queryClient.invalidateQueries({
         queryKey: ["ticket", "messages", id],
       });
+
       setOptimisticMessage(null);
     },
 
     onError: (error, { text }) => {
       setOptimisticMessage(null);
-      setMessage((prev) => `${prev} ${text}`);
+      setMessage((prev) => `${text} ${prev}`.trim());
 
-      toast.error(error.response?.data?.message || "ارسال پیام ناموفق بود");
+      toast.error(
+        error.response?.data?.message || t("tickets.chat.sendError"),
+      );
     },
   });
 
-  if (isLoading) return <div>در حال دریافت مکالمه...</div>;
+  if (isLoading) return <div>{t("tickets.chat.loading")}</div>;
+
+  if (!chat) return <RefetchButton onClick={refetch} />;
 
   return (
-    <div className="flex flex-col flex-1 pb-1">
-      <ChatHeader chat={chat ?? []} />
+    <div dir={i18n.dir()} className="flex flex-col flex-1 pb-1">
+      <ChatHeader chat={chat} />
+
       <div
         ref={chatArea}
         className="flex-1 min-h-0 max-h-[calc(100dvh-260px)] overflow-y-auto flex flex-col gap-4 py-5 px-2"
@@ -93,7 +105,7 @@ const TicketChatPage = () => {
             text={message.text}
             isMine={!message.isSupport}
             isSeen={message.IsSeen}
-            time={DateToTime(message.insertDate)}
+            time={dateToTime(message.insertDate, locale)}
           />
         ))}
 
@@ -102,14 +114,14 @@ const TicketChatPage = () => {
             text={optimisticMessage.text}
             isMine={true}
             isSeen={false}
-            time={DateToTime(optimisticMessage.insertDate)}
+            time={dateToTime(optimisticMessage.insertDate, locale)}
           />
         )}
       </div>
 
       {chat.isDone ? (
         <div className="py-4 text-center text-(--text-primary) opacity-80">
-          این تیکت بسته شده است.
+          {t("tickets.chat.closed")}
         </div>
       ) : (
         <ChatInput

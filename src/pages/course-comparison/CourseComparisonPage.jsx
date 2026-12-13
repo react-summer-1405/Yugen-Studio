@@ -4,7 +4,7 @@ import { getCourseDetails } from "../../core/services/courses/course.service";
 import { dateConversion } from "../../utils/dateConversion";
 import CompareRow from "./components/CompareRow";
 import CompareCourseCard from "./components/CompareCourseCard";
-import AICourseComparison from "../../common/components/ai-result/components/AICourseComparison";
+import AICourseComparison from "@/common/components/ai-components/ai-result/components/AICourseComparison";
 
 const CourseComparisonPage = () => {
   const { get } = useFilterParams();

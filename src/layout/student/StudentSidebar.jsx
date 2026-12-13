@@ -21,12 +21,16 @@ import SecurityIcon from "./svg/security-settings.svg?react";
 import AccountsModal from "./components/AccountsModal/AccountsModal";
 import { getUserAccounts } from "@/core/services/user/user.service";
 import MultiAccountIcon from "./svg/multiAccount.svg?react";
-import { MessagesSquare } from "lucide-react";
+import {
+  MessagesSquare,
+  CalendarDays,
+  LogOut,
+  ClipboardList,
+} from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
-import { CalendarDays, LogOut } from "lucide-react";
 
 const StudentSidebar = ({ onClick }) => {
-  const { t } = useTranslation("student");
+  const { t, i18n } = useTranslation("student");
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -57,6 +61,11 @@ const StudentSidebar = ({ onClick }) => {
       path: "/student/schedule",
       Icon: CalendarDays,
     },
+    {
+      text: t("sidebar.homework"),
+      path: "/student/homework",
+      Icon: ClipboardList,
+    },
     { text: t("sidebar.profile"), path: "/student/profile", Icon: UserSquare },
     { text: t("sidebar.payments"), path: "/student/payments", Icon: MoneySend },
     {
@@ -71,6 +80,7 @@ const StudentSidebar = ({ onClick }) => {
   const handleLogout = () => {
     removeItemFromStorages("token");
     removeItemFromStorages("userId");
+    removeItemFromStorages("rememberMe");
     dispatch(logout());
     queryClient.clear();
 
@@ -88,59 +98,60 @@ const StudentSidebar = ({ onClick }) => {
     gcTime: 1000 * 60 * 10,
   });
 
-  console.log(accounts);
-
   return (
-    <div className="h-full px-4 py-6 flex flex-col justify-between text-(--white)">
-      <div>
-        <div className="flex justify-start lg:justify-center">
+    <div className="h-full min-h-0 px-3 py-6 flex flex-col justify-between text-(--white)">
+      <div className="flex-1 min-h-0 flex flex-col">
+        <div dir='rtl' className="flex justify-start lg:justify-center">
           <MainLogo addClass="h-8!" />
         </div>
-        <nav className="flex flex-col gap-2 mt-10">
-          <Link
-            to={"/"}
-            onClick={onClick}
-            className={`px-3 py-3 rounded-xl lg:hidden flex items-center gap-3 text-lg transition-colors hover:bg-(--white)/5 hover:text-(--main-blue`}
-          >
-            <HomeIcon className="size-5.5" />
-
-            <span>{t("header.home")}</span>
-          </Link>
-          {sidebarItems.map(({ text, path, Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
+        <nav
+          dir="ltr"
+          className="student-sidebar-scroll flex flex-col gap-1 mt-6 min-h-0 overflow-y-auto overflow-x-hidden"
+        >
+          <div dir={i18n.dir()} className="flex flex-col gap-2 ms-1">
+            <Link
+              to="/"
               onClick={onClick}
+              className="px-3 py-3 rounded-xl lg:hidden flex items-center gap-3 text-lg transition-colors hover:bg-(--white)/5 hover:text-(--main-blue)"
+            >
+              <HomeIcon className="size-5.5" />
+              <span>{t("header.home")}</span>
+            </Link>
+            {sidebarItems.map(({ text, path, Icon }) => (
+              <NavLink
+                key={path}
+                to={path}
+                onClick={onClick}
+                className={({ isActive }) =>
+                  `px-3 py-3 rounded-xl flex items-center gap-3 text-lg transition-colors ${
+                    isActive
+                      ? "bg-(--white)/10 text-(--main-blue)"
+                      : "hover:bg-(--white)/5 hover:text-(--main-blue)"
+                  }`
+                }
+              >
+                <Icon className="size-5.5" />
+                <span>{text}</span>
+              </NavLink>
+            ))}
+            <hr className="border border-(--gray-400)/30 rounded-full w-full" />
+            <NavLink
+              to="/student/security"
               className={({ isActive }) =>
-                `px-3 py-3 rounded-xl flex items-center gap-3 text-lg transition-colors ${
+                `px-3 py-3 rounded-xl flex gap-3 text-lg transition-colors ${
                   isActive
                     ? "bg-(--white)/10 text-(--main-blue)"
                     : "hover:bg-(--white)/5 hover:text-(--main-blue)"
                 }`
               }
             >
-              <Icon className="size-5.5" />
-
-              <span>{text}</span>
+              <SecurityIcon className="size-5 mt-0.5" />
+              <span>{t("sidebar.security")}</span>
             </NavLink>
-          ))}
-          <hr className="border border-(--gray-400)/30 rounded-full w-full" />
-          <NavLink
-            to="/student/security"
-            className={({ isActive }) =>
-              `px-3 py-3 rounded-xl flex gap-3 text-lg transition-colors ${
-                isActive
-                  ? "bg-(--white)/10 text-(--main-blue)"
-                  : "hover:bg-(--white)/5 hover:text-(--main-blue)"
-              }`
-            }
-          >
-            <SecurityIcon className="size-5 mt-0.5" />
-            <span>تنظیمات امنیتی</span>
-          </NavLink>
+          </div>
         </nav>
       </div>
-      <div className="flex flex-col gap-4 mb-2">
+      <div className="shrink-0 flex flex-col gap-4 mt-4 mb-2">
         <AccountsModal
           accounts={accounts}
           isAccountsLoading={isAccountsLoading}
@@ -148,14 +159,14 @@ const StudentSidebar = ({ onClick }) => {
         >
           <button className="px-5 py-3 mt-auto flex items-center justify-start gap-4 rounded-full border border-(--white) text-(--white) transition-all hover:bg-(--white)/5 cursor-pointer active:scale-[0.95]">
             <MultiAccountIcon className="size-5.5" />
-            <span>حساب‌های کابری</span>
+            <span>{t("sidebar.accounts")}</span>
           </button>
         </AccountsModal>
         <DangerAlert
           onConfirm={handleLogout}
-          title="آیا از خروج خود مطمئن هستید؟"
-          desc="در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمی‌شود."
-          confirmText="خروج از سایت"
+          title={t("sidebar.logoutConfirm")}
+          desc={t("sidebar.logoutDescription")}
+          confirmText={t("sidebar.logoutSite")}
           icon={<LogoutConfirmIcon />}
         >
           <button className="px-4 py-3 mt-auto flex items-center justify-center gap-2 rounded-full border border-(--logout-red) text-(--logout-red) transition-all hover:bg-(--logout-red)/10 cursor-pointer active:scale-[0.95]">

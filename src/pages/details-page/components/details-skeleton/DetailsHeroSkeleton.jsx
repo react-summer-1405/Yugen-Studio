@@ -1,9 +1,12 @@
-const DetailsHeroSkeleton = ({isCourse}) => {
+import { useTranslation } from "react-i18next";
+
+const DetailsHeroSkeleton = ({ isCourse }) => {
+  const { i18n } = useTranslation();
   const skeletonStyle = "animate-pulse bg-(--skeleton-bg) rounded-full";
 
   return (
     <section
-      dir="rtl"
+      dir={i18n.dir()}
       className="flex flex-col-reverse md:flex-col lg:flex-row gap-6"
     >
       <div className="flex-1">
@@ -21,7 +24,7 @@ const DetailsHeroSkeleton = ({isCourse}) => {
               {[...Array(count)].map((_, index) => (
                 <div
                   key={index}
-                  className="flex min-h-20 flex-col justify-center items-start gap-2 p-3 border-y border-l odd:border-r border-(--skeleton-bg) +odd:rounded-r-xl even:rounded-l-xl lg:border-0 lg:odd:border-r-0 lg:nth-[2]:rounded-none lg:not-last:border-l-2"
+                  className="flex min-h-20 flex-col justify-center items-start gap-2 p-3 border-y border-e odd:border-s border-(--skeleton-bg) odd:rounded-s-xl even:rounded-e-xl lg:border-0 lg:odd:border-s-0 lg:nth-[2]:rounded-none lg:not-last:border-e-2"
                 >
                   <div className={`${skeletonStyle} h-3 w-16`} />
                   <div className={`${skeletonStyle} h-6 w-24`} />

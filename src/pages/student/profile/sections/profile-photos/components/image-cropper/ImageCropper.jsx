@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useRef, useState } from "react";
 import { Cropper } from "react-advanced-cropper";
 import "react-advanced-cropper/dist/style.css";
@@ -16,6 +17,7 @@ import RotationSlider from "./RotationsSlider";
 import { fitStencilToImage } from "advanced-cropper/showcase/mobile";
 
 const ImageCropper = ({ image, onApply, onCancel }) => {
+  const { t } = useTranslation(["student", "common"]);
   const cropperRef = useRef(null);
   const [rotation, setRotation] = useState(0);
 
@@ -70,7 +72,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.rotateImage(-90)}
-          title="چرخش به چپ"
+          title={t("profile.pictures.cropper.rotateLeft")}
         >
           <RotateCcw className="size-5" />
         </button>
@@ -79,7 +81,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.rotateImage(90)}
-          title="چرخش به راست"
+          title={t("profile.pictures.cropper.rotateRight")}
         >
           <RotateCw className="size-5" />
         </button>
@@ -88,7 +90,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.flipImage(true, false)}
-          title="قرینه افقی"
+          title={t("profile.pictures.cropper.flipHorizontal")}
         >
           <FlipHorizontal className="size-5" />
         </button>
@@ -97,7 +99,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.flipImage(false, true)}
-          title="قرینه عمودی"
+          title={t("profile.pictures.cropper.flipVertical")}
         >
           <FlipVertical className="size-5" />
         </button>
@@ -106,7 +108,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.zoomImage(1.2)}
-          title="بزرگ کردن"
+          title={t("profile.pictures.cropper.zoomIn")}
         >
           <ZoomIn className="size-5" />
         </button>
@@ -115,7 +117,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.zoomImage(1 / 1.2)}
-          title="کوچک کردن"
+          title={t("profile.pictures.cropper.zoomOut")}
         >
           <ZoomOut className="size-5" />
         </button>
@@ -124,7 +126,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           type="button"
           className={actionBtnStyle}
           onClick={() => cropperRef.current?.reset()}
-          title="ریست کردن"
+          title={t("profile.pictures.cropper.reset")}
         >
           <RefreshCcw className="size-5" />
         </button>
@@ -136,7 +138,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           className="px-4 h-10 rounded-full bg-(--main-blue) text-white flex items-center justify-center gap-2 cursor-pointer transition-all hover:opacity-85 active:scale-95"
         >
           <Check className="size-4" />
-          اعمال تغییرات
+          {t("common:buttons.applyChanges")}
         </button>
 
         <button
@@ -145,7 +147,7 @@ const ImageCropper = ({ image, onApply, onCancel }) => {
           className="flex items-center justify-center gap-2 rounded-full border border-(--main-red) px-4 h-10 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
         >
           <X className="size-4" />
-          لغو
+          {t("common:buttons.cancel")}
         </button>
       </div>
     </div>

@@ -5,6 +5,7 @@ import CommentUserDetails from "./CommentUserDetails";
 import CommentReactions from "../../../CommentReactions";
 import ModalAddCommentButton from "../comment-modal-content/ModalAddCommentButton";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const ModalCommentItem = ({
   comment,
@@ -14,6 +15,8 @@ const ModalCommentItem = ({
   readOnly = false,
   contentLink,
 }) => {
+  const { t } = useTranslation();
+
   const [replyOpen, setReplyOpen] = useState(false);
   const [showReplies, setShowReplies] = useState(false);
 
@@ -34,9 +37,9 @@ const ModalCommentItem = ({
     }
   `}
     >
-      <div className={isReply ? "border-r-5 border-(--main-blue) pr-4" : ""}>
+      <div className={isReply ? "border-s-5 border-(--main-blue) ps-4" : ""}>
         <CommentUserDetails userInfo={comment} />
-        <h3 className="mt-4 text-lg font-bold ">{comment.title}</h3>
+        <h3 className="mt-4 text-lg font-bold">{comment.title}</h3>
         <p className="mt-2 leading text-(--text-primary)">{comment.describe}</p>
         <div className="flex flex-wrap items-start gap-2 mt-2 mx-1">
           <CommentReactions commentInfo={comment} readOnly={readOnly} />
@@ -45,8 +48,10 @@ const ModalCommentItem = ({
               to={contentLink}
               className="flex items-center gap-2 rounded-full border border-(--main-blue) px-3.5 py-2 text-sm text-(--main-blue) transition-all hover:bg-(--main-blue)/10 ms-auto"
             >
-              {comment.courseId ? "مشاهده دوره" : "مشاهده بلاگ"}
-              <ArrowDown className="size-3 rotate-90" />
+              {t(
+                comment.courseId ? "comments.viewCourse" : "comments.viewBlog",
+              )}
+              <ArrowDown className="size-3 rtl:rotate-90 ltr:-rotate-90" />
             </Link>
           )}
           {!isReply && !readOnly && (
@@ -56,7 +61,7 @@ const ModalCommentItem = ({
                 onClick={() => onMobileReply(comment)}
                 className="sm:hidden flex items-center justify-center rounded-full border border-(--main-blue) px-3.5 py-2 text-(--main-blue) transition-all hover:bg-(--main-blue)/10 cursor-pointer"
               >
-                جواب دادن
+                {t("comments.replyAction")}
               </button>
               <div
                 className={
@@ -71,7 +76,7 @@ const ModalCommentItem = ({
                   isReply={true}
                   replyToId={comment.id}
                   buttonStyle="border border-(--main-blue) text-(--main-blue) transition-all hover:bg-(--main-blue)/10 cursor-pointer"
-                  buttonText="جواب دادن"
+                  buttonText={t("comments.replyAction")}
                 />
               </div>
             </>
@@ -86,7 +91,7 @@ const ModalCommentItem = ({
                 className="mt-3 flex items-center gap-2 rounded-full border border-(--main-red) px-4 py-2 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
               >
                 <RetryIcon className="size-3" />
-                تلاش مجدد
+                {t("comments.retry")}
               </button>
             ) : replyCount > 0 ? (
               <button
@@ -95,8 +100,10 @@ const ModalCommentItem = ({
                 className="flex w-fit items-center gap-2 underline underline-offset-6 px-3 truncate py-2 text-(--text-primary) hover:text-(--main-blue) transition-colors cursor-pointer"
               >
                 {showReplies
-                  ? "مخفی کردن جواب‌ها"
-                  : `مشاهده جواب‌ها (${replyCount})`}
+                  ? t("comments.hideReplies")
+                  : t("comments.viewReplies", {
+                      count: replyCount,
+                    })}
                 <ArrowDown className={showReplies ? "-scale-y-100" : ""} />
               </button>
             ) : null)}

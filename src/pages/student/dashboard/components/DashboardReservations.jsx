@@ -31,7 +31,9 @@ const DashboardReservations = ({ percentage }) => {
     {
       accessorKey: "courseName",
       header: t("dashboard.reservations.table.courseName"),
-      cell: (title) => <div className="max-w-70 truncate">{title.getValue()}</div>
+      cell: (title) => (
+        <div className="max-w-70 truncate">{title.getValue()}</div>
+      ),
     },
     {
       accessorKey: "teacher",

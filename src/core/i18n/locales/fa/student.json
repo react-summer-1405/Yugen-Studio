@@ -2,10 +2,9 @@
   "header": {
     "home": "صفحه اصلی",
     "report": "گزارش",
-    "contact": "ارتباط باما",
+    "contact": "درباره ما",
     "role": "دانشجو"
   },
-
   "sidebar": {
     "dashboard": "داشبورد",
     "myCourses": "دوره من",
@@ -17,9 +16,14 @@
     "tickets": "تیکت ها",
     "logout": "خروج از حساب کاربری",
     "logoutSuccess": "از حساب خود خارج شدید",
-    "schedule": "برنامه کلاس‌ها"
+    "schedule": "برنامه کلاس‌ها",
+    "homework": "تکالیف من",
+    "security": "تنظیمات امنیتی",
+    "accounts": "حساب‌های کاربری",
+    "logoutConfirm": "آیا از خروج خود مطمئن هستید؟",
+    "logoutDescription": "در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمی‌شود.",
+    "logoutSite": "خروج از سایت"
   },
-
   "dashboard": {
     "header": {
       "greetings": {
@@ -35,7 +39,6 @@
       "date": "تاریخ",
       "emptyBio": "هنوز بیوگرافی ثبت نشده است."
     },
-
     "courses": {
       "title": "دوره من",
       "table": {
@@ -43,17 +46,19 @@
         "teacher": "مدرس",
         "date": "تاریخ برگزاری",
         "endDate": "تاریخ اتمام",
-        "level": "سطح"
+        "level": "سطح",
+        "price": "قیمت",
+        "paymentStatus": "وضعیت پرداخت",
+        "paid": "پرداخت شده",
+        "unpaid": "پرداخت نشده"
       }
     },
-
     "profileCompletion": {
       "title": "وضعیت اطلاعات حساب کاربری",
       "completed": "اطلاعات حساب کاربری شما کامل است",
       "essentialCompleted": "اطلاعات ضروری حساب شما تکمیل شده است",
       "incomplete": "اطلاعات حساب کاربری شما کامل نیست"
     },
-
     "reservations": {
       "title": "رزرو من",
       "table": {
@@ -64,7 +69,6 @@
         "notApproved": "تایید نشده"
       }
     },
-
     "favorites": {
       "unknown": "نامشخص",
       "success": "تغییرات اعمال شد",
@@ -73,9 +77,287 @@
         "blogName": "نام بلاگ",
         "author": "نویسنده"
       }
+    },
+    "comments": {
+      "title": "نظرات شما",
+      "contentTitle": "دوره‌ها و بلاگ‌ها",
+      "fetchError": "خطا در دریافت نظرات",
+      "emptyDescription": "نظرات ثبت‌شده شما در این بخش نمایش داده می‌شوند."
     }
   },
   "table": {
     "empty": "اطلاعاتی برای نمایش وجود ندارد."
+  },
+  "accounts": {
+    "removed": "حساب کاربری حذف شد",
+    "switchError": "خطا در تغییر حساب کاربری",
+    "addAccount": "اضافه کردن حساب کاربری",
+    "title": "حساب های کاربری",
+    "backToAccounts": "بازگشت به حساب‌های کاربری",
+    "identifierPlaceholder": "شماره همراه یا ایمیل خود را وارد کنید",
+    "identifier": "شماره همراه یا ایمیل",
+    "rememberMe": "مرا به خاطر بسپار",
+    "add": "اضافه کردن حساب",
+    "adding": "در حال اضافه کردن حساب...",
+    "loginConfirm": "آیا از ورود به این حساب مطمئن هستید؟",
+    "loggingIn": "در حال ورود...",
+    "login": "ورود به حساب",
+    "loggingOut": "در حال خروج...",
+    "logout": "خروج از حساب",
+    "removeConfirm": "آیا از حذف این حساب مطمئن هستید؟",
+    "removing": "در حال حذف...",
+    "remove": "حذف حساب",
+    "added": "حساب کاربری با موفقیت اضافه شد",
+    "addError": "افزودن حساب کاربری ناموفق بود",
+    "removeError": "حذف حساب کاربری ناموفق بود"
+  },
+  "myCourses": {
+    "unpaid": "پرداخت نشده",
+    "watchCourse": "تماشای دوره",
+    "paid": "پرداخت شده"
+  },
+  "favorites": {
+    "blogs": {
+      "guide": "راهنما",
+      "removeConfirm": "آیا از حذف بلاگ مطمئن هستید؟",
+      "removeDescription": "در صورت تایید این بلاگ از لیست علاقه‌مندی بلاگ شما حذف خواهد شد",
+      "remove": "حذف بلاگ",
+      "filterReminder": "یادآوری بخش فیلتر"
+    },
+    "courses": {
+      "removeConfirm": "آیا از حذف دوره مطمئن هستید؟",
+      "removeDescription": "در صورت تایید این دوره از لیست علاقه‌مندی دوره شما حذف خواهد شد",
+      "remove": "حذف دوره"
+    }
+  },
+  "payments": {
+    "amount": "مبلغ پرداخت",
+    "date": "تاریخ پرداخت",
+    "trackingNumber": "شماره پیگیری",
+    "title": "پرداخت‌های من"
+  },
+  "paymentResult": {
+    "success": "پرداخت موفق",
+    "failure": "پرداخت ناموفق",
+    "title": "نتیجه پرداخت",
+    "successTitle": "پرداخت با موفقیت انجام شد",
+    "successDescription": "تراکنش شما تأیید شد و دوره به حساب کاربری‌تان اضافه شد.",
+    "transactionStatus": "وضعیت تراکنش",
+    "approved": "تأیید شده",
+    "viewCourses": "مشاهده دوره‌های من",
+    "history": "تاریخچه پرداخت‌ها",
+    "checkingTitle": "در حال بررسی پرداخت",
+    "checkingDescription": "لطفاً تا زمان تأیید تراکنش منتظر بمانید.",
+    "checkingStatus": "در حال بررسی",
+    "invalidTitle": "پرداخت لغو شده یا نامعتبر است",
+    "invalidDescription": "اطلاعات لازم برای تأیید این تراکنش وجود ندارد.",
+    "invalidStatus": "نامعتبر",
+    "unconfirmedTitle": "پرداخت تأیید نشد",
+    "unconfirmedDescription": "نتیجه پرداخت مشخص نیست. قبل از پرداخت مجدد، تاریخچه پرداخت‌های خود را بررسی کنید.",
+    "unconfirmedStatus": "تأیید نشده"
+  },
+  "profile": {
+    "account": "اطلاعات حساب کاربری",
+    "photos": "عکس ها",
+    "location": "محل سکونت",
+    "links": "لینک ها",
+    "validation": {
+      "firstNameRequired": "نام خود را وارد کنید",
+      "firstNameMin": "نام باید حداقل 3 کاراکتر باشد",
+      "firstNameMax": "نام نمی‌تواند بیشتر از 50 کاراکتر باشد",
+      "lastNameRequired": "نام خانوادگی خود را وارد کنید",
+      "lastNameMin": "نام خانوادگی باید حداقل ۲ کاراکتر باشد",
+      "lastNameMax": "نام خانوادگی نمی‌تواند بیشتر از 50 کاراکتر باشد",
+      "bioMax": "متن درباره من نمی‌تواند بیشتر از 1050 کاراکتر باشد",
+      "nationalIdLength": "کد ملی باید 10 رقم باشد",
+      "birthDateRequired": "وارد کردن تاریخ تولد الزامی است",
+      "invalidDate": "تاریخ وارد شده معتبر نیست",
+      "invalidGender": "جنسیت معتبر نیست",
+      "genderRequired": "جنسیت خود را انتخاب کنید",
+      "invalidEmail": "ایمیل واردشده معتبر نیست",
+      "addressMax": "آدرس نمی‌تواند بیشتر از 250 کاراکتر باشد"
+    },
+    "accountInfo": {
+      "updated": "اطلاعات با موفقیت ویرایش شد",
+      "updateError": "ویرایش اطلاعات ناموفق بود",
+      "missingUserId": "شناسه کاربر یافت نشد",
+      "firstName": "نام",
+      "lastName": "نام خانوادگی",
+      "bioPlaceholder": "متن درباره خود را وارد کنید",
+      "bio": "درباره من",
+      "nationalIdPlaceholder": "کد ملی خود را وارد کنید",
+      "nationalId": "کد ملی",
+      "birthDate": "تاریخ تولد",
+      "gender": "جنسیت",
+      "male": "مرد",
+      "female": "زن",
+      "select": "انتخاب کنید",
+      "addressPlaceholder": "آدرس محل سکونت خود را وارد کنید",
+      "address": "آدرس سکونت"
+    },
+    "socialLinks": {
+      "invalidLink": "لینک وارد شده معتبر نیست",
+      "telegramRequired": "وارد کردن لینک تلگرام الزامی است",
+      "linkedinRequired": "وارد کردن لینک لیندکدین الزامی است",
+      "success": "عملیات با موفقیت انجام شد",
+      "saveError": "ثبت اطلاعات شکست خورد",
+      "completeAccount": "لطفا بخش اطلاعات حساب کاربری را تکمیل کنید",
+      "telegramPlaceholder": "لینک تلگرام خود را وارد کنید",
+      "telegram": "تلگرام",
+      "linkedinPlaceholder": "لینک لینکدین خود را وارد کنید",
+      "linkedin": "لینکدین"
+    },
+    "map": {
+      "saved": "اطلاعات لوکیشن با موفقیت ثبت شد",
+      "locationError": "خطا در دریافت موقعیت مکانی",
+      "enablePermission": "لطفاً دسترسی به موقعیت مکانی را فعال کنید",
+      "instruction": "داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید",
+      "locating": "در حال پیدا کردن...",
+      "myLocation": "لوکیشن من",
+      "saveLocation": "ثبت موقعیت"
+    },
+    "pictures": {
+      "deleted": "عکس با موفقیت حذف شد",
+      "operationError": "عملیات نا موفق",
+      "selected": "عکس با موفقیت انتخاب شد",
+      "profilePhoto": "تصویر پروفایل",
+      "setMain": "انتخاب به‌عنوان عکس اصلی",
+      "delete": "حذف عکس",
+      "added": "عکس با موفقیت اضافه شد",
+      "operationErrorProfilePhotos": "عملیات ناموفق",
+      "invalidFile": "فایل انتخاب شده معتبر نیست",
+      "fetchError": "مشکلی در دریافت اطلاعات پیش آمده!",
+      "empty": "عکسی برای انتخاب آپلود نشده!",
+      "editor": {
+        "crop": "برش تصویر",
+        "paint": "نقاشی روی تصویر",
+        "description": "برش، چرخش و ویرایش تصویر پروفایل"
+      },
+      "dropzone": {
+        "dropImage": "تصویر را رها کنید",
+        "selectImage": "انتخاب تصویر",
+        "dragAndDrop": "تصویر خود را اینجا بکشید و رها کنید",
+        "clickToSelect": "برای انتخاب تصویر اینجا بزنید",
+        "orClick": "یا برای انتخاب تصویر کلیک کنید",
+        "preview": "پیش‌نمایش تصویر",
+        "ready": "تصویر آماده آپلود است",
+        "edit": "ویرایش",
+        "cropRotate": "برش و چرخش تصویر",
+        "confirmUpload": "تایید و آپلود",
+        "cancel": "لغو",
+        "upload": {
+          "title": "ارسال تکلیف",
+          "close": "بستن"
+        },
+        "errors": {
+          "create": "خطا در ثبت تکلیف",
+          "upload": "خطا در ارسال فایل تکلیف"
+        }
+      },
+      "cropper": {
+        "rotateLeft": "چرخش به چپ",
+        "rotateRight": "چرخش به راست",
+        "flipHorizontal": "قرینه افقی",
+        "flipVertical": "قرینه عمودی",
+        "zoomIn": "بزرگ کردن",
+        "zoomOut": "کوچک کردن",
+        "reset": "ریست کردن"
+      },
+      "paint": {
+        "eraserWidth": "ضخامت پاک‌کن",
+        "penWidth": "ضخامت قلم",
+        "pen": "قلم",
+        "eraser": "پاک‌کن",
+        "redo": "انجام مجدد",
+        "clearDrawings": "پاک کردن نقاشی‌ها",
+        "undo": "بازگشت"
+      }
+    }
+  },
+  "schedule": {
+    "title": "برنامه کلاس‌های من",
+    "month": "ماهانه",
+    "week": "هفتگی",
+    "list": "لیست",
+    "sessionLabel": "جلسه آموزشی",
+    "today": "امروز",
+    "session": {
+      "title": "جزئیات جلسه",
+      "startTime": "ساعت شروع",
+      "endTime": "ساعت پایان"
+    }
+  },
+    "homework": {
+    "title": "تکالیف من",
+    "count_one": "{{count}} تکلیف",
+    "count_other": "{{count}} تکلیف",
+    "search": "جستجوی تکالیف...",
+    "allGroups": "همه گروه‌ها",
+    "empty": "تکلیفی یافت نشد.",
+    "upload": {
+      "title": "ارسال تکلیف",
+      "close": "بستن",
+      "uploading": "در حال ارسال...",
+      "success": "فایل‌های تکلیف با موفقیت ارسال شدند."
+    },
+    "errors": {
+      "create": "خطا در ثبت تکلیف",
+      "upload": "خطا در ارسال فایل تکلیف"
+    },
+    "dropzone": {
+      "dropFiles": "فایل‌ها را رها کنید",
+      "selectFiles": "انتخاب فایل‌های تکلیف",
+      "dragAndDrop": "فایل‌های تکلیف را بکشید و رها کنید",
+      "clickToSelect": "برای انتخاب فایل کلیک کنید",
+      "orClick": "یا برای انتخاب فایل کلیک کنید",
+      "addFiles": "افزودن فایل",
+      "removeFile": "حذف فایل",
+      "ready_one": "{{count}} فایل آماده ارسال",
+      "ready_other": "{{count}} فایل آماده ارسال",
+      "confirmUpload": "تأیید و ارسال"
+    }
+  },
+  "security": {
+    "emailMax": "ایمیل وارد شده بیش از حد طولانی است",
+    "telegramMax": "آیدی تلگرام بیش از حد طولانی است",
+    "saved": "تنظیمات امنیتی با موفقیت ذخیره شد",
+    "saveError": "ذخیره تنظیمات ناموفق بود",
+    "description": "اطلاعات بازیابی و تنظیمات امنیت حساب کاربری خود را مدیریت کنید.",
+    "recoveryEmail": "ایمیل بازیابی",
+    "recoveryDescription": "ایمیلی که در صورت نیاز برای بازیابی حساب کاربری استفاده می‌شود.",
+    "telegram": "حساب تلگرام",
+    "telegramDescription": "اطلاعات تلگرام متصل به حساب کاربری خود را وارد کنید.",
+    "twoFactor": "احراز هویت دو مرحله‌ای",
+    "twoFactorDescription": "با فعال‌سازی این گزینه، امنیت ورود به حساب کاربری افزایش پیدا می‌کند.",
+    "saving": "در حال ذخیره..."
+  },
+  "tickets": {
+    "createForm": {
+      "subjectRequired": "موضوع تیکت الزامی است",
+      "descriptionRequired": "توضیحات تیکت الزامی است",
+      "created": "تیکت با موفقیت ایجاد شد",
+      "createError": "ایجاد تیکت ناموفق بود",
+      "title": "ایجاد تیکت جدید",
+      "description": "مشکل یا درخواست خود را با تیم پشتیبانی در میان بگذارید.",
+      "subjectPlaceholder": "موضوع تیکت خود را وارد کنید",
+      "subject": "موضوع تیکت",
+      "descriptionPlaceholder": "مشکل یا درخواست خود را شرح دهید",
+      "descriptionLabel": "توضیحات تیکت",
+      "send": "ارسال"
+    },
+    "chat": {
+      "sendError": "ارسال پیام ناموفق بود",
+      "loading": "در حال دریافت مکالمه...",
+      "closed": "این تیکت بسته شده است.",
+      "placeholder": "پیام خود را بنویسید..."
+    },
+    "createdAt": "تاریخ ثبت",
+    "updatedAt": "آخرین بروزرسانی",
+    "closed": "بسته شده",
+    "inProgress": "در حال بررسی",
+    "awaiting": "در انتظار پذیرش",
+    "title": "تیکت‌های من",
+    "create": "ایجاد تیکت",
+    "empty": "هنوز تیکتی ثبت نکرده‌اید."
   }
 }

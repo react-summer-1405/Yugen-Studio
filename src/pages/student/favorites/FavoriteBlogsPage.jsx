@@ -24,7 +24,9 @@ import { HeartOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 
 const FavoriteBlogsPage = () => {
-  const { t } = useTranslation("student");
+  const { t, i18n } = useTranslation("student");
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
+
   const { get } = useFilterParams();
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
@@ -112,12 +114,12 @@ const FavoriteBlogsPage = () => {
     },
     {
       accessorKey: "news.insertDate",
-      header: "تاریخ انتشار",
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      header: t("blogs:details.publishDate"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "news.keyword",
-      header: "راهنما",
+      header: t("favorites.blogs.guide"),
       cell: (value) => (
         <div
           title={value.getValue()}
@@ -146,14 +148,12 @@ const FavoriteBlogsPage = () => {
       cell: (data) => (
         <DangerAlert
           onConfirm={() => mutate(data.getValue())}
-          title="آیا از حذف بلاگ مطمئن هستید؟"
-          desc="در صورت تایید این بلاگ از لیست علاقه‌مندی بلاگ شما حذف خواهد شد"
-          confirmText="حذف بلاگ"
+          title={t("favorites.blogs.removeConfirm")}
+          desc={t("favorites.blogs.removeDescription")}
+          confirmText={t("favorites.blogs.remove")}
           icon={<TrashIcon />}
         >
-          <ActionBtn
-            addClass={"cursor-pointer text-center text-(--logout-red)"}
-          >
+          <ActionBtn addClass="cursor-pointer text-center text-(--logout-red)">
             ✖
           </ActionBtn>
         </DangerAlert>
@@ -164,12 +164,11 @@ const FavoriteBlogsPage = () => {
   return (
     <StudentListLayout
       title={t("sidebar.favoriteBlogs")}
-      toolbar={<FavoriteToolBar />}
+      toolbar={<FavoriteToolBar isBlog />}
       pagination={
         <Pagination mt={"mt-7"} totalCount={newsList?.length} rowOfPage={6} />
       }
     >
-      <div>یادآوری بخش فیلتر</div>
       {showFetching && <FetchLoading size="size-2" />}
       {showError && <RefetchButton onClick={refetch} />}
       {showSkeleton && (

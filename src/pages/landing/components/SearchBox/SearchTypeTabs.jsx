@@ -1,6 +1,8 @@
+import { useTranslation } from "react-i18next";
 import { useFilterParams } from "../../../../hook/useFilterParams";
 
 const SearchTypeTabs = () => {
+  const { t } = useTranslation();
   const { get, set } = useFilterParams();
   const variant = get("Variant") || "course";
 
@@ -14,7 +16,7 @@ const SearchTypeTabs = () => {
             : "text-(--text-primary) hover:bg-(--gray-400)/30"
         }`}
       >
-        دوره‌ها
+       {t("footer.courses")}
       </button>
 
       <button
@@ -25,7 +27,7 @@ const SearchTypeTabs = () => {
             : "text-(--text-primary) hover:bg-(--gray-400)/30"
         }`}
       >
-        بلاگ‌ها
+       {t("footer.blogs")}
       </button>
     </div>
   );

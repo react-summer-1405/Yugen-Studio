@@ -12,7 +12,7 @@ const SecurityField = ({
     <div className="flex flex-col sm:flex-row justify-between gap-2 rounded-2xl border border-(--student-border) p-4 sm:p-6">
       <div>
         <label
-          htmlFor="recoveryEmail"
+          htmlFor={fieldName}
           className="bold block mb-2 text-(--text-primary)"
         >
           {label}

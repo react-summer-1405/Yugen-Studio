@@ -5,12 +5,15 @@ import EnterEmail from "./StepOneEnterPhoneNum/EnterEmail";
 import CompleteRegister from "./StepThreeCompleteRegister/CompleteRegister";
 import VerifyOtp from "./StepTwoVerifyOtp/VerifyOtp";
 import { RegisterContext } from "./context/RegisterContext";
+import { useTranslation } from "react-i18next";
 
 const RegisterSection = () => {
+  const { t } = useTranslation("auth");
+
   const registerSteps = [
-    { title: "واردکردن شماره همراه" },
-    { title: "تایید کد ارسال شده" },
-    { title: "وارد کردن اطلاعات شخصی" },
+    { title: t("forgotPassword.steps.enterEmail") },
+    { title: t("register.steps.verifyCode") },
+    { title: t("register.steps.personalInfo") },
   ];
 
   const registerStepsComponents = [EnterEmail, VerifyOtp, CompleteRegister];

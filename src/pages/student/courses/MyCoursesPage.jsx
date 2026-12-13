@@ -19,7 +19,9 @@ import { filterByQueryAndDate } from "../../../utils/filterByQueryAndDate";
 import { getPageItems } from "../../../utils/getPageItems";
 
 const MyCoursesPage = () => {
-  const { t } = useTranslation("student");
+  const { t, i18n } = useTranslation("student");
+
+  const locale = i18n.resolvedLanguage === "fa" ? "fa-IR" : "en-US";
 
   const columns = [
     {
@@ -29,7 +31,7 @@ const MyCoursesPage = () => {
         <div className="size-12 rounded-lg overflow-hidden">
           <img
             src={setCardImageUrl(info.getValue())}
-            alt={info.row.original.name}
+            alt={info.row.original.courseTitle}
             className="size-full object-cover"
           />
         </div>
@@ -46,29 +48,38 @@ const MyCoursesPage = () => {
     {
       accessorKey: "course.startTime",
       header: t("dashboard.courses.table.date"),
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "course.endTime",
       header: t("dashboard.courses.table.endDate"),
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "cost",
-      header: "قیمت",
-      cell: (cost) => <span>{cost.getValue()?.toLocaleString()}</span>,
+      header: t("dashboard.courses.table.price"),
+      cell: (cost) => <span>{cost.getValue()?.toLocaleString(locale)}</span>,
     },
     {
       accessorKey: "paymentStatus",
-      header: "وضعیت",
-      cell: (info) => (
-        <span
-          className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap
-          ${info.getValue() == "پرداخت نشده" ? "bg-(--logout-red)" : "bg-(--main-blue)"}`}
-        >
-          {info.getValue()}
-        </span>
-      ),
+      header: t("dashboard.courses.table.paymentStatus"),
+      cell: (info) => {
+        const status = info.getValue();
+        const isUnpaid = status === "پرداخت نشده";
+
+        return (
+          <span
+            className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap
+              ${isUnpaid ? "bg-(--logout-red)" : "bg-(--main-blue)"}`}
+          >
+            {isUnpaid
+              ? t("dashboard.courses.table.unpaid")
+              : status === "پرداخت شده"
+                ? t("dashboard.courses.table.paid")
+                : t("dashboard.favorites.unknown")}
+          </span>
+        );
+      },
     },
     {
       accessorKey: "courseId",
@@ -89,16 +100,15 @@ const MyCoursesPage = () => {
         info.row.original.paymentStatus === "پرداخت نشده" ? (
           <PaymentBtn id={info.getValue()} />
         ) : (
-          <span
-            className={`px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap bg-(--main-blue)`}
-          >
-            تماشای دوره
+          <span className="px-3 py-1 rounded-full text-xs text-(--white) whitespace-nowrap bg-(--main-blue)">
+            {t("myCourses.watchCourse")}
           </span>
         ),
     },
   ];
 
   const { get } = useFilterParams();
+
   const filter = {
     pageNumber: Number(get("PageNumber")) || 1,
     rowsOfPage: 6,
@@ -177,8 +187,9 @@ const MyCoursesPage = () => {
       {showList && (
         <StudentTable data={paginationItemsList} columns={columns} />
       )}
-      {showEmpty && !filteredList.length && <StudentTable columns={columns} />}
+      {showEmpty && <StudentTable columns={columns} />}
     </StudentListLayout>
   );
 };
+
 export default MyCoursesPage;

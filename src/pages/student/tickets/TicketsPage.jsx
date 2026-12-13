@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { getMyTickets } from "../../../core/services/ticket/ticket.service";
 import { MessagesSquare, Plus } from "lucide-react";
@@ -10,6 +11,9 @@ import FetchLoading from "../../../common/components/FetchLoading";
 import RefetchButton from "../../../common/components/RefetchButton";
 
 const TicketsPage = () => {
+  const { t, i18n } = useTranslation("student");
+  const locale = i18n.resolvedLanguage === "fa" ? "fa-IR" : "en-US";
+
   const {
     data: tickets,
     isLoading,
@@ -39,21 +43,21 @@ const TicketsPage = () => {
   const columns = [
     {
       accessorKey: "problem",
-      header: "موضوع تیکت",
+      header: t("tickets.createForm.subject"),
     },
     {
       accessorKey: "insetDate",
-      header: "تاریخ ثبت",
-      cell: (info) => dateConversion(info.getValue(), "long"),
+      header: t("tickets.createdAt"),
+      cell: (info) => dateConversion(info.getValue(), "long", locale),
     },
     {
       accessorKey: "updateDate",
-      header: "آخرین بروزرسانی",
-      cell: (info) => dateConversion(info.getValue(), "long"),
+      header: t("tickets.updatedAt"),
+      cell: (info) => dateConversion(info.getValue(), "long", locale),
     },
     {
       accessorKey: "isDone",
-      header: "وضعیت",
+      header: t("dashboard.reservations.table.status"),
       cell: (info) => {
         const { isDone, supporterId } = info.row.original;
 
@@ -68,10 +72,10 @@ const TicketsPage = () => {
             }`}
           >
             {isDone
-              ? "بسته شده"
+              ? t("tickets.closed")
               : supporterId
-                ? "در حال بررسی"
-                : "در انتظار پذیرش"}
+                ? t("tickets.inProgress")
+                : t("tickets.awaiting")}
           </span>
         );
       },
@@ -91,14 +95,14 @@ const TicketsPage = () => {
 
   return (
     <StudentListLayout
-      title="تیکت‌های من"
+      title={t("tickets.title")}
       toolbar={
         <Link
           to="create"
           className="w-fit px-5 py-3 rounded-full flex items-center gap-2 text-(--white) bg-(--main-blue) transition hover:opacity-80"
         >
           <Plus className="size-5" />
-          ایجاد تیکت
+          {t("tickets.create")}
         </Link>
       }
     >
@@ -108,7 +112,7 @@ const TicketsPage = () => {
 
       {showEmpty && (
         <p className="py-10 text-center text-(--text-secondary)">
-          هنوز تیکتی ثبت نکرده‌اید.
+          {t("tickets.empty")}
         </p>
       )}
 

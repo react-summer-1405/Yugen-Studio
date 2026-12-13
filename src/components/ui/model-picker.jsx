@@ -25,36 +25,36 @@ const swapVariants = {
     exit: { opacity: 0, scale: 0.5, filter: 'blur(4px)' },
 }
 
-function RollingText({
-    text,
-    roll
-}) {
-    // letters keep their identity by occurrence, so the ones two names share slide into place instead of rolling
-    const seen = {}
-    const letters = [...text].map((char) => {
-        seen[char] = (seen[char] ?? 0) + 1
-        return { char, key: `${char}${seen[char]}` }
-    })
+// function RollingText({
+//     text,
+//     roll
+// }) {
+//     // letters keep their identity by occurrence, so the ones two names share slide into place instead of rolling
+//     const seen = {}
+//     const letters = [...text].map((char) => {
+//         seen[char] = (seen[char] ?? 0) + 1
+//         return { char, key: `${char}${seen[char]}` }
+//     })
 
-    return (
-        <span aria-hidden className="relative inline-flex whitespace-pre">
-            <AnimatePresence mode="popLayout" initial={false}>
-                {letters.map(({ char, key }, i) => (
-                    <motion.span
-                        key={key}
-                        layout={roll ? 'position' : false}
-                        initial={{ opacity: 0, y: '0.7em', filter: 'blur(3px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        exit={{ opacity: 0, y: '-0.7em', filter: 'blur(3px)', transition: roll ? { duration: 0.12 } : INSTANT }}
-                        transition={roll ? { ...ROLL, delay: i * ROLL_STAGGER } : INSTANT}
-                    >
-                        {char}
-                    </motion.span>
-                ))}
-            </AnimatePresence>
-        </span>
-    )
-}
+//     return (
+//         <span aria-hidden className="relative inline-flex whitespace-pre">
+//             <AnimatePresence mode="popLayout" initial={false}>
+//                 {letters.map(({ char, key }, i) => (
+//                     <motion.span
+//                         key={key}
+//                         layout={roll ? 'position' : false}
+//                         initial={{ opacity: 0, y: '0.7em', filter: 'blur(3px)' }}
+//                         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+//                         exit={{ opacity: 0, y: '-0.7em', filter: 'blur(3px)', transition: roll ? { duration: 0.12 } : INSTANT }}
+//                         transition={roll ? { ...ROLL, delay: i * ROLL_STAGGER } : INSTANT}
+//                     >
+//                         {char}
+//                     </motion.span>
+//                 ))}
+//             </AnimatePresence>
+//         </span>
+//     )
+// }
 
 function Meter({
     label,
@@ -428,7 +428,7 @@ function ModelPicker({
                         </motion.span>
                     </AnimatePresence>
                 </span>
-                <RollingText text={selected.name} roll={roll} />
+                <span>{selected.name}</span>
                 <motion.span
                     className="grid place-items-center"
                     animate={{ opacity: phase === 'closed' ? 0.45 : 0 }}

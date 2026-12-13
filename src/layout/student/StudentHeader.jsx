@@ -10,8 +10,8 @@ const StudentHeader = () => {
   const { t, i18n } = useTranslation("student");
   const navLinkItems = [
     { text: t("header.home"), path: "/" },
-    { text: t("header.report"), path: "/report" },
-    { text: t("header.contact"), path: "/contact" },
+    { text: t("header.report"), path: "/student/tickets" },
+    { text: t("header.contact"), path: "/about-us" },
   ];
   const handleChangeLanguage = () => {
     const newLanguage = i18n.language === "fa" ? "en" : "fa";

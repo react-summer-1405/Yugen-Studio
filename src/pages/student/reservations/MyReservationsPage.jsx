@@ -16,7 +16,9 @@ import { useTranslation } from "react-i18next";
 import { setCardImageUrl } from "@/utils/setCardImageUrl";
 
 const MyReservationsPage = () => {
-  const { t } = useTranslation("student");
+  const { t, i18n } = useTranslation("student");
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
+
   const { data } = useUserDetails();
 
   const { get } = useFilterParams();
@@ -101,12 +103,12 @@ const MyReservationsPage = () => {
     {
       accessorKey: "startDate",
       header: t("dashboard.courses.table.date"),
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "endDate",
       header: t("dashboard.courses.table.endDate"),
-      cell: (date) => dateConversion(date.getValue(), "long"),
+      cell: (date) => dateConversion(date.getValue(), "long", locale),
     },
     {
       accessorKey: "accept",

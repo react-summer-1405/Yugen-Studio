@@ -8,24 +8,29 @@ import { toast } from "@/components/ui/toast";
 import { MessageSquare, MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 import EmojiPickerBtn from "@/common/components/EmojiPickerBtn";
-import AITextEnhancer from "../../../../../ai-text-enhancer/AITextEnhancer";
+import { useTranslation } from "react-i18next";
+import AITextEnhancer from "@/common/components/ai-components/ai-text-enhancer/AITextEnhancer";
 
-const commentValidationSchema = Yup.object({
-  commentTitle: Yup.string()
-    .trim()
-    .required("عنوان نظر الزامی است")
-    .max(100, "عنوان نمی‌تواند بیشتر از 100 کاراکتر باشد"),
+const getCommentValidationSchema = (t) =>
+  Yup.object({
+    commentTitle: Yup.string()
+      .trim()
+      .required(t("comments.titleRequired"))
+      .max(100, t("comments.titleMax")),
 
-  commentContent: Yup.string()
-    .trim()
-    .required("متن نظر الزامی است")
-    .min(3, "متن نظر باید حداقل ۳ کاراکتر باشد")
-    .max(500, "متن نمی‌تواند بیشتر از 500 کاراکتر باشد"),
-});
+    commentContent: Yup.string()
+      .trim()
+      .required(t("comments.textRequired"))
+      .min(3, t("comments.textMin"))
+      .max(500, t("comments.textMax")),
+  });
 
 const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
+  const { t } = useTranslation();
+
   const commentIconBaseStyle =
     "flex size-10 shrink-0 items-center justify-center rounded-full cursor-pointer transition-all duration-200 active:scale-95";
+
   const commentFieldBaseStyle =
     "py-2 bg-transparent px-2 outline-none placeholder:text-(--text-secondary) resize-none field-sizing-content w-full min-w-0 max-w-full min-h-9 max-h-40";
 
@@ -47,7 +52,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
     try {
       if (isReply) {
         if (!replyToId) {
-          toast.error("شناسه کامنت مشخص نیست", {
+          toast.error(t("comments.missingCommentId"), {
             icon: toastIcon(MessageSquareOff),
           });
           return;
@@ -62,9 +67,7 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       }
 
       toast.success(
-        `${
-          isReply ? "جواب" : "نظر"
-        } شما ثبت شد و پس از تایید نمایش داده می‌شود.`,
+        t(isReply ? "comments.submittedReply" : "comments.submittedComment"),
         {
           icon: toastIcon(MessageSquare),
         },
@@ -75,13 +78,14 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
       return;
     }
   };
+
   return (
     <Formik
       initialValues={{
         commentTitle: "",
         commentContent: "",
       }}
-      validationSchema={commentValidationSchema}
+      validationSchema={getCommentValidationSchema(t)}
       onSubmit={handleSubmit}
     >
       {({ values, setFieldValue }) => (
@@ -91,15 +95,16 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
             onClick={() => onOpenChange(false)}
             className={`${
               !isReply ? "sm:hidden" : "hidden sm:block"
-            } absolute top-0 right-3.5 self-start mt-2 rounded-full p-1.5 shrink-0 border-2 border-(--gray-400) text-(--text-muted) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer`}
+            } absolute top-0 inset-s-3.5 self-start mt-2 rounded-full p-1.5 shrink-0 border-2 border-(--gray-400) text-(--text-muted) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer`}
           >
             <CloseIcon className="size-3" />
           </button>
+
           <div className="flex gap-3">
             <button
               type="submit"
               disabled={isSubmittingComment || isSubmittingCommentReply}
-              className={`${commentIconBaseStyle} bg-(--main-blue) text-white hover:opacity-85 `}
+              className={`${commentIconBaseStyle} bg-(--main-blue) text-white hover:opacity-85`}
             >
               <PostCommentIcon className="size-5" />
             </button>
@@ -116,57 +121,65 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
               onEmojiSelect={(emoji) => {
                 const maxLength = activeField === "commentTitle" ? 100 : 500;
                 const nextValue = values[activeField] + emoji;
+
                 if (nextValue.length <= maxLength) {
                   setFieldValue(activeField, nextValue);
                 }
               }}
             />
           </div>
+
           <div className="flex flex-1 min-w-0 flex-col w-full">
             <Field
               name="commentTitle"
               as="textarea"
               rows={1}
               maxLength={100}
-              placeholder="عنوان نظر خود را بنویسید"
+              placeholder={t("comments.titlePlaceholder")}
               className={commentFieldBaseStyle}
               onFocus={() => setActiveField("commentTitle")}
             />
+
             <ErrorMessage
               name="commentTitle"
               component="p"
               className="text-(--main-red) text-sm px-2"
             />
+
             <span
               className={`${
                 values.commentTitle.length < 100
-                  ? `text-(--text-muted)`
+                  ? "text-(--text-muted)"
                   : "text-(--main-red)"
-              } text-xs self-end ml-2 leading-4`}
+              } text-xs self-end me-2 leading-4`}
             >
               {values.commentTitle.length}/100
             </span>
+
             <hr className="border border-(--gray-400)" />
+
             <Field
               name="commentContent"
               as="textarea"
               rows={1}
               maxLength={500}
-              placeholder="متن نظر خود را بنویسید"
+              placeholder={t("comments.textPlaceholder")}
               className={commentFieldBaseStyle}
               onFocus={() => setActiveField("commentContent")}
             />
+
             <ErrorMessage
               name="commentContent"
               component="p"
               className="text-(--main-red) text-sm px-2"
             />
+
             <span
               className={`${
                 values.commentContent.length < 500
-                  ? `text-(--text-muted)`
+                  ? "text-(--text-muted)"
                   : "text-(--main-red)"
-              } text-xs self-end ml-2 leading-4`}
+              } text-xs self-end me-2 leading-4`}
             >
               {values.commentContent.length}/500
             </span>
@@ -176,4 +189,5 @@ const ModalCommentForm = ({ isReply, onOpenChange, replyToId }) => {
     </Formik>
   );
 };
+
 export default ModalCommentForm;

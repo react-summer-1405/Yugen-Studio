@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import FormField from "../../../../../common/components/form-fields/FormField";
 import SubmitBtn from "../../../components/SubmitBtn";
@@ -11,53 +12,52 @@ import { useUserDetails } from "@/hook/useUserDetails";
 import { UserRound, UserX } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
 
-const validationSchema = Yup.object({
-  fName: Yup.string()
-    .trim()
-    .required("نام خود را وارد کنید")
-    .min(3, "نام باید حداقل 3 کاراکتر باشد")
-    .max(50, "نام نمی‌تواند بیشتر از 50 کاراکتر باشد"),
+const getValidationSchema = (t) =>
+  Yup.object({
+    fName: Yup.string()
+      .trim()
+      .required(t("profile.validation.firstNameRequired"))
+      .min(3, t("profile.validation.firstNameMin"))
+      .max(50, t("profile.validation.firstNameMax")),
 
-  lName: Yup.string()
-    .trim()
-    .required("نام خانوادگی خود را وارد کنید")
-    .min(2, "نام خانوادگی باید حداقل ۲ کاراکتر باشد")
-    .max(50, "نام خانوادگی نمی‌تواند بیشتر از 50 کاراکتر باشد"),
+    lName: Yup.string()
+      .trim()
+      .required(t("profile.validation.lastNameRequired"))
+      .min(2, t("profile.validation.lastNameMin"))
+      .max(50, t("profile.validation.lastNameMax")),
 
-  userAbout: Yup.string().max(
-    1050,
-    "متن درباره من نمی‌تواند بیشتر از 1050 کاراکتر باشد",
-  ),
+    userAbout: Yup.string().max(1050, t("profile.validation.bioMax")),
 
-  phoneNumber: Yup.string()
-    .required("شماره همراه خود را وارد کنید")
-    .matches(/^09\d{9}$/, "شماره همراه معتبر نیست"),
+    phoneNumber: Yup.string()
+      .required(t("auth:validation.phonePlaceholder"))
+      .matches(/^09\d{9}$/, t("auth:validation.invalidPhone")),
 
-  nationalCode: Yup.string().matches(/^\d{10}$/, {
-    message: "کد ملی باید 10 رقم باشد",
-    excludeEmptyString: true,
-  }),
+    nationalCode: Yup.string().matches(/^\d{10}$/, {
+      message: t("profile.validation.nationalIdLength"),
+      excludeEmptyString: true,
+    }),
 
-  birthDay: Yup.date()
-    .required("وارد کردن تاریخ تولد الزامی است")
-    .nullable()
-    .max(new Date(), "تاریخ وارد شده معتبر نیست"),
+    birthDay: Yup.date()
+      .required(t("profile.validation.birthDateRequired"))
+      .nullable()
+      .max(new Date(), t("profile.validation.invalidDate")),
 
-  gender: Yup.boolean()
-    .typeError("جنسیت معتبر نیست")
-    .required("جنسیت خود را انتخاب کنید"),
+    gender: Yup.boolean()
+      .typeError(t("profile.validation.invalidGender"))
+      .required(t("profile.validation.genderRequired")),
 
-  gmail: Yup.string()
-    .required("ایمیل خود را وارد کنید")
-    .trim()
-    .email("ایمیل واردشده معتبر نیست"),
+    gmail: Yup.string()
+      .required(t("auth:validation.emailRequired"))
+      .trim()
+      .email(t("profile.validation.invalidEmail")),
 
-  homeAdderess: Yup.string()
-    .trim()
-    .max(250, "آدرس نمی‌تواند بیشتر از 250 کاراکتر باشد"),
-});
+    homeAdderess: Yup.string()
+      .trim()
+      .max(250, t("profile.validation.addressMax")),
+  });
 
 const AccountInfo = () => {
+  const { t } = useTranslation(["student", "auth"]);
   const userId = useSelector((state) => state.auth.userId);
 
   const queryClient = useQueryClient();
@@ -66,7 +66,7 @@ const AccountInfo = () => {
     mutationFn: updateUser,
 
     onSuccess: () => {
-      toast.success("اطلاعات با موفقیت ویرایش شد", {
+      toast.success(t("profile.accountInfo.updated"), {
         icon: toastIcon(UserRound),
       });
 
@@ -77,7 +77,7 @@ const AccountInfo = () => {
 
     onError: (error) => {
       toast.error(
-        error.response?.data?.message || "ویرایش اطلاعات ناموفق بود",
+        error.response?.data?.message || t("profile.accountInfo.updateError"),
         {
           icon: toastIcon(UserX),
         },
@@ -104,7 +104,7 @@ const AccountInfo = () => {
       }}
       onSubmit={(value) => {
         if (!userId) {
-          toast.error("شناسه کاربر یافت نشد", {
+          toast.error(t("profile.accountInfo.missingUserId"), {
             icon: toastIcon(UserX),
           });
           return;
@@ -115,7 +115,7 @@ const AccountInfo = () => {
           gender: value.gender === "true",
         });
       }}
-      validationSchema={validationSchema}
+      validationSchema={getValidationSchema(t)}
     >
       {({ dirty }) => (
         <Form>
@@ -123,22 +123,22 @@ const AccountInfo = () => {
             <div className="col-span-full sm:col-span-6">
               <FormField
                 name={"fName"}
-                placeholder={"نام خود را وارد کنید"}
-                label={"نام"}
+                placeholder={t("profile.validation.firstNameRequired")}
+                label={t("profile.accountInfo.firstName")}
               />
             </div>
             <div className="col-span-full sm:col-span-6">
               <FormField
                 name={"lName"}
-                placeholder={"نام خانوادگی خود را وارد کنید"}
-                label={"نام خانوادگی"}
+                placeholder={t("profile.validation.lastNameRequired")}
+                label={t("profile.accountInfo.lastName")}
               />
             </div>
             <div className="col-span-full">
               <FormField
                 name={"userAbout"}
-                placeholder={"متن درباره خود را وارد کنید"}
-                label={"درباره من"}
+                placeholder={t("profile.accountInfo.bioPlaceholder")}
+                label={t("profile.accountInfo.bio")}
                 as="textarea"
                 maxLength={1050}
                 addClass={"h-50 rounded-[24px]! resize-none"}
@@ -147,15 +147,17 @@ const AccountInfo = () => {
             <div className="col-span-full sm:col-span-6">
               <FormField
                 name={"phoneNumber"}
-                placeholder={"شماره همراه خود را وارد کنید"}
-                label={"شماره همراه"}
+                dir="ltr"
+                placeholder={t("auth:validation.phonePlaceholder")}
+                label={t("auth:register.complete.phone")}
               />
             </div>
             <div className="col-span-full sm:col-span-6">
               <FormField
                 name={"nationalCode"}
-                placeholder={"کد ملی خود را وارد کنید"}
-                label={"کد ملی"}
+                dir="ltr"
+                placeholder={t("profile.accountInfo.nationalIdPlaceholder")}
+                label={t("profile.accountInfo.nationalId")}
               />
             </div>
             <div className="col-span-full sm:col-span-6">
@@ -163,7 +165,7 @@ const AccountInfo = () => {
                 htmlFor={"birthDay"}
                 className="w-fit bold block mb-3 text-(--text-primary)"
               >
-                تاریخ تولد
+                {t("profile.accountInfo.birthDate")}
               </label>
               <BirthDateField name="birthDay" />
 
@@ -175,7 +177,7 @@ const AccountInfo = () => {
             </div>
 
             <div className="col-span-full sm:col-span-6">
-              <h3 className="bold">جنسیت</h3>
+              <h3 className="bold">{t("profile.accountInfo.gender")}</h3>
 
               <div className="flex items-center gap-6 px-2 mt-4">
                 <label className="flex cursor-pointer items-center gap-2">
@@ -186,7 +188,9 @@ const AccountInfo = () => {
                     className="peer sr-only"
                   />
                   <span className="size-5 rounded-full border-2 border-(--gray-400) peer-checked:border-(--main-blue) peer-checked:bg-(--main-blue) transition-all" />
-                  <span className="text-lg">مرد</span>
+                  <span className="text-lg">
+                    {t("profile.accountInfo.male")}
+                  </span>
                 </label>
 
                 <label className="flex cursor-pointer items-center gap-2">
@@ -197,10 +201,14 @@ const AccountInfo = () => {
                     className="peer sr-only"
                   />
                   <span className="size-5 rounded-full border-2 border-(--gray-400) peer-checked:border-(--main-blue) peer-checked:bg-(--main-blue) transition-all" />
-                  <span className="text-lg">زن</span>
+                  <span className="text-lg">
+                    {t("profile.accountInfo.female")}
+                  </span>
                 </label>
 
-                <span className="text-(--main-blue)">انتخاب کنید</span>
+                <span className="text-(--main-blue)">
+                  {t("profile.accountInfo.select")}
+                </span>
               </div>
 
               <ErrorMessage
@@ -213,15 +221,16 @@ const AccountInfo = () => {
             <div className="col-span-full">
               <FormField
                 name={"gmail"}
-                placeholder={"ایمیل خود را وارد کنید"}
-                label={"ایمیل"}
+                dir="ltr"
+                placeholder={t("auth:fields.emailPlaceholder")}
+                label={t("auth:fields.email")}
               />
             </div>
             <div className="col-span-full">
               <FormField
                 name={"homeAdderess"}
-                placeholder={"آدرس محل سکونت خود را وارد کنید"}
-                label={"آدرس سکونت"}
+                placeholder={t("profile.accountInfo.addressPlaceholder")}
+                label={t("profile.accountInfo.address")}
               />
             </div>
           </section>

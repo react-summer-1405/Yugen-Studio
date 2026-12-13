@@ -15,8 +15,8 @@ import SessionDetailsDialog from "./SessionDetailsDialog";
 const ScheduleCalendar = ({ schedules = [] }) => {
   const [selectedSessionId, setSelectedSessionId] = useState(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { i18n } = useTranslation();
-  const isPersian = i18n.language === "fa";
+  const { t, i18n } = useTranslation("student");
+  const isPersian = i18n.resolvedLanguage === "fa";
   const controller = useCalendarController();
   const navButtonStyle =
     "size-10 rounded-full border border-(--student-border) flex items-center justify-center shrink-0 cursor-pointer hover:bg-(--gray-400)/20 active:scale-95 transition-all";
@@ -27,15 +27,15 @@ const ScheduleCalendar = ({ schedules = [] }) => {
 
   const calendarViews = [
     {
-      label: isPersian ? "ماهانه" : "Month",
+      label: t("schedule.month"),
       value: "dayGridMonth",
     },
     {
-      label: isPersian ? "هفتگی" : "Week",
+      label: t("schedule.week"),
       value: "timeGridWeek",
     },
     {
-      label: isPersian ? "لیست" : "List",
+      label: t("schedule.list"),
       value: "listWeek",
     },
   ];
@@ -51,7 +51,7 @@ const ScheduleCalendar = ({ schedules = [] }) => {
 
     return {
       id: schedule.id,
-      title: isPersian ? "جلسه آموزشی" : "Class Session",
+      title: t("schedule.sessionLabel"),
       start: schedule.startDate,
       end: endDate.toISOString(),
     };
@@ -87,7 +87,7 @@ const ScheduleCalendar = ({ schedules = [] }) => {
             onClick={() => controller.today()}
             className="h-10 rounded-full border border-(--student-border) px-5 cursor-pointer hover:bg-(--gray-400)/20 active:scale-95 transition-all"
           >
-            {isPersian ? "امروز" : "Today"}
+            {t("schedule.today")}
           </button>
 
           <button

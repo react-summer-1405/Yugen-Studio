@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 // import Peppe from "../../../../../assets/image/profile/Peppe.jpg";
 // import Froge from "../../../../../assets/image/profile/Froge.jpg";
 // import Lady from "../../../../../assets/image/profile/Lady.jpg";
@@ -16,6 +17,7 @@ import { useState, useEffect } from "react";
 import PictureDropzone from "./components/PictureDropzone";
 
 const ProfilePhotos = () => {
+  const { t } = useTranslation("student");
   const [selectedImage, setSelectedImage] = useState(null);
   const { data, isLoading, isError, isFetching } = useUserDetails();
 
@@ -24,7 +26,7 @@ const ProfilePhotos = () => {
     mutationFn: addProfileImage,
 
     onSuccess: (response) => {
-      toast.success(response?.data?.message || "عکس با موفقیت اضافه شد", {
+      toast.success(response?.data?.message || t("profile.pictures.added"), {
         icon: toastIcon(ImagePlus),
       });
       setSelectedImage(null);
@@ -35,9 +37,13 @@ const ProfilePhotos = () => {
     },
 
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "عملیات ناموفق", {
-        icon: toastIcon(ImageOff),
-      });
+      toast.error(
+        error?.response?.data?.message ||
+          t("profile.pictures.operationErrorProfilePhotos"),
+        {
+          icon: toastIcon(ImageOff),
+        },
+      );
     },
   });
 
@@ -56,7 +62,7 @@ const ProfilePhotos = () => {
       });
     },
     onDropRejected: () => {
-      toast.error("فایل انتخاب شده معتبر نیست", {
+      toast.error(t("profile.pictures.invalidFile"), {
         icon: toastIcon(ImageOff),
       });
     },
@@ -125,8 +131,8 @@ const ProfilePhotos = () => {
               className="aspect-square overflow-hidden rounded-2xl bg-(--filter-inputs) animate-pulse"
             />
           ))}
-        {showError && <div>مشکلی در دریافت اطلاعات پیش امده!</div>}
-        {showEmpty && <div>عکسی برای انتخاب اپلود نشده!</div>}
+        {showError && <div>{t("profile.pictures.fetchError")}</div>}
+        {showEmpty && <div>{t("profile.pictures.empty")}</div>}
         {showList &&
           userImageList.map(({ id, puctureAddress }) => (
             <ProfileItems

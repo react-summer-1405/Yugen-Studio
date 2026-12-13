@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSelector } from "react-redux";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   getMyCoursesComments,
   getMyNewsComments,
@@ -7,12 +9,13 @@ import {
 import ModalCommentItem from "@/common/components/comments-section/components/comments-modal/components/modal-comment-item/ModalCommentItem";
 import CommentCardSkeleton from "@/common/components/comments-section/components/CommentCardSkeleton";
 import NoCommentsFoundCard from "@/common/components/comments-section/components/NoCommentsFoundCard";
-import { useState } from "react";
 import { CommentsContext } from "@/common/components/comments-section/context/CommentsContext";
 import CommentsModal from "@/common/components/comments-section/components/comments-modal/CommentsModal";
 import { useUserDetails } from "@/hook/useUserDetails";
 
 const MyComments = () => {
+  const { t } = useTranslation("student");
+  const { t: tCommon } = useTranslation("common");
   const userId = useSelector((state) => state.auth.userId);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -53,7 +56,7 @@ const MyComments = () => {
   const comments = [...courseComments, ...blogComments]
     .map((comment) => ({
       ...comment,
-      author: "شما",
+      author: tCommon("comments.you"),
       pictureAddress: user?.currentPictureAddress,
       contentLink: comment.courseId
         ? `/courses/details/${comment.course.courseId}`
@@ -65,15 +68,17 @@ const MyComments = () => {
   const isCommentsError = isCoursesError || isBlogsError;
 
   return (
-    <section dir="rtl" className="flex flex-col gap-4 h-full min-w-0">
+    <section className="flex flex-col gap-4 h-full min-w-0">
       <div className="flex items-center justify-between">
-        <h2 className="bold text-(--text-primary)">نظرات شما</h2>
+        <h2 className="bold text-(--text-primary)">
+          {t("dashboard.comments.title")}
+        </h2>
         <CommentsContext.Provider
           value={{
             comments,
             isModalOpen,
             setIsModalOpen,
-            contentTitle: "دوره‌ها و بلاگ‌ها",
+            contentTitle: t("dashboard.comments.contentTitle"),
           }}
         >
           <CommentsModal
@@ -85,7 +90,7 @@ const MyComments = () => {
       <div className="flex items-center gap-4">
         <div className="flex-1 h-px bg-(--student-border)" />
         <span className="text-sm text-(--text-secondary) shrink-0">
-          دوره‌ها و بلاگ‌ها
+          {t("dashboard.comments.contentTitle")}
         </span>
         <div className="flex-1 h-px bg-(--student-border)" />
       </div>
@@ -106,7 +111,8 @@ const MyComments = () => {
             }}
             className="self-center text-sm rounded-full border border-(--main-red) px-4 py-2 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
           >
-            خطا در دریافت نظرات - تلاش مجدد
+            {t("dashboard.comments.fetchError")} -{" "}
+            {tCommon("refetch.retryButton")}
           </button>
         ) : comments.length > 0 ? (
           comments.map(
@@ -124,7 +130,7 @@ const MyComments = () => {
         ) : (
           <NoCommentsFoundCard
             addClass="lg:w-full bg-transparent"
-            description="نظرات ثبت‌شده شما در این بخش نمایش داده می‌شوند."
+            description={t("dashboard.comments.emptyDescription")}
           />
         )}
       </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import CloseIcon from "../../../../../../svg/cross.svg?react";
 import ModalCommentForm from "./ModalCommentForm";
 
@@ -10,6 +11,8 @@ const ModalAddCommentButton = ({
   children,
   replyToId,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div
       className={`flex gap-2 ${isReply ? (isOpen ? "w-full flex-row" : "w-fit flex-row") : "w-full flex-col"}`}
@@ -32,7 +35,7 @@ const ModalAddCommentButton = ({
               className="hidden sm:flex w-fit h-fit items-center justify-center gap-2 rounded-full border border-(--input-border) px-4 py-2.5 text-(--text-secondary) transition-colors hover:bg-(--surface-secondary-hover) hover:text-(--text-primary) cursor-pointer"
             >
               <CloseIcon className="size-3" />
-              لغو نظر
+              {t("comments.cancelComment")}
             </button>
           )}
           <div className="w-full pb-5 sm:pb-0">

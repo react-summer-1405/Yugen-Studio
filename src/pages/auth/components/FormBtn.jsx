@@ -8,7 +8,7 @@ const FormSumbitBtn = ({ isPending, buttonText, loadingText }) => {
     >
       <div className=" flex justify-center items-center gap-3">
         {isPending && <LoadingSpinner className="size-6" />}
-        {isPending ? loadingText : buttonText}
+        {isPending ? (loadingText ?? buttonText) : buttonText}
       </div>
     </button>
   );

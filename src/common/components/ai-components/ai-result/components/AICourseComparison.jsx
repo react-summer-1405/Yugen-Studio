@@ -1,7 +1,7 @@
 import { useState } from "react";
 import AIResult from "../AIResult";
 import { useQuery } from "@tanstack/react-query";
-import { compareCourses } from "../../../../core/services/ai/ai.service";
+import { compareCourses } from "@/core/services/ai/ai.service";
 
 const AICourseComparison = ({ firstCourse, secondCourse }) => {
   const [isOpen, setIsOpen] = useState(false);

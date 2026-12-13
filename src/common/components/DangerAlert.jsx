@@ -1,5 +1,6 @@
 import { AlertDialog } from "radix-ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const DangerAlert = ({
   icon,
@@ -10,6 +11,7 @@ const DangerAlert = ({
   confirmText,
 }) => {
   const [open, setOpen] = useState(false);
+  const { t } = useTranslation("common");
 
   return (
     <AlertDialog.Root open={open} onOpenChange={setOpen}>
@@ -21,10 +23,7 @@ const DangerAlert = ({
           onClick={() => setOpen(false)}
         />
 
-        <AlertDialog.Content
-          dir="rtl"
-          className="reserve-sheet fixed left-1/2 top-1/2 z-101 w-[calc(100%-32px)] max-w-110 -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-(--page-bg) px-6 py-8 sm:px-9 sm:py-10 shadow-2xl outline-none"
-        >
+        <AlertDialog.Content className="reserve-sheet fixed left-1/2 top-1/2 z-101 w-[calc(100%-32px)] max-w-110 -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-(--page-bg) px-6 py-8 sm:px-9 sm:py-10 shadow-2xl outline-none">
           <div className="flex flex-col items-center text-center">
             <div className="size-18 rounded-full bg-(--filter-inputs) flex items-center justify-center mb-6">
               {icon}
@@ -47,7 +46,7 @@ const DangerAlert = ({
               </AlertDialog.Action>
 
               <AlertDialog.Cancel className="flex-1 rounded-full bg-(--filter-inputs) text-(--text-primary) py-3.5 px-5 bold cursor-pointer transition hover:opacity-80 active:scale-[0.95]">
-                انصراف
+                {t("buttons.cancel")}
               </AlertDialog.Cancel>
             </div>
           </div>

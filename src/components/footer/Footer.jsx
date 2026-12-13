@@ -11,12 +11,12 @@ const Footer = () => {
     { title: t("footer.courses"), path: "/courses" },
     { title: t("footer.blogs"), path: "/blogs" },
     { title: t("footer.teachers"), path: "/teachers" },
-    { title: t("footer.about"), path: "/about" },
+    { title: t("footer.about"), path: "/about-us" },
   ];
 
   return (
     <footer
-      className="border-t border-(--gray-400) w-[97%] mx-auto py-8 mt-10 px-8
+      className="border-t border-(--gray-400) w-[97%] mx-auto py-8 mt-10 px-12
     flex flex-col items-center justify-between gap-8 md:flex-row"
     >
       <MainLogo addClass="w-60!" />

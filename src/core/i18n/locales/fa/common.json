@@ -8,16 +8,24 @@
     "panel": "پروفایل من",
     "login": "ثبت نام یا ورود"
   },
-
   "refetch": {
     "errorMessage": "مشکلی در دریافت اطلاعات پیش آمده!",
     "retryButton": "تلاش دوباره"
   },
-
   "buttons": {
-    "viewMore": "مشاهده بیشتر"
+    "viewMore": "مشاهده بیشتر",
+    "viewLess": "مشاهده کمتر",
+    "cancel": "انصراف",
+    "back": "بازگشت",
+    "confirm": "تایید",
+    "adding": "در حال اضافه کردن...",
+    "processing": "در حال انجام...",
+    "removeFavorite": "حذف از لیست موردعلاقه",
+    "addFavorite": "اضافه به لیست موردعلاقه",
+    "applyChanges": "اعمال تغییرات",
+    "dismiss": "بستن",
+    "close": "بستن"
   },
-
   "footer": {
     "home": "خانه",
     "courses": "دوره ها",
@@ -27,43 +35,35 @@
     "contact": "ارتباط با ما",
     "services": "خدمات ما"
   },
-
   "listing": {
     "filter": "فیلتر",
     "clear": "حذف فیلتر",
     "sort": "ترتیب"
   },
-
   "filters": {
     "select": {
       "none": "هیچکدام"
     },
-
     "search": {
       "label": "جست‌جو"
     },
-
     "level": {
       "label": "سطح آموزشی",
       "placeholder": "سطح مورد نظر را انتخاب کنید "
     },
-
     "category": {
       "label": "دسته بندی",
       "placeholder": "دسته مورد نظر را انتخاب کنید"
     },
-
     "teacher": {
       "label": "اساتید",
       "placeholder": "استاد مورد نظر را انتخاب کنید "
     },
-
     "price": {
       "label": "قیمت",
       "from": "از",
       "to": "تا"
     },
-
     "calendar": {
       "label": "تاریخ برگزاری - اتمام",
       "selectRange": "انتخاب بازه تاریخی",
@@ -73,9 +73,307 @@
       "clear": "پاک کردن"
     }
   },
-
   "sort": {
     "newest": "جدیدترین",
     "mostPopular": "محبوب‌ترین"
+  },
+  "birthDate": {
+    "dayNumber": "روز باید عدد باشد",
+    "dayRequired": "روز را وارد نکردید",
+    "integerRequired": "عدد صحیح وارد کنید",
+    "dayMin": "نمیتوان عدد روز را کمتر از 1 وارد کرد",
+    "dayMax": "روز نمیتواند بیشتر از 31 باشد",
+    "monthNumber": "ماه باید عدد باشد",
+    "monthRequired": "ماه را وارد نکردید",
+    "monthMin": "نمیتوان عدد ماه را کمتر از 1 وارد کرد",
+    "monthMax": "ماه نمیتواند بیشتر از 12 باشد",
+    "yearNumber": "سال باید عدد باشد",
+    "yearRequired": "سال را وارد نکردید",
+    "yearMin": "نمیتوان عدد سال را کمتر از 1300 وارد کرد",
+    "yearMax": "سال نمیتواند بیشتر از 1405 باشد",
+    "day": "روز",
+    "month": "ماه",
+    "year": "سال",
+    "selectBirthDate": "انتخاب تاریخ تولد",
+    "confirmDate": "تأیید تاریخ",
+    "persianCalendar": "تقویم شمسی"
+  },
+  "brand": {
+    "academyName": "آکادمی کد نویسی بحر",
+    "pageTitle": "آکادمی بحر"
+  },
+  "payment": {
+    "paymentStartError": "خطا در شروع فرایند پرداخت",
+    "pay": "پرداخت"
+  },
+  "share": {
+    "linkCopied": "لینک صفحه کپی شد",
+    "copyError": "خطا در کپی کردن لینک صفحه",
+    "sharePage": "اشتراک‌گذاری صفحه",
+    "scanCode": "برای مشاهده صفحه، کد زیر را اسکن کنید.",
+    "shareCode": "کد اشتراک‌گذاری صفحه",
+    "copyPageLink": "کپی لینک صفحه",
+    "copied": "لینک کپی شد!",
+    "copyLink": "کپی کردن لینک صفحه"
+  },
+  "ai": {
+    "streamdown": {
+      "openLink": "باز کردن لینک",
+      "externalLinkWarning": "شما در حال خروج از وب‌سایت آکادمی بحر هستید.",
+      "copyLink": "کپی لینک",
+      "copied": "کپی شد",
+      "close": "بستن",
+      "copy": "کپی",
+      "download": "دانلود",
+      "openExternalLink": "باز کردن لینک"
+    },
+    "chat": {
+      "responseError": "دریافت پاسخ ناموفق بود",
+      "assistantName": "دستیار هوشمند بحرآکادمی",
+      "receivingResponse": "در حال دریافت پاسخ",
+      "welcome": "چطور می‌تونم کمکت کنم؟",
+      "subtitle": "همراهت در مسیر یادگیری برنامه‌نویسی",
+      "placeholder": "هر سوالی داری بپرس...",
+      "open": "باز کردن دستیار",
+      "close": "بستن دستیار"
+    },
+    "summary": {
+      "button": "خلاصه‌سازی با هوش مصنوعی",
+      "title": "خلاصه هوشمند",
+      "loading": "در حال خلاصه‌سازی",
+      "error": "خلاصه‌سازی ناموفق بود",
+      "disclaimer": "خلاصه تولیدشده توسط هوش مصنوعی",
+      "close": "بستن خلاصه",
+      "empty": "متنی برای خلاصه‌سازی وجود ندارد",
+      "noResponse": "خلاصه دریافت نشد"
+    },
+    "models": {
+      "auto": "خودکار",
+      "autoDescription": "انتخاب خودکار مدل رایگان",
+      "fastEveryday": "پاسخ‌های سریع برای استفاده روزمره",
+      "advancedCoding": "استدلال پیشرفته و برنامه‌نویسی",
+      "general": "سوالات و گفتگوهای عمومی",
+      "coding": "برنامه‌نویسی و استدلال",
+      "fastCoding": "پاسخ‌های سریع و برنامه‌نویسی",
+      "balanced": "تعادل سرعت و استدلال",
+      "complexCoding": "استدلال پیشرفته و برنامه‌نویسی پیچیده",
+      "search": "جستجوی مدل‌ها",
+      "title": "مدل‌ها",
+      "empty": "مدلی پیدا نشد",
+      "speed": "سرعت",
+      "intelligence": "هوشمندی",
+      "selected": "مدل: {{name}}",
+      "meter": "{{value}} از {{max}}"
+    },
+    "status": {
+      "thinking": "در حال فکر کردن",
+      "researching": "در حال تحقیق",
+      "analyzing": "در حال تحلیل",
+      "writing": "در حال نوشتن",
+      "done": "انجام شد",
+      "error": "ناموفق بود",
+      "workedFor": "مدت پردازش: {{elapsed}}",
+      "failedAfter": "پس از {{elapsed}} ناموفق بود",
+      "seconds": "{{seconds}} ثانیه",
+      "minutesSeconds": "{{minutes}} دقیقه و {{seconds}} ثانیه"
+    },
+    "prompt": {
+      "quick": "سریع",
+      "think": "فکر کردن",
+      "deep": "تفکر عمیق",
+      "placeholder": "هر سوالی داری بپرس...",
+      "stop": "توقف",
+      "send": "ارسال، برای تفکر عمیق‌تر نگه دارید"
+    },
+    "streaming": {
+      "copyCode": "کپی کد",
+      "goodResponse": "پاسخ خوب",
+      "badResponse": "پاسخ نامناسب"
+    }
+  },
+  "comments": {
+    "you": "شما",
+    "commentError": "خطا در ثبت کامنت",
+    "replyError": "خطا در ثبت پاسخ",
+    "sectionTitle": "نظرات دانشجوها و اساتید",
+    "fetchError": "خطا در دریافت نظرات - تلاش مجدد",
+    "yourComment": "نظر شما",
+    "clickToComment": "برای نظر دادن کلیک کنید",
+    "userImage": "تصویر کاربر",
+    "academyUser": "کاربر آکادمی",
+    "firstComment": "اولین نفری باش که نظرت رو درباره این دوره به اشتراک می‌ذاری.",
+    "empty": "هنوز نظری ثبت نشده!",
+    "yourComments": "نظرات شما",
+    "replyingTo": "جواب به:",
+    "cancelReply": "لغو جواب",
+    "cancelComment": "لغو نظر",
+    "titleRequired": "عنوان نظر الزامی است",
+    "titleMax": "عنوان نمی‌تواند بیشتر از 100 کاراکتر باشد",
+    "textRequired": "متن نظر الزامی است",
+    "textMin": "متن نظر باید حداقل ۳ کاراکتر باشد",
+    "textMax": "متن نمی‌تواند بیشتر از 500 کاراکتر باشد",
+    "missingCommentId": "شناسه کامنت مشخص نیست",
+    "submitted": "{{type}} شما ثبت شد و پس از تایید نمایش داده می‌شود.",
+    "reply": "جواب",
+    "comment": "نظر",
+    "titlePlaceholder": "عنوان نظر خود را بنویسید",
+    "textPlaceholder": "متن نظر خود را بنویسید",
+    "viewCourse": "مشاهده دوره",
+    "viewBlog": "مشاهده بلاگ",
+    "replyAction": "جواب دادن",
+    "retry": "تلاش مجدد",
+    "hideReplies": "مخفی کردن جواب‌ها",
+    "viewReplies": "مشاهده جواب‌ها ({{count}})",
+    "submitting": "در حال ثبت نظر...",
+    "pendingApproval": "نظر شما ثبت شد و در انتظار تایید است.",
+    "firstBlogComment": "اولین نفری باش که نظرت رو درباره این بلاگ به اشتراک می‌ذاری.",
+    "submittedComment": "نظر شما ثبت شد و پس از تایید نمایش داده می‌شود.",
+    "submittedReply": "جواب شما ثبت شد و پس از تایید نمایش داده می‌شود."
+  },
+  "cards": {
+    "defaultTitle": "نام پیش فرض",
+    "imageAlt": "تصویر کارت"
+  },
+  "currency": {
+    "toman": "تومان"
+  },
+  "notifications": {
+    "allRead": "همه اعلان‌ها خوانده شدند",
+    "markReadError": "خطا در خواندن اعلان‌ها",
+    "title": "اعلان‌ها",
+    "new": "{{count}} جدید",
+    "subtitle": "از آخرین فعالیت‌های حسابت باخبر باش.",
+    "markAllRead": "خواندن همه اعلان ها",
+    "allCount": "همه ({{count}})",
+    "unreadCount": "خوانده‌نشده ({{count}})",
+    "fetchError": "خطا در دریافت اعلان‌ها",
+    "empty": "اعلانی وجود ندارد",
+    "notification": "{{count}} اعلان",
+    "newestFirst": "جدیدترین‌ها در ابتدا",
+    "viewError": "خطا در مشاهده اعلان",
+    "read": "خوانده شده",
+    "unread": "خوانده نشده",
+    "accessibility": "اعلان‌ها، {{count}} خوانده‌نشده",
+    "notification_one": "{{count}} اعلان",
+    "notification_other": "{{count}} اعلان"
+  },
+  "connection": {
+    "offline": "اتصال اینترنت قطع شد",
+    "offlineDescription": "لطفاً اتصال اینترنت خود را بررسی کنید.",
+    "online": "اتصال اینترنت برقرار شد",
+    "onlineDescription": "اتصال شبکه دوباره در دسترس است."
+  },
+  "errors": {
+    "genericError": "خطایی رخ داد، لطفا دوباره تلاش کنید",
+    "error": "خطایی رخ داد"
+  },
+  "counts": {
+    "peopleCount": "{{count}} نفر",
+    "percent": "٪",
+    "peopleCount_one": "{{count}} نفر",
+    "peopleCount_other": "{{count}} نفر"
+  },
+  "details": {
+    "likes": "تعداد لایک",
+    "dislikes": "تعداد دیسلایک"
+  },
+  "rating": {
+    "yourRating": "امتیاز شما",
+    "rate": "امتیاز بدید",
+    "commentsCount": "( {{count}} ) نظرات",
+    "commentsCount_one": "( {{count}} ) نظر",
+    "commentsCount_other": "( {{count}} ) نظرات"
+  },
+  "teachers": {
+    "details": {
+      "profile": "پروفایل مدرس",
+      "role": "مدرس آکادمی بحر",
+      "description": "دوره‌های این مدرس رو بررسی کن و آموزش بعدی ات رو انتخاب کن.",
+      "availableCount": "({{count}} دوره قابل نمایش)",
+      "availableCount_one": "({{count}} دوره قابل نمایش)",
+      "availableCount_other": "({{count}} دوره قابل نمایش)"
+    },
+    "courses": {
+      "title": "دوره‌های این مدرس",
+      "searchPlaceholder": "جستجو بین دوره‌های این مدرس...",
+      "showing": "نمایش",
+      "course": "دوره",
+      "courses": "دوره‌های آموزشی",
+      "empty": "هیچ دوره‌ای با این عنوان یافت نشد.",
+      "showingCount": "نمایش {{count}} دوره",
+      "showingCount_one": "نمایش {{count}} دوره",
+      "showingCount_other": "نمایش {{count}} دوره"
+    },
+    "page": {
+      "title": "با اساتید ما آشنا شوید",
+      "description": "با تیمی مجرب، قدمی بزرگ برای یادگیری و ساخت آینده بردارید.",
+      "search": "جستجو در اساتید...",
+      "empty": "هیچ استادی برای نمایش وجود ندارد.",
+      "viewProfile": "مشاهده پروفایل"
+    }
+  },
+  "notFound": {
+    "errorCode": "خطای ۴۰۴",
+    "titleStart": "انگار از مسیر",
+    "titleHighlight": "یادگیری",
+    "titleEnd": "خارج شدیم!",
+    "description": "صفحه‌ای که دنبالش هستی پیدا نشد.",
+    "chooseDestination": "انتخاب کن کجا میخوای بری.",
+    "backHome": "بازگشت به صفحه اصلی",
+    "viewCourses": "مشاهده دوره‌ها",
+    "goBack": "بازگشت به صفحه قبل"
+  },
+  "pagination": {
+    "previous": "صفحه قبل",
+    "next": "صفحه بعد",
+    "page": "صفحه {{page}}",
+    "currentPage": "صفحه فعلی، {{page}}"
+  },
+  "emoji": {
+    "search": "جستجوی ایموجی",
+    "open": "انتخاب ایموجی"
+  },
+  "cookies": {
+    "title": "تنظیمات کوکی‌ها",
+    "description": "ما از کوکی‌ها برای حفظ ورود شما به حساب کاربری، ذخیره تنظیمات و بهبود تجربه شما در سایت استفاده می‌کنیم. شما می‌توانید استفاده از کوکی‌های اختیاری را بپذیرید یا رد کنید.",
+    "essential": "فقط ضروری‌ها",
+    "acceptAll": "پذیرش همه"
+  },
+  "about": {
+    "title": "درباره ما",
+    "subtitle": "با آکادمی بحر و تیم سازنده آن بیشتر آشنا شوید.",
+    "notAvailable": "به‌زودی تکمیل می‌شود",
+    "tabs": {
+      "academy": "آکادمی بحر",
+      "team": "تیم سازنده"
+    },
+    "academy": {
+      "title": "آکادمی کدنویسی بحرالعلوم",
+      "description": "آکادمی کدنویسی بحرالعلوم بستری برای یادگیری مهارت‌های برنامه‌نویسی و طراحی رابط کاربری است که با آموزش پروژه‌محور، کار تیمی و تجربه عملی، دانشجویان را برای ورود به بازار کار آماده می‌کند.",
+      "address": "آدرس پژوهشگاه",
+      "addressValue": "مازندران، ساری، جاده دریا، میدان خزر، جنب روزبهان، ساختمان سپهرگان، طبقه دوم",
+      "contact": "ارتباط با آکادمی",
+      "location": "موقعیت پژوهشگاه روی نقشه",
+      "approximateLocation": "موقعیت تقریبی پژوهشگاه",
+      "phone": "شماره هماهنگی",
+      "telegram": "کانال تلگرام"
+    },
+    "team": {
+      "title": "تیم سازنده",
+      "description": "با افرادی که در طراحی و توسعه این پلتفرم همکاری کرده‌اند آشنا شوید.",
+      "footer": "ساخته شده با عشق",
+      "members": {
+        "alireza": {
+          "name": "علیرضا مرزبان",
+          "role": "Yugen Studio",
+          "description": "عضو تیم طراحی و توسعه وب‌سایت آکادمی بحر."
+        },
+        "mehrzad": {
+          "name": "مهرزاد نوائیان",
+          "role": "Yugen Studio",
+          "description": "عضو تیم طراحی و توسعه وب‌سایت آکادمی بحر."
+        }
+      }
+    }
   }
 }

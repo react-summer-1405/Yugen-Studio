@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -19,6 +20,7 @@ const MapClickHandler = ({ setPosition }) => {
 };
 
 const ProfileLocation = () => {
+  const { t } = useTranslation("student");
   const { data: user } = useUserDetails();
   // console.log(user?.latitude, user?.longitude);
   const userInitialPosition = [
@@ -47,7 +49,7 @@ const ProfileLocation = () => {
     mutationFn: updateUserLocation,
 
     onSuccess: () => {
-      toast.success("اطلاعات لوکیشن با موفقیت ثبت شد", {
+      toast.success(t("profile.map.saved"), {
         icon: toastIcon(MapPin),
       });
 
@@ -57,15 +59,18 @@ const ProfileLocation = () => {
     },
 
     onError: (error) => {
-      toast.error(error.response?.data?.message || "ثبت اطلاعات شکست خورد", {
-        icon: toastIcon(MapPinOff),
-      });
+      toast.error(
+        error.response?.data?.message || t("profile.socialLinks.saveError"),
+        {
+          icon: toastIcon(MapPinOff),
+        },
+      );
     },
   });
 
   const handleGetMyLocation = () => {
     if (!navigator.geolocation) {
-      toast.error("خطا در دریافت موقعیت مکانی", {
+      toast.error(t("profile.map.locationError"), {
         icon: toastIcon(MapPinOff),
       });
       return;
@@ -84,11 +89,11 @@ const ProfileLocation = () => {
       (error) => {
         setIsLocating(false);
         if (error.code === 1) {
-          toast.error("لطفاً دسترسی به موقعیت مکانی را فعال کنید", {
+          toast.error(t("profile.map.enablePermission"), {
             icon: toastIcon(MapPinOff),
           });
         } else {
-          toast.error("خطا در دریافت موقعیت مکانی", {
+          toast.error(t("profile.map.locationError"), {
             icon: toastIcon(MapPinOff),
           });
         }
@@ -105,7 +110,7 @@ const ProfileLocation = () => {
     <section className="w-full min-w-0 flex flex-col gap-3">
       <div className="flex items-center justify-between">
         <h2 className="bold text-(--main-blue)">
-          داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید
+          {t("profile.map.instruction")}
         </h2>
         <button
           type="button"
@@ -113,7 +118,7 @@ const ProfileLocation = () => {
           disabled={isLocating}
           className="rounded-xl bg-(--main-blue) px-4 py-2 text-sm text-white cursor-pointer disabled:opacity-50"
         >
-          {isLocating ? "در حال پیدا کردن..." : "لوکیشن من"}
+          {isLocating ? t("profile.map.locating") : t("profile.map.myLocation")}
         </button>
       </div>
 
@@ -157,7 +162,7 @@ const ProfileLocation = () => {
           disabled={!hasSelectedLocation}
           onClick={() => {
             if (!user?.birthDay) {
-              toast.error("لطفا بخش اطلاعات حساب کاربری را تکمیل کنید", {
+              toast.error(t("profile.socialLinks.completeAccount"), {
                 icon: toastIcon(UserX),
               });
               return;
@@ -170,7 +175,7 @@ const ProfileLocation = () => {
           }}
           className="rounded-xl bg-(--main-blue) px-5 py-3 text-sm text-(--white) cursor-pointer transition-all disabled:cursor-not-allowed disabled:opacity-50 hover:opacity-90 active:scale-[0.95]"
         >
-          ثبت موقعیت
+          {t("profile.map.saveLocation")}
         </button>
       </div>
     </section>

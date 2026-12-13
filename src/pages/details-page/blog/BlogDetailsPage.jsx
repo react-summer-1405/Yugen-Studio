@@ -32,8 +32,11 @@ import DetailsDescriptionSkeleton from "../components/details-skeleton/DetailsDe
 import CommentsSectionSkeleton from "../components/details-skeleton/CommentsSectionSkeleton";
 import { useUserDetails } from "@/hook/useUserDetails";
 import { Heart, HeartOff, Star } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const BlogsDetailsPage = () => {
+  const { t, i18n } = useTranslation(["blogs", "common", "student"]);
+  const locale = i18n.language === "fa" ? "fa-IR" : "en-US";
   const { BlogId } = useParams();
   const { data: user } = useUserDetails();
 
@@ -88,22 +91,41 @@ const BlogsDetailsPage = () => {
 
   const blogInfoTableDetails = [
     [
-      { label: "دسته‌بندی", text: blog?.newsCatregoryName, badge: "blue" },
       {
-        label: "منتشرکننده",
+        label: t("common:filters.category.label"),
+        text: blog?.newsCatregoryName,
+        badge: "blue",
+      },
+      {
+        label: t("details.publisher"),
         text:
           blog?.addUserFullName === "null null"
-            ? "کاربر آکادمی"
+            ? t("common:comments.academyUser")
             : blog?.addUserFullName,
       },
-      { label: "تاریخ انتشار", text: dateConversion(blog?.insertDate, "long") },
-      { label: "بازدیدکنندگان", text: `${blog?.currentView} نفر` },
+      {
+        label: t("details.publishDate"),
+        text: dateConversion(blog?.insertDate, "long", locale),
+      },
+      {
+        label: t("details.visitors"),
+        text: t("common:counts.peopleCount", {
+          count: blog?.currentView ?? 0,
+        }),
+      },
     ],
     [
-      { label: "تعداد لایک", text: `${blog?.currentLikeCount ?? 0} نفر` },
       {
-        label: "تعداد دیسلایک",
-        text: `${blog?.currentDissLikeCount ?? 0} نفر`,
+        label: t("common:details.likes"),
+        text: t("common:counts.peopleCount", {
+          count: blog?.currentLikeCount ?? 0,
+        }),
+      },
+      {
+        label: t("common:details.dislikes"),
+        text: t("common:counts.peopleCount", {
+          count: blog?.currentDissLikeCount ?? 0,
+        }),
       },
     ],
   ];
@@ -118,7 +140,7 @@ const BlogsDetailsPage = () => {
         </>
       ) : isError ? (
         <p className="py-20 text-center text-(--main-red)">
-          مشکلی در دریافت اطلاعات پیش آمده!
+          {t("common:refetch.errorMessage")}
         </p>
       ) : (
         <>

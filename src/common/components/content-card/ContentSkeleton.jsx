@@ -2,7 +2,7 @@ const ContentSkeleton = ({ variant = 'course' }) => {
   const articleWidth = (variant == "course")? "w-80 sm:w-85" : "w-95 sm:w-110 lg:w-115 xl:w-120";
 
   return (
-    <article dir="rtl" className={`${articleWidth} animate-pulse`}>
+    <article className={`${articleWidth} animate-pulse`}>
       <div className="w-full h-65 sm:h-77 rounded-4xl overflow-hidden bg-(--skeleton-bg) shadow-md" />
 
       <div className="mt-3">

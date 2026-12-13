@@ -12,15 +12,17 @@ import { sendForgotPassMessage } from "../../../../core/services/auth/auth.servi
 import { toast } from "@/components/ui/toast";
 import { MailCheck, MailX } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
-
-const validationSchema = Yup.object({
-  email: Yup.string()
-    .email("ایمیل وارد شده معتبر نیست")
-    .required("وارد کردن ایمیل الزامی است"),
-});
+import { useTranslation } from "react-i18next";
 
 const EnterEmail = () => {
+  const { t } = useTranslation(["auth", "common"]);
   const navigateTo = useNavigate();
+
+  const validationSchema = Yup.object({
+    email: Yup.string()
+      .email(t("validation.invalidEmail"))
+      .required(t("validation.emailRequired")),
+  });
 
   const { mutate, isPending } = useMutation({
     mutationFn: sendForgotPassMessage,
@@ -28,7 +30,7 @@ const EnterEmail = () => {
     onSuccess: (response, formData) => {
       localStorage.setItem("resetPasswordEmail", formData?.email);
       toast.success(
-        response?.data?.message || "صفحه تغییر رمزعبور برای شما ارسال شد",
+        response?.data?.message || t("forgotPassword.resetLinkSent"),
         {
           icon: toastIcon(MailCheck),
         },
@@ -36,7 +38,7 @@ const EnterEmail = () => {
     },
     onError: (error) => {
       toast.error(
-        error?.response?.data?.message ?? "خطایی رخ داد، لطفا دوباره تلاش کنید",
+        error?.response?.data?.message ?? t("common:errors.genericError"),
         {
           icon: toastIcon(MailX),
         },
@@ -45,14 +47,11 @@ const EnterEmail = () => {
   });
 
   return (
-    <section dir="rtl" className="w-full 2xl:w-3/4">
+    <section className="w-full 2xl:w-3/4">
       <div className="mb-12">
-        <AuthTitle text="فراموشی رمزعبور!" />
+        <AuthTitle text={t("forgotPassword.title")} />
         <AuthTitleDesc>
-          <p>
-            اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید تا لینک
-            صفحه تغییر رمزعبور برای شما ارسال شود
-          </p>
+          <p>{t("forgotPassword.description")}</p>
         </AuthTitleDesc>
       </div>
 
@@ -65,18 +64,18 @@ const EnterEmail = () => {
           <FormField
             name="email"
             type="email"
-            placeholder="ایمیل خود را وارد کنید"
-            label="ایمیل"
+            placeholder={t("fields.emailPlaceholder")}
+            label={t("fields.email")}
           />
           <FormSumbitBtn
             isPending={isPending}
-            buttonText="ارسال لینک"
-            loadingText="در حال ارسال..."
+            buttonText={t("forgotPassword.sendLink")}
+            loadingText={t("forgotPassword.sending")}
           />
         </Form>
       </Formik>
       <AuthBackBtn
-        text="بازگشت"
+        text={t("common:buttons.back")}
         icon={ArrowLeft}
         onClick={() => navigateTo("/auth/login")}
       />

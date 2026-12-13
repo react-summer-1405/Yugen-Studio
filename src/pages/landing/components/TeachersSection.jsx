@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import Container from "../../../components/Container";
 import BgLine from "../svg/teachersSectionBorderLine.svg?react";
@@ -14,32 +13,35 @@ import { useTranslation } from "react-i18next";
 
 const teachersList = [
   {
-    name: "محمدحسین بحرالعلومی",
+    name: "teachers.teacherOne",
     img: teacherImgOne,
     rate: { number: "4.8", Icon: RateOne },
     addClass: "lg:order-2 lg:-mt-30",
   },
   {
-    name: "محسن اسفندیاری",
+    name: "teachers.teacherTwo",
     img: teacherImgThree,
     rate: { number: "4.2", Icon: RateTwo },
     addClass: "lg:order-3 lg:mt-30",
   },
   {
-    name: "محمدحسین خلیل‌پور",
+    name: "teachers.teacherThree",
     img: teacherImgTwo,
     rate: { number: "4.1", Icon: RateThree },
     addClass: "lg:order-1 lg:mt-20",
   },
 ];
-
 const TeachersRated = ({ img, rate, name, addClass, Icon }) => {
   return (
     <div
-      className={`w-50 h-50 flex flex-col items-center justify-center gap-2 text-white ${addClass}`}
+      className={`text-center w-50 h-50 flex flex-col items-center justify-center gap-2 text-white ${addClass}`}
     >
-      <div className="size-25 rounded-full overflow-hidden">
-        <img src={img} alt={name} className="w-full h-full object-cover" />
+      <div className="size-25 rounded-full overflow-hidden group">
+        <img
+          src={img}
+          alt={name}
+          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-110"
+        />
       </div>
       <div className="bold text-xl flex flex-row-reverse items-center">
         <Icon />
@@ -84,7 +86,7 @@ const TeachersSection = () => {
             {teachersList.map(({ name, img, rate, addClass }, index) => (
               <TeachersRated
                 key={index}
-                name={name}
+                name={t(name)}
                 img={img}
                 rate={rate.number}
                 addClass={addClass}

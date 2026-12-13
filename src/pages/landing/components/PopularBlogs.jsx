@@ -7,6 +7,7 @@ import BlogCard from "../../../common/components/content-card/cards/BlogCard";
 import { getNewsWithPagination } from "../../../core/services/blogs/blogs.service";
 import RefetchButton from "../../../common/components/RefetchButton";
 import { useTranslation } from "react-i18next";
+import { landingReveal } from "@/utils/scrollReveal";
 
 const PopularBlogs = () => {
   const { t } = useTranslation("landing");
@@ -27,7 +28,7 @@ const PopularBlogs = () => {
   const news = blogs?.news ?? [];
 
   return (
-    <Container as="section" addClass="mt-30">
+    <Container as="section" addClass="mt-30" reveal={landingReveal}>
       <SectionsTitle text={t("popularBlogs.sectionTitle")} />
       <div className="flex gap-8 flex-wrap xl:flex-nowrap justify-center xl:justify-between min-h-50">
         {isLoading &&

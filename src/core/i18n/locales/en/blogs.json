@@ -5,8 +5,18 @@
     "descriptionLineTwo": "about the technologies you're studying",
     "emptyMessage": "No data found!"
   },
-
   "filters": {
     "searchPlaceholder": "Search for a blog..."
+  },
+  "card": {
+    "authorLabel": "Author:",
+    "publishedLabel": "Published:",
+    "viewsLabel": "Views:"
+  },
+  "details": {
+    "publisher": "Publisher",
+    "publishDate": "Publish Date",
+    "visitors": "Visitors",
+    "descriptionTitle": "Blog Description"
   }
 }

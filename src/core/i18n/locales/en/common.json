@@ -8,16 +8,24 @@
     "panel": "Profile",
     "login": "Login/Register"
   },
-
   "refetch": {
     "errorMessage": "Something went wrong while fetching data!",
     "retryButton": "Try Again"
   },
-
   "buttons": {
-    "viewMore": "View More"
+    "viewMore": "View More",
+    "viewLess": "View Less",
+    "cancel": "Cancel",
+    "back": "Back",
+    "confirm": "Confirm",
+    "adding": "Adding...",
+    "processing": "Processing...",
+    "removeFavorite": "Remove from Favorites",
+    "addFavorite": "Add to Favorites",
+    "applyChanges": "Apply Changes",
+    "dismiss": "Dismiss",
+    "close": "Close"
   },
-
   "footer": {
     "home": "Home",
     "courses": "Courses",
@@ -27,43 +35,35 @@
     "contact": "Contact Us",
     "services": "Our Services"
   },
-
   "listing": {
     "filter": "Filter",
     "clear": "Clear Filters",
     "sort": "Sort By"
   },
-
   "filters": {
     "select": {
       "none": "None"
     },
-    
     "search": {
       "label": "Search"
     },
-
     "level": {
       "label": "Course Level",
       "placeholder": "Select a course level"
     },
-
     "category": {
       "label": "Category",
       "placeholder": "Select a category"
     },
-
     "teacher": {
       "label": "Instructors",
       "placeholder": "Select an instructor"
     },
-
     "price": {
       "label": "Price",
       "from": "From",
       "to": "To"
     },
-
     "calendar": {
       "label": "Start - End Date",
       "selectRange": "Select Date Range",
@@ -73,9 +73,307 @@
       "clear": "Clear"
     }
   },
-
   "sort": {
     "newest": "Newest",
     "mostPopular": "Most Popular"
+  },
+  "birthDate": {
+    "dayNumber": "Day must be a number",
+    "dayRequired": "Enter the day",
+    "integerRequired": "Enter a whole number",
+    "dayMin": "Day cannot be less than 1",
+    "dayMax": "Day cannot be greater than 31",
+    "monthNumber": "Month must be a number",
+    "monthRequired": "Enter the month",
+    "monthMin": "Month cannot be less than 1",
+    "monthMax": "Month cannot be greater than 12",
+    "yearNumber": "Year must be a number",
+    "yearRequired": "Enter the year",
+    "yearMin": "Year cannot be less than 1300",
+    "yearMax": "Year cannot be greater than 1405",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year",
+    "selectBirthDate": "Select your date of birth",
+    "confirmDate": "Confirm Date",
+    "persianCalendar": "Persian calendar"
+  },
+  "brand": {
+    "academyName": "Bahr Programming Academy",
+    "pageTitle": "Bahr Academy"
+  },
+  "payment": {
+    "paymentStartError": "Failed to start the payment process",
+    "pay": "Pay"
+  },
+  "share": {
+    "linkCopied": "Page link copied",
+    "copyError": "Failed to copy the page link",
+    "sharePage": "Share Page",
+    "scanCode": "Scan the code below to view this page.",
+    "shareCode": "Page sharing QR code",
+    "copyPageLink": "Copy Page Link",
+    "copied": "Link copied!",
+    "copyLink": "Copy Page Link"
+  },
+  "ai": {
+    "streamdown": {
+      "openLink": "Open Link",
+      "externalLinkWarning": "You are leaving the Bahr Academy website.",
+      "copyLink": "Copy Link",
+      "copied": "Copied",
+      "close": "Close",
+      "copy": "Copy",
+      "download": "Download",
+      "openExternalLink": "Open Link"
+    },
+    "chat": {
+      "responseError": "Failed to receive a response",
+      "assistantName": "Bahr Academy AI Assistant",
+      "receivingResponse": "Receiving response",
+      "welcome": "How can I help you?",
+      "subtitle": "Your companion on your programming journey",
+      "placeholder": "Ask me anything...",
+      "open": "Open Assistant",
+      "close": "Close Assistant"
+    },
+    "summary": {
+      "button": "Summarize with AI",
+      "title": "AI Summary",
+      "loading": "Summarizing...",
+      "error": "Failed to generate a summary",
+      "disclaimer": "AI-generated summary",
+      "close": "Close Summary",
+      "empty": "No text to summarize",
+      "noResponse": "No summary received"
+    },
+    "models": {
+      "auto": "Auto",
+      "autoDescription": "Automatic free model selection",
+      "fastEveryday": "Fast everyday responses",
+      "advancedCoding": "Advanced reasoning and coding",
+      "general": "General questions and conversations",
+      "coding": "Coding and reasoning",
+      "fastCoding": "Fast responses and coding",
+      "balanced": "Balanced speed and reasoning",
+      "complexCoding": "Advanced reasoning and complex coding",
+      "search": "Search models",
+      "title": "Models",
+      "empty": "No models match",
+      "speed": "Speed",
+      "intelligence": "Intelligence",
+      "selected": "Model: {{name}}",
+      "meter": "{{value}} of {{max}}"
+    },
+    "status": {
+      "thinking": "Thinking",
+      "researching": "Researching",
+      "analyzing": "Analyzing",
+      "writing": "Writing",
+      "done": "Done",
+      "error": "Failed",
+      "workedFor": "Worked for {{elapsed}}",
+      "failedAfter": "Failed after {{elapsed}}",
+      "seconds": "{{seconds}}s",
+      "minutesSeconds": "{{minutes}}m {{seconds}}s"
+    },
+    "prompt": {
+      "quick": "Quick",
+      "think": "Think",
+      "deep": "Think deeply",
+      "placeholder": "Ask anything",
+      "stop": "Stop",
+      "send": "Send, hold to think harder"
+    },
+    "streaming": {
+      "copyCode": "Copy code",
+      "goodResponse": "Good response",
+      "badResponse": "Bad response"
+    }
+  },
+  "comments": {
+    "you": "You",
+    "commentError": "Failed to post your comment",
+    "replyError": "Failed to post your reply",
+    "sectionTitle": "Student and instructor reviews",
+    "fetchError": "Failed to load comments – try again",
+    "yourComment": "Your Comment",
+    "clickToComment": "Click to leave a comment",
+    "userImage": "User photo",
+    "academyUser": "Academy User",
+    "firstComment": "Be the first to share your thoughts about this course.",
+    "empty": "No comments yet!",
+    "yourComments": "Your Comments",
+    "replyingTo": "Replying to:",
+    "cancelReply": "Cancel Reply",
+    "cancelComment": "Cancel Comment",
+    "titleRequired": "Comment title is required",
+    "titleMax": "Title cannot exceed 100 characters",
+    "textRequired": "Comment text is required",
+    "textMin": "Comment must be at least 3 characters long",
+    "textMax": "Comment cannot exceed 500 characters",
+    "missingCommentId": "Comment ID is missing",
+    "submitted": "Your {{type}} has been submitted and will appear after approval.",
+    "reply": "Reply",
+    "comment": "Comment",
+    "titlePlaceholder": "Enter your comment title",
+    "textPlaceholder": "Enter your comment",
+    "viewCourse": "View Course",
+    "viewBlog": "View Blog",
+    "replyAction": "Reply",
+    "retry": "Try Again",
+    "hideReplies": "Hide Replies",
+    "viewReplies": "View Replies ({{count}})",
+    "submitting": "Posting comment...",
+    "pendingApproval": "Your comment has been submitted and is awaiting approval.",
+    "firstBlogComment": "Be the first to share your thoughts about this blog.",
+    "submittedComment": "Your comment has been submitted and will appear after approval.",
+    "submittedReply": "Your reply has been submitted and will appear after approval."
+  },
+  "cards": {
+    "defaultTitle": "Default Name",
+    "imageAlt": "Card photo"
+  },
+  "currency": {
+    "toman": "Toman"
+  },
+  "notifications": {
+    "allRead": "All notifications marked as read",
+    "markReadError": "Failed to mark notifications as read",
+    "title": "Notifications",
+    "new": "{{count}} new",
+    "subtitle": "Stay up to date with your latest account activity.",
+    "markAllRead": "Mark All as Read",
+    "allCount": "All ({{count}})",
+    "unreadCount": "Unread ({{count}})",
+    "fetchError": "Failed to load notifications",
+    "empty": "No notifications",
+    "notification": "{{count}} notifications",
+    "newestFirst": "Newest first",
+    "viewError": "Failed to mark notification as read",
+    "read": "Read",
+    "unread": "Unread",
+    "accessibility": "Notifications, {{count}} unread",
+    "notification_one": "{{count}} notification",
+    "notification_other": "{{count}} notifications"
+  },
+  "connection": {
+    "offline": "Internet connection lost",
+    "offlineDescription": "Please check your internet connection.",
+    "online": "Internet connection restored",
+    "onlineDescription": "Your network connection is available again."
+  },
+  "errors": {
+    "genericError": "Something went wrong. Please try again.",
+    "error": "Something went wrong"
+  },
+  "counts": {
+    "peopleCount": "{{count}} people",
+    "percent": "%",
+    "peopleCount_one": "{{count}} person",
+    "peopleCount_other": "{{count}} people"
+  },
+  "details": {
+    "likes": "Likes",
+    "dislikes": "Dislikes"
+  },
+  "rating": {
+    "yourRating": "Your Rating",
+    "rate": "Rate this",
+    "commentsCount": "{{count}} comments",
+    "commentsCount_one": "( {{count}} ) review",
+    "commentsCount_other": "( {{count}} ) reviews"
+  },
+  "teachers": {
+    "details": {
+      "profile": "Instructor Profile",
+      "role": "Bahr Academy Instructor",
+      "description": "Explore this instructor's courses and choose what to learn next.",
+      "availableCount": "({{count}} courses available)",
+      "availableCount_one": "({{count}} course available)",
+      "availableCount_other": "({{count}} courses available)"
+    },
+    "courses": {
+      "title": "Courses by This Instructor",
+      "searchPlaceholder": "Search this instructor's courses...",
+      "showing": "Showing",
+      "course": "course",
+      "courses": "Courses",
+      "empty": "No courses found with this title.",
+      "showingCount": "Showing {{count}} courses",
+      "showingCount_one": "Showing {{count}} course",
+      "showingCount_other": "Showing {{count}} courses"
+    },
+    "page": {
+      "title": "Meet Our Instructors",
+      "description": "Take a big step toward learning and building your future with our experienced team.",
+      "search": "Search instructors...",
+      "empty": "No instructors to display.",
+      "viewProfile": "View Profile"
+    }
+  },
+  "notFound": {
+    "errorCode": "404 Error",
+    "titleStart": "Looks like we've wandered off the",
+    "titleHighlight": "learning",
+    "titleEnd": "path!",
+    "description": "The page you're looking for could not be found.",
+    "chooseDestination": "Choose where you'd like to go.",
+    "backHome": "Back to Home",
+    "viewCourses": "View Courses",
+    "goBack": "Go Back"
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}}",
+    "currentPage": "Current page, {{page}}"
+  },
+  "emoji": {
+    "search": "Search emoji",
+    "open": "Choose Emoji"
+  },
+  "cookies": {
+    "title": "Cookie Preferences",
+    "description": "We use cookies to keep you signed in, save your preferences, and improve your experience on our website. You can choose whether to allow optional cookies.",
+    "essential": "Essential Only",
+    "acceptAll": "Accept All"
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "Get to know Bahr Academy and the team behind it.",
+    "notAvailable": "Coming soon",
+    "tabs": {
+      "academy": "Bahr Academy",
+      "team": "Our Team"
+    },
+    "academy": {
+      "title": "Bahr Academy",
+      "description": "Bahr Academy provides programming and UI/UX design education through project-based learning, teamwork, and practical experience, preparing students for professional careers.",
+      "address": "Academy Address",
+      "addressValue": "2nd Floor, Sepehregan Building, next to Roozbehan, Khazar Square, Darya Road, Sari, Mazandaran, Iran",
+      "contact": "Contact the Academy",
+      "location": "Academy Location",
+      "approximateLocation": "Approximate academy location",
+      "phone": "Contact Number",
+      "telegram": "Telegram Channel"
+    },
+    "team": {
+      "title": "The Team Behind It",
+      "description": "Meet the people behind the design and development of this platform.",
+      "footer": "Built with love",
+      "members": {
+        "alireza": {
+          "name": "Alireza Marzban",
+          "role": "Yugen Studior",
+          "description": "Member of the Bahr Academy website design and development team."
+        },
+        "mehrzad": {
+          "name": "Mehrzad Navaeyan",
+          "role": "Yugen Studior",
+          "description": "Member of the Bahr Academy website design and development team."
+        }
+      }
+    }
   }
 }

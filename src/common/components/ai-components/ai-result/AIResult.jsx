@@ -5,7 +5,7 @@ import AiStatus from "@/components/ui/ai-status";
 import { Streamdown } from "streamdown";
 import { code } from "@streamdown/code";
 import { useTranslation } from "react-i18next";
-import RefetchButton from "../RefetchButton";
+import RefetchButton from "../../RefetchButton";
 
 const AIResult = ({
   title,

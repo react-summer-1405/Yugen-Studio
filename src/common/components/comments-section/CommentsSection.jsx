@@ -7,9 +7,10 @@ import NoCommentsFoundCard from "./components/NoCommentsFoundCard";
 import CommentsModal from "./components/comments-modal/CommentsModal";
 import { CommentsContext } from "./context/CommentsContext";
 import CommentCardSkeleton from "./components/CommentCardSkeleton";
-import { MessageSquare, MessageSquareOff } from "lucide-react";
+import { MessageSquareOff } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
-import AIReviewSummary from "../ai-result/components/AIReviewSummary";
+import { useTranslation } from "react-i18next";
+import AIReviewSummary from "../ai-components/ai-result/components/AIReviewSummary";
 
 const CommentsSection = ({
   isCourse,
@@ -24,8 +25,8 @@ const CommentsSection = ({
   removeCommentLikeFn,
   getRemoveLikeId,
   addCommentDislikeFn,
-  // removeCommentDislikeFn, DOESNT EXIST
 }) => {
+  const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isNewCommentFormOpen, setIsNewCommentFormOpen] = useState(false);
   const [optimisticComments, setOptimisticComments] = useState([]);
@@ -49,13 +50,13 @@ const CommentsSection = ({
       mutationFn: addCommentFn,
       onMutate: ({ title, describe }) => {
         const id = crypto.randomUUID();
+
         setOptimisticComments((prev) => [
           {
             id,
             title,
             describe,
             status: "pending",
-            author: "شما",
             insertDate: new Date().toISOString(),
           },
           ...prev,
@@ -63,7 +64,6 @@ const CommentsSection = ({
 
         return { id };
       },
-
       onSuccess: (_, __, { id }) => {
         setOptimisticComments((prev) =>
           prev.map((comment) =>
@@ -75,9 +75,13 @@ const CommentsSection = ({
         setOptimisticComments((prev) =>
           prev.filter((comment) => comment.id !== context?.id),
         );
-        toast.error(error?.response?.data?.message || "خطا در ثبت کامنت", {
-          icon: toastIcon(MessageSquareOff),
-        });
+
+        toast.error(
+          error?.response?.data?.message || t("comments.commentError"),
+          {
+            icon: toastIcon(MessageSquareOff),
+          },
+        );
       },
     });
 
@@ -87,14 +91,18 @@ const CommentsSection = ({
   } = useMutation({
     mutationFn: addCommentReplyFn,
     onError: (error) => {
-      toast.error(error?.response?.data?.message || "خطا در ثبت پاسخ", {
+      toast.error(error?.response?.data?.message || t("comments.replyError"), {
         icon: toastIcon(MessageSquareOff),
       });
     },
   });
 
   return (
-    <section dir="rtl" className="flex flex-col gap-6 mt-10">
+    <section className="flex flex-col gap-6 mt-10">
+      <h2 className="text-lg font-bold text-(--text-secondary)">
+        {t("comments.sectionTitle")}
+      </h2>
+
       <AIReviewSummary comments={comments} contentId={contentId} />
 
       <CommentsContext.Provider
@@ -117,12 +125,12 @@ const CommentsSection = ({
           removeCommentLikeFn,
           getRemoveLikeId,
           addCommentDislikeFn,
-          // removeCommentDislikeFn, DOESNT EXIST
           optimisticComments,
         }}
       >
         <div className="flex flex-col lg:flex-row gap-4">
           <AddCommentBtn />
+
           <div className="flex flex-col md:flex-row items-center gap-5">
             {isCommentsPending ? (
               [...Array(4)].map((_, index) => (
@@ -137,7 +145,7 @@ const CommentsSection = ({
                 onClick={() => refetch()}
                 className="self-center text-xl rounded-full border border-(--main-red) px-4 py-2 text-(--main-red) transition-colors hover:bg-(--main-red)/10 cursor-pointer"
               >
-                خطا در دریافت نظرات - تلاش مجدد
+                {t("comments.fetchError")}
               </button>
             ) : comments.length > 0 ? (
               comments
@@ -150,7 +158,13 @@ const CommentsSection = ({
                   />
                 ))
             ) : (
-              <NoCommentsFoundCard />
+              <NoCommentsFoundCard
+                description={t(
+                  isCourse
+                    ? "comments.firstComment"
+                    : "comments.firstBlogComment",
+                )}
+              />
             )}
           </div>
         </div>

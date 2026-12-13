@@ -16,8 +16,7 @@ import enStudent from "./locales/en/student.json";
 
 i18n.on("languageChanged", (language) => {
   document.documentElement.lang = language;
-
-  document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+  document.documentElement.dir = i18n.dir(language);
 });
 
 i18n

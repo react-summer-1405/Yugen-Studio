@@ -1,12 +1,14 @@
 import { DropdownMenu } from "radix-ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const LoginDropdown = ({ handleLogin, LoginIcon, isPending }) => {
+  const { t, i18n } = useTranslation("student");
   const [open, setOpen] = useState(false);
 
   return (
     <DropdownMenu.Root
-      dir="rtl"
+      dir={i18n.dir()}
       open={open}
       onOpenChange={(value) => !isPending && setOpen(value)}
     >
@@ -26,7 +28,7 @@ const LoginDropdown = ({ handleLogin, LoginIcon, isPending }) => {
           className="search-box z-110 w-60 rounded-2xl bg-(--page-bg) border border-(--student-border) p-3 shadow-xl outline-none"
         >
           <DropdownMenu.Label className="bold text-sm text-(--text-primary) mb-3">
-            آیا از ورود به این حساب مطمئن هستید؟
+            {t("accounts.loginConfirm")}
           </DropdownMenu.Label>
           <div className="flex items-center gap-2">
             <DropdownMenu.Item
@@ -37,10 +39,10 @@ const LoginDropdown = ({ handleLogin, LoginIcon, isPending }) => {
               }}
               className="text-center rounded-full bg-(--main-blue) text-(--white) text-xs bold px-6 py-2.5 cursor-pointer outline-none transition hover:opacity-80"
             >
-              {isPending ? "در حال ورود..." : "ورود به حساب"}
+              {isPending ? t("accounts.loggingIn") : t("accounts.login")}
             </DropdownMenu.Item>
             <DropdownMenu.Item className="text-center rounded-full bg-(--filter-inputs) text-(--text-primary) text-xs bold px-6 py-3 cursor-pointer outline-none transition hover:opacity-80">
-              انصراف
+              {t("buttons.cancel", { ns: "common" })}
             </DropdownMenu.Item>
           </div>
         </DropdownMenu.Content>
@@ -48,4 +50,5 @@ const LoginDropdown = ({ handleLogin, LoginIcon, isPending }) => {
     </DropdownMenu.Root>
   );
 };
+
 export default LoginDropdown;

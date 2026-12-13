@@ -1,12 +1,19 @@
+import { useTranslation } from "react-i18next";
 import CommentUserDetails from "./CommentUserDetails";
 import LoaderSpinner from "@/common/svg/loadingSpinner.svg?react";
 
 const OptimisticCommentItem = ({ comment }) => {
+  const { t } = useTranslation();
   const isPending = comment.status === "pending";
 
   return (
     <article className="first-of-type:mt-5 not-last-of-type:border-b border-(--student-border) pb-6">
-      <CommentUserDetails userInfo={comment} />
+      <CommentUserDetails
+        userInfo={{
+          ...comment,
+          author: t("comments.you"),
+        }}
+      />
 
       <h3 className="mt-4 text-lg font-bold text-(--text-primary)">
         {comment.title}
@@ -18,11 +25,11 @@ const OptimisticCommentItem = ({ comment }) => {
         {isPending ? (
           <>
             <LoaderSpinner className="size-4 text-(--main-blue)" />
-            <span>در حال ثبت نظر...</span>
+            <span>{t("comments.submitting")}</span>
           </>
         ) : (
           <span className="text-(--main-blue)">
-            نظر شما ثبت شد و در انتظار تایید است.
+            {t("comments.pendingApproval")}
           </span>
         )}
       </div>

@@ -1,14 +1,17 @@
+import { useTranslation } from "react-i18next";
 import AuthSection from "../components/AuthSection";
 import AuthStepContent from "../components/AuthStepContent";
 import EnterUserInfo from "./StepOneEnterUserInfo/EnterUserInfo";
 import VerifyOtp from "./StepTwoVerifyOtp/VerifyOtp";
 
 const LoginSection = () => {
+  const { t } = useTranslation("auth");
+
   const loginSteps = [
-    { title: "واردکردن شماره همراه" },
+    { title: t("forgotPassword.steps.enterEmail") },
     {
-      title: "تایید کد ارسال شده دو مرحله‌ای",
-      titleDesc: "( درصورت فعال بودن دو مرحله‌ای )",
+      title: t("login.steps.verifyTwoFactor"),
+      titleDesc: t("login.steps.twoFactorHint"),
     },
   ];
 

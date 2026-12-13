@@ -1,4 +1,3 @@
-import React from "react";
 import Container from "../../../components/Container";
 import ServicesCard from "./ServicesCard";
 import Credential from "../svg/Credential.svg?react";
@@ -7,6 +6,7 @@ import Messageuser from "../svg/Messageuser.svg?react";
 import Joblink from "../svg/Joblink.svg?react";
 import SectionsTitle from "./SectionsTitle";
 import { useTranslation } from "react-i18next";
+import { landingReveal } from "@/utils/scrollReveal";
 
 const ServicesSection = () => {
   const { t } = useTranslation("landing");
@@ -35,7 +35,12 @@ const ServicesSection = () => {
   ];
 
   return (
-    <Container as="section" addClass="mt-30">
+    <Container
+      as="section"
+      addClass="md:w-[85%]! lg:w-[98%]! mt-20"
+      maxWidth="max-w-[1700px]"
+      reveal={landingReveal}
+    >
       <SectionsTitle
         text={t("services.sectionTitle")}
         addClass="w-full sm:w-97"
@@ -43,7 +48,7 @@ const ServicesSection = () => {
 
       <div className="flex flex-wrap gap-5 justify-between">
         {services.map((service, index) => (
-          <ServicesCard key={index} {...service} />
+          <ServicesCard key={index} index={index} {...service} />
         ))}
       </div>
     </Container>

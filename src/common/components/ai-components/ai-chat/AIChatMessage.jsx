@@ -4,23 +4,22 @@ import { Streamdown } from "streamdown";
 import "streamdown/styles.css";
 import { useEffect, useState } from "react";
 import { code } from "@streamdown/code";
+import { useTranslation } from "react-i18next";
 
 const AIChatMessage = ({ message }) => {
+  const { t } = useTranslation("common");
   const isMine = message.role === "user";
 
   const [visibleText, setVisibleText] = useState("");
 
   useEffect(() => {
     if (isMine) return;
-
     const words = message.content.split(" ");
     let index = 0;
 
     const interval = setInterval(() => {
       index++;
-
       setVisibleText(words.slice(0, index).join(" "));
-
       if (index >= words.length) {
         clearInterval(interval);
       }
@@ -30,7 +29,7 @@ const AIChatMessage = ({ message }) => {
   }, [message.content, isMine]);
 
   return (
-    <div className={"flex gap-2 items-start"}>
+    <div className={"flex gap-2 items-start ltr:justify-end"}>
       {!isMine && (
         <div className="size-8 shrink-0 rounded-full bg-(--main-blue)/10 flex items-center justify-center">
           <Sparkles size={17} className="text-(--main-blue)" />
@@ -48,20 +47,19 @@ const AIChatMessage = ({ message }) => {
           message.content
         ) : (
           <Streamdown
-            dir="rtl"
+            dir="auto"
             animated
             isAnimating={visibleText !== message.content}
             plugins={{ code: code }}
             translations={{
-              openExternalLink: "باز کردن لینک",
-              externalLinkWarning:
-                "شما در حال خروج از وب‌سایت آکادمی بحر هستید.",
-              openLink: "باز کردن لینک",
-              copyLink: "کپی لینک",
-              copied: "کپی شد",
-              close: "بستن",
-              copy: "کپی",
-              download: "دانلود",
+              openExternalLink: t("ai.streamdown.openExternalLink"),
+              externalLinkWarning: t("ai.streamdown.externalLinkWarning"),
+              openLink: t("ai.streamdown.openLink"),
+              copyLink: t("ai.streamdown.copyLink"),
+              copied: t("ai.streamdown.copied"),
+              close: t("ai.streamdown.close"),
+              copy: t("ai.streamdown.copy"),
+              download: t("ai.streamdown.download"),
             }}
           >
             {visibleText}

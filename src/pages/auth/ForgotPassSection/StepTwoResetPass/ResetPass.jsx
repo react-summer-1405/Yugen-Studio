@@ -12,15 +12,18 @@ import { useContext } from "react";
 import { ForgotPassContext } from "../context/ForgotPassContext";
 import { KeyRound, ShieldAlert } from "lucide-react";
 import { toastIcon } from "@/utils/toastIcon";
-
-const validationSchema = Yup.object({
-  password: Yup.string().required("وارد کردن رمز عبور الزامی است"),
-  confirmPassword: Yup.string()
-    .oneOf([Yup.ref("password")], "رمز عبور و تکرار آن یکسان نیستند")
-    .required("تکرار رمز عبور الزامی است"),
-});
+import { useTranslation } from "react-i18next";
 
 const ResetPass = () => {
+  const { t } = useTranslation(["auth", "common"]);
+
+  const validationSchema = Yup.object({
+    password: Yup.string().required(t("validation.passwordRequired")),
+    confirmPassword: Yup.string()
+      .oneOf([Yup.ref("password")], t("validation.passwordsMismatch"))
+      .required(t("validation.confirmPasswordRequired")),
+  });
+
   const navigateTo = useNavigate();
   const { VerifyId } = useParams();
   const { userData } = useContext(ForgotPassContext);
@@ -33,27 +36,26 @@ const ResetPass = () => {
           icon: toastIcon(KeyRound),
         });
         navigateTo("/auth/login");
-        localStorage.removeItem("resetPasswordEmail");
       } else {
-        toast.error(response?.data?.message, {
+        toast.error(response?.data?.message ?? t("common:errors.error"), {
           icon: toastIcon(ShieldAlert),
         });
       }
     },
 
     onError: (error) => {
-      toast.error(error.response?.data?.message ?? "خطایی رخ داد", {
+      toast.error(error.response?.data?.message ?? t("common:errors.error"), {
         icon: toastIcon(ShieldAlert),
       });
     },
   });
 
   return (
-    <section dir="rtl" className="w-full 2xl:w-3/4">
+    <section className="w-full 2xl:w-3/4">
       <div className="mb-12">
-        <AuthTitle text="رمزعبور جدید!" />
+        <AuthTitle text={t("resetPassword.title")} />
         <AuthTitleDesc>
-          <p>رمزعبور جدید خود را وارد کنید</p>
+          <p>{t("resetPassword.description")}</p>
         </AuthTitleDesc>
       </div>
 
@@ -70,19 +72,19 @@ const ResetPass = () => {
       >
         <Form className="flex flex-col gap-4">
           <PasswordFormField
-            placeholder="رمزعبور خود را وارد کنید"
-            label="رمزعبور جدید"
+            placeholder={t("fields.passwordPlaceholder")}
+            label={t("resetPassword.newPassword")}
             name="password"
           />
           <PasswordFormField
-            placeholder="تکرار رمزعبور خود را وارد کنید"
-            label="تکرار رمزعبور جدید"
+            placeholder={t("resetPassword.confirmPasswordPlaceholder")}
+            label={t("resetPassword.confirmNewPassword")}
             name="confirmPassword"
           />
           <FormSumbitBtn
             isPending={isPending}
-            buttonText="تایید رمزعبور"
-            loadingText="در حال تایید..."
+            buttonText={t("resetPassword.confirmPassword")}
+            loadingText={t("resetPassword.confirming")}
           />
         </Form>
       </Formik>

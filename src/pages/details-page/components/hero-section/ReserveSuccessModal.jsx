@@ -3,10 +3,12 @@ import { Drawer } from "vaul";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import ReserveCard from "./reserve-modal/ReserveCard";
+import { useTranslation } from "react-i18next";
 
 const mobileSnapPoints = [0.5, 1];
 
 const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
+  const { t } = useTranslation(["courses", "student"]);
   const isDesktop = window.matchMedia("(min-width: 640px)").matches;
   const Modal = isDesktop ? Dialog : Drawer;
 
@@ -41,8 +43,11 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
               </div>
             )}
 
-            <Modal.Title className="text-center text-xl bold text-(--main-blue)">
-              دوره به لیست رزرو های شما اضافه شد!
+            <Modal.Title
+              dir="auto"
+              className="text-center text-xl bold text-(--main-blue)"
+            >
+              {t("reservation.success")}
             </Modal.Title>
 
             <div className="flex items-center justify-between">
@@ -52,7 +57,9 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
                     <div className="h-15 w-1 translate-y-px rounded-t-full bg-(--main-blue)" />
                     <div className="size-6 rounded-full border-[6px] border-(--main-blue) bg-(--page-bg)" />
                   </div>
-                  <h3 className="text-lg bold">رزرو من</h3>
+                  <h3 className="text-lg bold">
+                    {t("student:dashboard.reservations.title")}
+                  </h3>
                 </div>
 
                 <div className="flex items-end gap-2">
@@ -60,14 +67,22 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
                     <div className="h-15 border-r-4 border-dashed border-(--gray-400)" />
                     <div className="size-6 rounded-full border-[6px] border-(--gray-400) bg-(--page-bg)" />
                   </div>
-                  <h3 className="text-lg bold">دوره من</h3>
+                  <h3 className="text-lg bold">
+                    {t("student:dashboard.courses.title")}
+                  </h3>
                 </div>
               </div>
 
-              <Modal.Description className="mb-5 w-60 self-end pt-2 pb-4 text-justify leading-7 text-(--text-secondary)">
-                بعد از تایید ادمین، دوره مورد نظر به لیست
-                <strong className="text-(--text-primary)"> دوره من </strong>
-                شما اضافه خواهد شد
+              <Modal.Description
+                dir="auto"
+                className="mb-5 w-60 self-end pt-2 pb-4 text-justify leading-7 text-(--text-secondary)"
+              >
+                {t("reservation.approvalMessageStart")}
+                <strong className="font-bold text-(--text-primary)">
+                  {t("student:dashboard.courses.title")}
+                </strong>
+
+                {t("reservation.approvalMessageEnd")}
               </Modal.Description>
             </div>
             {!isDesktop && snap === 1 && (
@@ -80,7 +95,7 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
                 onClick={() => setIsOpen(false)}
                 className="flex-3 rounded-full bg-(--main-blue) py-3 text-center text-xl bold text-white transition-all duration-200 hover:opacity-90 active:scale-95 cursor-pointer"
               >
-                رزرو من
+                {t("student:dashboard.reservations.title")}
               </Link>
 
               <Modal.Close asChild>
@@ -88,7 +103,7 @@ const ReserveSuccessModal = ({ isOpen, setIsOpen, reserveInfo }) => {
                   type="button"
                   className="flex-2 rounded-full bg-(--gray-400) py-3 text-xl bold text-(--text-primary) transition-all duration-200 hover:opacity-80 active:scale-95 cursor-pointer"
                 >
-                  باشه
+                  {t("reservation.okay")}
                 </button>
               </Modal.Close>
             </div>

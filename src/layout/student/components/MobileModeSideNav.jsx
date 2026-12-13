@@ -18,9 +18,9 @@ const MobileModeSideNav = () => {
         </Dialog.Trigger>
 
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60 reserve-overlay" />
 
-          <Dialog.Content className="fixed top-0 right-0 z-50 h-dvh w-[85%] max-w-80 overflow-y-auto bg-(--student-shell-bg) text-(--white) shadow-2xl outline-none student-scroll">
+          <Dialog.Content className="fixed top-0 right-0 z-50 h-dvh w-[85%] max-w-80 overflow-y-auto bg-(--student-shell-bg) text-(--white) shadow-2xl outline-none student-scroll student-mobile-sidebar">
             <Dialog.Close asChild>
               <ActionBtn
                 addClass={"cursor-pointer text-center absolute left-0 top-4"}

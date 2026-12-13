@@ -19,7 +19,6 @@ const DetailsHero = ({
 }) => {
   return (
     <section
-      dir="rtl"
       className="flex flex-col-reverse md:flex-col lg:flex-row gap-6"
     >
       {image}

@@ -6,10 +6,12 @@ import OpenCommentsModalBtn from "./components/OpenCommentsModalBtn";
 import CommentsModalHeader from "./components/CommentsModalHeader";
 import CommentModalScrollContent from "./components/comment-modal-content/CommentModalScrollContent";
 import { CommentsContext } from "../../context/CommentsContext";
+import { useTranslation } from "react-i18next";
 
 const mobileSnapPoints = [1];
 
 const CommentsModal = ({ readOnly = false, buttonClassName }) => {
+  const { t } = useTranslation();
   const {
     comments,
     isModalOpen,
@@ -61,10 +63,7 @@ const CommentsModal = ({ readOnly = false, buttonClassName }) => {
       )}
       <Modal.Portal>
         <Modal.Overlay className="fixed inset-0 z-200 bg-black/60 backdrop-blur-xs reserve-overlay" />
-        <Modal.Content
-          dir="rtl"
-          className="reserve-sheet fixed top-1/2 left-1/2 z-300 flex size-full lg:w-[60%] lg:h-[80%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-t-4xl lg:rounded-4xl bg-(--page-bg) p-6 text-(--text-primary)"
-        >
+        <Modal.Content className="reserve-sheet fixed top-1/2 left-1/2 z-300 flex size-full lg:w-[60%] lg:h-[80%] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-t-4xl lg:rounded-4xl bg-(--page-bg) p-6 text-(--text-primary)">
           {!isDesktop && (
             <div className="mb-4 cursor-grab group">
               <div className="bg-(--input-placeholder)/25 transition-colors w-14 h-1.5 mx-auto rounded-full group-hover:bg-(--input-placeholder)/35" />
@@ -76,7 +75,7 @@ const CommentsModal = ({ readOnly = false, buttonClassName }) => {
           <CommentsModalHeader
             contentTitle={contentTitle}
             modalType={Modal}
-            title={readOnly && "نظرات شما"}
+            title={readOnly ? t("comments.yourComments") : undefined}
           />
           <CommentModalScrollContent
             replyQueries={replyQueries}

@@ -8,8 +8,10 @@ import SearchResultSkeleton from "./SearchResultSkeleton";
 import RefetchButton from "../../../../common/components/RefetchButton";
 import FetchLoading from "../../../../common/components/FetchLoading";
 import { Link, createSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const SearchResults = () => {
+  const { t, i18n } = useTranslation("landing");
   const { get } = useFilterParams();
   const variant = get("Variant") || "course";
   const filter = {
@@ -55,7 +57,7 @@ const SearchResults = () => {
 
         {showEmpty && (
           <div className="mt-5 text-(--text-secondary) text-center">
-            نتیجه ای برای جستجوی شما یافت نشد !
+            {t("search.empty")}
           </div>
         )}
         {showError && <RefetchButton onClick={refetch} />}
@@ -72,7 +74,7 @@ const SearchResults = () => {
                 id={courseId}
                 Image={tumbImageAddress}
               />
-            )
+            ),
           )}
         {showList &&
           variant === "blog" &&
@@ -88,11 +90,15 @@ const SearchResults = () => {
                 key={id}
                 title={title}
                 describe={miniDescribe}
-                cost={dateConversion(insertDate)}
+                cost={dateConversion(
+                  insertDate,
+                  "numeric",
+                  i18n.language === "fa" ? "fa-IR" : "en-US",
+                )}
                 id={id}
                 Image={currentImageAddressTumb}
               />
-            )
+            ),
           )}
 
         {showList && (
@@ -102,7 +108,9 @@ const SearchResults = () => {
           >
             <div className="flex items-center gap-3">
               <span className="bold text-sm sm:text-base">
-                مشاهده همه نتایج برای «{filter.query}»
+                {t("search.viewAll", {
+                  query: filter.query,
+                })}
               </span>
 
               <span className="rounded-lg bg-(--main-blue)/20 px-2 py-1 text-xs">
@@ -110,8 +118,8 @@ const SearchResults = () => {
               </span>
             </div>
 
-            <span className="text-3xl transition-transform group-hover:-translate-x-1">
-              ←
+            <span className="text-3xl transition-transform rtl:group-hover:-translate-x-1 ltr:group-hover:translate-x-1">
+              {i18n.dir() === "rtl" ? "←" : "→"}
             </span>
           </Link>
         )}
