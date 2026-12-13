@@ -6,6 +6,7 @@ import PopularCourses from "./components/PopularCourses";
 import PopularBlogs from "./components/PopularBlogs";
 import TeachersSection from "./components/TeachersSection";
 import SearchBox from "./components/SearchBox/SearchBox";
+import DailyChallenge from "./components/daily-challenge/DailyChallenge";
 
 const Landing = () => {
   return (
@@ -13,6 +14,7 @@ const Landing = () => {
       <HeroSection />
       <SearchBox/>
       <LearningPathSection />
+      <DailyChallenge />
       <GoalsSection />
       <ServicesSection />
       <PopularCourses />
